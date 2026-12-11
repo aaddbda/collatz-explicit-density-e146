@@ -49,7 +49,7 @@ g++ -O3 -std=c++17 -pthread scripts/round35_hot_cylinder.cpp -o /tmp/hot_cyl && 
 make paper
 ```
 
-> The external-kernel (`nanoda`) check is slow on this development; see `verification/` for the status recorded at submission time.
+> The comparator results and logs are listed in [verification status](verification/comparator_status.md).
 
 ## License
 

@@ -1,5 +1,12 @@
 # Comparator status
 
-- Date: 2026-12-11. Command: `lake comparator --config=Comparator/comparator.json` (toolchain `bin/` on PATH, `bwrap` sandbox, `enable_nanoda: true`).
-- Build + export of `Challenge.Basic` and `Solution.Basic` completed; `nanoda_bin` was still running on the `Solution.Basic` export when this file was written (see `comparator_basic.log`).
-- Status: **nanoda verdict PENDING** (no exit code yet). Do not cite as passed until this file is updated.
+Checked on 2026-12-11 at Lean revision `6c161770363aaa00e6829a12d4350d9b5b71ffd8`, using Lean `v4.35.0-rc2` and `bwrap`. The toolchain's `bin/` directory was on PATH.
+
+| Configuration | Lean kernel | Nanoda kernel | Evidence |
+| --- | --- | --- | --- |
+| `Comparator/comparator.json` | Passed | Passed | [Archived comparator log](comparator_basic.log) |
+| `Comparator/comparator_e146.json` | Pending | Pending | Build, export, and statement comparison completed |
+
+The archived upstream log records both kernel acceptances and the comparator's final success message. The previous shell exit code was not retained.
+
+The `sorry` warnings in the challenge builds come from statement placeholders. The comparator checks the corresponding proof modules.
