@@ -229,7 +229,7 @@ We verified commit \texttt{6c16177} of \codepath{aaddbda:improve-tower-e146} (up
 \item The library and both solution modules build with zero errors and zero warnings. The proof files contain zero \texttt{sorry}.
 \item Kernel reduction disclosure: finite rational/table checks use \texttt{decide +kernel} (standard Lean~4 kernel reduction); \codepath{native_decide} and custom axioms are absent.
 \item Axiom audit (\codepath{verification/axioms_and_eval.log}): all four upstream challenge theorems in \texttt{Solution.Basic} and all five strengthened statements in \texttt{Solution.E146} (including \codepath{collatzDensity_lt_e146}) depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}; \texttt{CollatzPosDens.towerExp = 146} and \texttt{generationThreshold = 8667}.
-\item The upstream challenge passed the comparator with both Lean's kernel and the bundled Nanoda kernel. The companion E146 challenge built and exported successfully. Its independent kernel verdicts are pending. See \codepath{verification/comparator_status.md} for the logs.
+\item Both the upstream challenge and the companion E146 challenge passed the comparator with Lean's kernel and the bundled Nanoda kernel. See \codepath{verification/comparator_status.md} for the logs.
 \end{itemize}
 
 Two concrete open directions emerge: (1) exploring $r_*(\mathrm b) = 5$ or multi-cylinder $q \in \{10,11\}$ tables in \codepath{Seed/} to raise \texttt{tailMargin} $> 1.037$ while keeping $g = 101/100$; and (2) formalizing a non-spectral $3$-adic surjectivity lemma for bounded-valuation inverse trees to collapse $\tow_3(146) \to \tow_2$.

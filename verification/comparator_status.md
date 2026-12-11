@@ -4,9 +4,9 @@ Checked on 2026-12-11 at Lean revision `6c161770363aaa00e6829a12d4350d9b5b71ffd8
 
 | Configuration | Lean kernel | Nanoda kernel | Evidence |
 | --- | --- | --- | --- |
-| `Comparator/comparator.json` | Passed | Passed | [Archived comparator log](comparator_basic.log) |
-| `Comparator/comparator_e146.json` | Pending | Pending | Build, export, and statement comparison completed |
+| `Comparator/comparator.json` | Passed | Passed | [Comparator log](comparator_basic.log), exit code 0 |
+| `Comparator/comparator_e146.json` | Passed | Passed | [Comparator log](comparator_e146.log), exit code 0 |
 
-The archived upstream log records both kernel acceptances and the comparator's final success message. The previous shell exit code was not retained.
+Both configurations were run with `enable_nanoda: true`.
 
 The `sorry` warnings in the challenge builds come from statement placeholders. The comparator checks the corresponding proof modules.
