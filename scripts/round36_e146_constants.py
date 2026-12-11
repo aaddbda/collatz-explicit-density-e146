@@ -221,7 +221,7 @@ lg_d15_lo = Fraction(9950330853168, 10**15)
 lg_d15_hi = Fraction(9950330853169, 10**15)
 
 N_star = None
-for N_cand in range(8650, 8750):
+for N_cand in range(8400, 8750):
     gamma_b = amix_b - Fraction(1, 2) # 149/100
     lam_hi = Fraction(logBF_10_hi, 10**10) * l2_d15_hi - 12 * amix_b * l2_d15_lo - gamma_b * N_cand * lg_d15_lo
     x0_num = math.floor(-lam_hi * 1000)
@@ -407,5 +407,6 @@ res = {
     "800_add_317q_ratio_to_200_2powE": float(Fraction(800 + 317 * q_star, 200 * (2**E_tow))),
 }
 
-pathlib.Path("/home/canary/antigravity/scripts/round36_e146_constants.json").write_text(json.dumps(res, indent=2))
+out_path = pathlib.Path(__file__).resolve().with_suffix(".json")
+out_path.write_text(json.dumps(res, indent=2))
 print(json.dumps(res, indent=2))

@@ -192,4 +192,4 @@ for name, tm, sr, r_list, A_list, tS_list, g_list in scenarios:
     if best:
         print(f"{name:26s} | E_tow={best['E_tow']:3d} | log2_q={best['log2_q']:6.2f} | N_*={best['N_star']:4d} | g={best['g']:.3f} | A={best['Aexp']:.1f} | tS={best['tStar']:3d} | r={best['rStar']} | ROm={best['ROmega_mult']:3d} | DF={best['DF_bits']:.2f}b | slack={best['bud_slack']:.4f}")
 
-pathlib.Path("scripts/round35_joint_sweep_results.json").write_text(json.dumps(out, indent=2))
+pathlib.Path(__file__).resolve().with_name("round35_joint_sweep_results.json").write_text(json.dumps(out, indent=2))

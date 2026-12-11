@@ -3,39 +3,53 @@
 [![Formalized in Lean 4](https://img.shields.io/badge/Lean%204-v4.35.0--rc2-blue)](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e146)
 [![Upstream PR](https://img.shields.io/badge/PR-AxiomMath%2FCollatzPositiveDensity%236-green)](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6)
 
-Companion paper, constant anatomy, spectral probes, and reproducible precomputation scripts for tightening the explicit triple-exponential lower-density tower exponent in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity) from **`E_tow = 163`** (`1 / 2^2^2^163`) down to **`E_tow = 146`** (`1 / 2^2^2^146`) without weakening any secondary constant (`g = 101/100`, `10.46 log n`, `3.4881 log n`, `t^(25/11)`).
+Companion paper, constant anatomy, spectral probes, and reproducible precomputation scripts for tightening the explicit triple-exponential lower-density tower exponent in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity) from **`E_tow = 163`** (`1 / 2^2^2^163`) down to **`E_tow = 146`** (`1 / 2^2^2^146`). The external headline constants (`g = 101/100`, `10.46 log n`, `3.4881 log n`, `t^(25/11)`) are unchanged; the internal bootstrap-transfer and propagation-tail constants are re-tuned (see the paper, Table 1).
 
 ## Headline Comparison
 
-| Track / Milestone | Gap $G$ | $r_*(\mathrm b)$ | $A_*(\mathrm b)$ | $a_{\mathrm{mx}}(\mathrm b)$ | $N_*$ | Conductor $q_*$ | Tower $E_{\mathrm{tow}}$ | Relative Density Gain |
+| Track / Milestone | Gap $G$ | $r_*(\mathrm b)$ | $A_*(\mathrm b)$ | $a_{\mathrm{mx}}(\mathrm b)$ | $N_*$ | Conductor $q_*$ | Tower $E_{\mathrm{tow}}$ | Relative density gain |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | Upstream `main` (`c2e1f71`) | `4096` | `3` | `17/10` | `29/20` | `9853` | 49 digits ($\sim 6.322 \times 10^{48}$) | **`163`** | $1\times$ |
-| Intermediate `E162` | `6144` | `3` | `17/10` | `29/20` | `9795` | 49 digits ($\sim 3.550 \times 10^{48}$) | **`162`** | $> 2^{2^{162}}\times$ |
-| **Submitted `E146` (PR #6)** | **`6144`** | **`4`** | **`56/25`** | **`199/100`** | **`8667`** | **44 digits ($\sim 4.739 \times 10^{43}$)** | **`146`** | **$2^{2^{163} - 2^{146}}\times$** |
+| Intermediate `E162` | `6144` | `3` | `17/10` | `29/20` | `9795` | 49 digits ($\sim 3.550 \times 10^{48}$) | **`162`** | $2^{2^{2^{163}} - 2^{2^{162}}}\times$ |
+| **Submitted `E146` (PR #6)** | **`6144`** | **`4`** | **`56/25`** | **`199/100`** | **`8667`** | **44 digits ($\sim 4.739 \times 10^{43}$)** | **`146`** | **$2^{2^{2^{163}} - 2^{2^{146}}}\times$** |
 
 - **Lean 4 formalization branch**: [`aaddbda/CollatzPositiveDensity` (`improve-tower-e146`)](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e146)
-- **Upstream PR**: [`AxiomMath/CollatzPositiveDensity#6`](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6)
-- **Lean build verification (`v4.35.0-rc2`)**: `lake build` (`4413 jobs`, 0 warnings) and `lake build Solution` (`4414 jobs`), 0 `sorry` outside `Challenge/Basic.lean`, and `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]` for all four exported challenge theorems. (Local `lake comparator --config=Comparator/comparator.json` was not completed because `nanoda_bin` / Rust `cargo` is absent in our build environment.)
+- **Upstream PR**: [`AxiomMath/CollatzPositiveDensity#6`](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6) (open)
+- **Trust anchor untouched**: `Challenge/Basic.lean`, `Comparator/comparator.json` and `lakefile.toml` are byte-identical to upstream `c2e1f71`. The sharpened statements live in the companion `Challenge/E146.lean` (with `collatzDensity_lt_e146`), checked by `Comparator/comparator_e146.json`.
+- **Lean verification (`v4.35.0-rc2`)**: `lake build` (4413 jobs, 0 warnings); 0 `sorry` in `CollatzPosDens/` and `Solution/` (the `sorry`s in `Challenge/{Basic,E146}.lean` are the challenge statements themselves); `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all nine exported theorems. The proofs use `decide +kernel` (kernel reduction) but no `native_decide`. See [`verification/`](verification/) for logs.
 
 ## Contents
 
-- [`paper/main.tex`](paper/main.tex) — Complete LaTeX source.
+- [`paper/main.tex`](paper/main.tex) — LaTeX source (single source of truth for the PDF).
 - [`paper/refs.bib`](paper/refs.bib) — Bibliography.
-- [`paper/collatz_explicit_density_e146.pdf`](paper/collatz_explicit_density_e146.pdf) — Compiled PDF preprint.
-- [`scripts/`](scripts/) — Exact rational precomputation scripts (`round35_*`, `round36_e146_constants.py`), JSON outputs, 24-thread C++17 hot-cylinder solver (`round35_hot_cylinder.cpp`), and Level-3 Markov spectral gap probe (`round35_level3_probe.py`).
+- [`paper/collatz_explicit_density_e146.pdf`](paper/collatz_explicit_density_e146.pdf) — PDF compiled from `main.tex` with Tectonic.
+- [`scripts/`](scripts/) — exact rational precomputation (`round35_*`, `round36_e146_constants.py`), JSON outputs, 24-thread C++17 hot-cylinder solver and the Level-3 spectral-gap probe. Scripts write their JSON next to themselves (no machine-specific paths).
+- [`verification/`](verification/) — saved build / axiom-audit / comparator logs.
+- [`Makefile`](Makefile) — `make paper`, `make scripts`.
 
-## Reproducing the Numerical Probes & Rational Precomputations
+## Reproducing from scratch
 
 ```bash
-# 1. Exact rational constants for E_tow = 146 (N_* = 8667, q_* 44 digits)
-python3 scripts/round36_e146_constants.py
-
-# 2. Level-3 Markov transition spectrum on (Z/3^q Z)^x (spectral gap Theta(3^{-2q}))
+# 1. Lean formalization
+git clone -b improve-tower-e146 https://github.com/aaddbda/CollatzPositiveDensity.git
+cd CollatzPositiveDensity
+lake exe cache get                       # Mathlib cache
+# 2. Build
+lake build && lake build Solution Solution.E146
+# 3. Comparator for both challenges (needs `bwrap`; put the toolchain bin/ on PATH so `nanoda_bin` is found)
+export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin:$PATH"
+lake comparator --config=Comparator/comparator.json
+lake comparator --config=Comparator/comparator_e146.json
+# 4. Exact constants (from this repository)
+python3 scripts/round36_e146_constants.py   # prints "Found minimal N_star = 8667"
+# 5. Other probes
 python3 scripts/round35_level3_probe.py
-
-# 3. 24-thread C++17 mod 3^q cylinder weight probe (q = 1..11)
 g++ -O3 -std=c++17 -pthread scripts/round35_hot_cylinder.cpp -o /tmp/hot_cyl && /tmp/hot_cyl
+# 6. Paper (Tectonic)
+make paper
 ```
+
+> The external-kernel (`nanoda`) check is slow on this development; see `verification/` for the status recorded at submission time.
 
 ## License
 

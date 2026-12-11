@@ -86,7 +86,7 @@ for q in [2, 3, 4, 5, 6]:
     res["one_step_spectrum"].append(test_one_step_worst_case(q, list(range(3, 9))))
     res["one_step_spectrum"].append(test_one_step_worst_case(q, list(range(3, 21))))
 
-pathlib.Path("scripts/round35_level3_probe_results.json").write_text(json.dumps(res, indent=2))
+pathlib.Path(__file__).resolve().with_name("round35_level3_probe_results.json").write_text(json.dumps(res, indent=2))
 print("=== Level 3 L^2 Decay ===")
 for name, d in res["l2_decay"].items():
     print(f"\n[{name}]")

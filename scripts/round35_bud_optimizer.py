@@ -266,5 +266,6 @@ out = {
     "best_1a_r4": {k: v for k, v in best_r4.items() if k != "p"} if best_r4 else None,
     "b_sweep": [{k: v for k, v in x.items() if k != "p"} for x in b_sweep],
 }
-pathlib.Path("scripts/round35_bud_optimizer_results.json").write_text(json.dumps(out, indent=2))
-print("\nSaved scripts/round35_bud_optimizer_results.json")
+out_path = pathlib.Path(__file__).resolve().with_name("round35_bud_optimizer_results.json")
+out_path.write_text(json.dumps(out, indent=2))
+print(f"\nSaved {out_path}")
