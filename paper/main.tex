@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Bud}{\mathrm{Bud}^+}
+\newcommand{\Etow}{E_{\mathrm{tow}}}
+\newcommand{\Hhist}{\mathcal{H}_{\mathrm{hist}}}
+
+\title{Sharpening Explicit Positive Lower Density for Collatz Convergence:\\
+From $2^{-2^{2^{163}}}$ to $2^{-2^{2^{146}}}$, Constant Anatomy,\\
+and the Level-3 Spectral Gap Barrier}
+
+\author{canary-kwch (\textsc{CollatzLab})\\
+\small Repository: \url{https://github.com/aaddbda/collatz-explicit-density-e146}\\
+\small Lean 4 PR: \url{https://github.com/AxiomMath/CollatzPositiveDensity/pull/6}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on Lech Mazur's proof of explicit positive lower natural density for Collatz convergence in logarithmic time and Kenny Lau and Axiom Math's Lean~4 formalization \texttt{CollatzPositiveDensity} (baseline exponent $\Etow = 163$), we sharpen the triple-exponential density constant strictly from $1/2^{2^{2^{163}}}$ to $1/2^{2^{2^{146}}}$ while preserving every secondary constant verbatim: physical growth ratio $g = 101/100$, ordinary time bound $\lfloor 10.46\log n\rfloor$, accelerated Syracuse time bound $\lfloor 3.4881\log n\rfloor$, and endpoint power $t^{25/11}$. Since $146 < 163$, the new density bound dominates the baseline by a multiplicative factor of $2^{2^{163} - 2^{146}}$. The improvement is achieved without enlarging any time constant by upgrading the bootstrap finite-stage transfer analysis: raising the gap threshold from $G = 4096$ to $G = 6144$ ($b_* = 65491/200000$), extending the bootstrap stage count from $r_*(\mathrm b) = 3$ to $r_*(\mathrm b) = 4$, lifting the Fourier decay exponent $A_*(\mathrm b)$ from $17/10$ to $56/25$ (keeping $a_{\mathrm{mx}}(\mathrm b) = 199/100 < 2$), tightening the bootstrap gap split to $3m/2$, adjusting the first-crossing cap denominator $82 \to 79$ with $\Hhist = 360$, and splitting the propagation tail geometric bounds. This lowers the generation threshold from $N_* = 9853$ to $N_* = 8667$ and compresses the conductor $q_*$ from $49$ digits to $44$ digits. All four challenge theorems are machine-checked in Lean~4 (\texttt{v4.35.0-rc2}, $4413$/$4414$ jobs, zero errors, zero warnings, zero \texttt{sorry} in proofs, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), and submitted upstream in \texttt{AxiomMath/CollatzPositiveDensity\#6}. Finally, we expose the exact three-layer DAG behind the triple-exponential constant and establish both computationally ($K \in \{6,18\}$ transfer spectra and 24-thread cylinder searches up to $3^{11}$) and structurally why reducing the tower height from three exponentials to two hits a $\Theta(3^{-2q})$ spectral-gap barrier under single-step Fourier mixing.
+\end{abstract}
+
+\section{Introduction and Main Theorem}
+
+Let $T : \N \to \N$ denote the classical Collatz map ($T(n) = n/2$ if $n$ is even, $3n+1$ if $n$ is odd) and $T_{\mathrm{acc}}$ the accelerated Syracuse map ($T_{\mathrm{acc}}(n) = (3n+1)/2^{v_2(3n+1)}$). Following Mazur~\cite{mazur2026a,mazur2026b} and the Lean~4 formalization of Lau and Axiom Math~\cite{lau2026hexagon,lau_axiom2026}, every integer $t$ with $3 \nmid t$ admits positive lower natural density of integers $n$ reaching $t$ in $O(\log(n/t))$ steps. In the baseline formalization \texttt{CollatzPositiveDensity} (commit \texttt{c2e1f71}), the explicit lower density is $1 / (t^{25/11} \cdot 2^{2^{2^{163}}})$.
+
+In this work we establish and formalize in Lean~4 (\texttt{v4.35.0-rc2}) a strictly stronger explicit constant with tower exponent $\Etow = 146$ while leaving every other explicit constant untouched.
+
+\begin{theorem}[Formalized in \texttt{Challenge/Basic.lean} and \texttt{Solution/Basic.lean}]
+Define $c_{146} := 1 / 2^{2^{2^{146}}} \in \Q$ and $c_{146}(t) := 1 / (t^{25/11} \cdot 2^{2^{2^{146}}}) \in \R$. For every $N \in \N$:
+\begin{enumerate}
+\item \emph{(Ordinary clock)} At least $\lfloor c_{146} N\rfloor_+$ integers $n < N$ reach $1$ within $\lfloor 10.46 \log n\rfloor_+$ iterations of $T$.
+\item \emph{(Joint clocks)} At least $\lfloor c_{146} N\rfloor_+$ odd integers $n < N$ reach $1$ within $\lfloor 10.46 \log n\rfloor_+$ iterations of $T$ and $\lfloor 3.4881 \log n\rfloor_+$ iterations of $T_{\mathrm{acc}}$.
+\item \emph{(Endpoint prime to $6$)} For every $t$ with $\gcd(t,6)=1$, at least $\lfloor c_{146}(t) N\rfloor_+$ odd integers $n < N$ reach $t$ within $\lfloor 10.46 \log(n/t)\rfloor_+$ steps of $T$ and $\lfloor 3.4881 \log(n/t)\rfloor_+$ steps of $T_{\mathrm{acc}}$.
+\item \emph{(Endpoint not divisible by $3$)} For every $t$ with $3 \nmid t$, at least $\lfloor c_{146}(t) N\rfloor_+$ odd integers $n < N$ reach $t$ within $\lfloor 10.46 \log(n/t)\rfloor_+$ steps of $T$ and reach $t / 2^{v_2(t)}$ within $\lfloor 3.4881 \log(n/t)\rfloor_+$ steps of $T_{\mathrm{acc}}$.
+\end{enumerate}
+Moreover, $c_{146} > 1/2^{2^{2^{163}}}$, exceeding the baseline bound by a factor of $2^{2^{163} - 2^{146}}$.
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes the progression from the upstream baseline (\texttt{E163}) through our intermediate Round~35 refinement (\texttt{E162}) to the final Round~36 formalization (\texttt{E146}).
+
+\begin{table}[h]
+\centering
+\caption{Exact parameter progression from baseline \texttt{E163} to \texttt{E162} and submitted \texttt{E146} (all with $g = 101/100$, clocks $10.46 / 3.4881$, and $\kappa_t = 25/11$).}
+\label{tab:comparison}
+\begin{tabular}{lrrr}
+\toprule
+Parameter & Upstream \texttt{E163} & Intermediate \texttt{E162} & Submitted \texttt{E146} \\
+\midrule
+Gap threshold $G$ ($h^{\mathrm{st}}$) & $4096$ ($1193$) & $6144$ ($1705$) & $6144$ ($1705$) \\
+Stage rate $b_*$ & $379957/10^6$ & $65491/200000$ & $65491/200000$ \\
+Stage count $r_*(\mathrm b)$ & $3$ & $3$ & $4$ \\
+Exponent $A_*(\mathrm b)$ & $17/10 = 1.70$ & $17/10 = 1.70$ & $56/25 = 2.24$ \\
+Mixing exponent $a_{\mathrm{mx}}(\mathrm b)$ & $29/20 = 1.45$ & $29/20 = 1.45$ & $199/100 = 1.99$ \\
+Gap split $\mathrm{gapSplit}(\mathrm b, m)$ & $2m$ & $2m$ & $3m/2$ \\
+$R_\Omega(\mathrm b) / V_*(\mathrm b)$ & $45$ & $52$ & $55$ \\
+Cap denom / $\Hhist$ & $82$ / $344$ & $82$ / $344$ & $79$ / $360$ \\
+Generation threshold $N_*$ & $9853$ & $9795$ & $8667$ \\
+Conductor $q_*$ digits & $49$ ($6.322\times 10^{48}$) & $49$ ($3.550\times 10^{48}$) & $44$ ($4.739\times 10^{43}$) \\
+Tower exponent $\Etow$ & $\mathbf{163}$ & $\mathbf{162}$ & $\mathbf{146}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Anatomy of the Triple-Exponential Constant}
+
+Tracing backwards from \texttt{Main/EndpointTower.lean} through \texttt{Main/MnInternal.lean}, \texttt{Seed/GoodSeedExists.lean}, \texttt{Recipe/}, and \texttt{Transfer/} reveals an exact three-layer nesting responsible for $\tow_3(\Etow) := 2^{2^{2^{\Etow}}}$ in~\cite{lau_axiom2026}:
+
+\begin{enumerate}
+\item \textbf{Outer exponential layer ($2^{16 \cdot 3^{q_*}}$ from one-step good-seed search).}
+In \texttt{Seed/S05GoodResidue.lean}, existence of a residue class $y \in (\Z / 3^{q_*} \Z)^\times$ with high pullback density $\Psi(y) > 13/15$ is established without constructive localization of $y$. In \texttt{Seed/GoodSeedExists.lean}, a preimage $t_1$ of $t$ is obtained in a \emph{single} Collatz step $3t_1 + 1 = 2^{e_0 + 2v} t$. Because $\ord_{3^{q_*+1}}(4) = 3^{q_*}$, stepping $v \in \{0,\dots, 2\cdot 3^{q_*} - 1\}$ forces the worst-case seed size bound $t_1 < \mathcal M(t) = 2^{5 \cdot 3^{q_*}} t$. Raising to $\kappa_t = 25/11 \le 3$ yields $2^{212}\mathcal M(t)^3 \le 2^{16 \cdot 3^{q_*}} t^3$.
+
+\item \textbf{Middle exponential layer ($q_* = \lceil 1668728 \cdot g^{N_*}\rceil$).}
+The seed construction requires $q_*$ to exceed the cumulative first-passage word lengths up to generation $N_*$: $k_{N_*} + \sum_{j < N_*} h_{b_j} < 1668728 \cdot (101/100)^{N_*}$. Since $3 < 2^{317/200}$, the comparison $16 \cdot 3^{q_*} < 2^{2^{\Etow}}$ reduces in \texttt{Recipe/PhTowerConstantExp.lean} to
+\begin{equation}\label{eq:etow-cond}
+800 + 317\,q_* < 200 \cdot 2^{\Etow}.
+\end{equation}
+Thus $\Etow \approx \log_2(1.585\, q_*) \approx \log_2(1668728) + N_* \log_2(101/100)$: lowering $N_*$ by $\Delta N$ reduces $\Etow$ by $\approx 0.014355\, \Delta N$.
+
+\item \textbf{Inner threshold ($N_*$) and bootstrap budget $\Bud(\mathrm b) < 1$.}
+At the bootstrap index $\mathrm b$, the Fourier prefactor is $B_F(\mathrm b) = (\tfrac{15}{2} D_F(\mathrm b))^{A_*(\mathrm b)}$, and $N_*$ must be large enough that $g^{-\gamma N_*}$ with $\gamma = a_{\mathrm{mx}}(\mathrm b) - \tfrac{1}{2}$ dampens $36\Hhist B_F(\mathrm b) 2^{-12 a_{\mathrm{mx}}(\mathrm b)} N_*^{5/2} L(N_*)$ so the tail majorant satisfies $\sum_{j \ge N_*} E_j < 6/7 \le \theta_{\mathrm{tl}}$. Meanwhile, the bootstrap budget in \texttt{Transfer/S02BudgetPlus.lean},
+\begin{equation}\label{eq:bud-decomp}
+\Bud(\mathrm b) = \frac{1}{8000} + \frac{q_{\mathrm{mass}}}{P_W(\mathrm b)} + \Bigl(c_{\mathrm{cont}}(\mathrm b) - \frac{1}{P_W(\mathrm b)}\Bigr) \Sigma_{\mathrm{inner}}(\mathrm b) < 1,
+\end{equation}
+exhibits an exact baseline $50\%/25\%/25\%$ split of $\Sigma_{\mathrm{inner}}(\mathrm b) \approx 0.06865$: $q_{\mathrm{mass}} b_*^2 = 0.033950$ ($49.45\%$), $\pi_{\mathrm{Ad}}^+(\mathrm b) = 0.017294$ ($25.19\%$), and $E_{\mathrm{sq}}(\mathrm b) = 0.017268$ ($25.15\%$), leaving slack $1 - \Bud(\mathrm b) = 0.0024354$. Crucially, $99.99998\%$ of $D_{\mathrm{sc}}(\mathrm b) = 2 + P_*(\mathrm b) + R_\Omega(\mathrm b)^2/2$ comes from $R_\Omega(\mathrm b)^2/2$.
+\end{enumerate}
+
+\section{Bootstrap Transfer Tightening (\texttt{E163} $\to$ \texttt{E162} $\to$ \texttt{E146})}
+
+\subsection{Why increasing $G$ and upgrading $(r_*, A_*)$ outperforms shrinking $R_\Omega$}
+Because $q_{\mathrm{mass}} b_*^2$ consumes half of $\Sigma_{\mathrm{inner}}(\mathrm b)$, increasing the Case~3 gap threshold from $G = 4096$ ($h^{\mathrm{st}} = 1193$) to $G = 6144$ ($h^{\mathrm{st}} = 1705$) lowers the stage discount rate from $b_* = 379957/10^6$ to $b_* = 65491/200000 = 0.327455$. Already at $(r_* = 3, A_* = 1.7)$, this lowers $N_*$ to $9795$ and gives $\Etow = 162$ (\texttt{E162}).
+
+However, pushing further under fixed $G=6144$ by only tuning $R_\Omega$ quickly saturates: raising $A_*(\mathrm b)$ increases the decay rate $\gamma = a_{\mathrm{mx}}(\mathrm b) - \tfrac{1}{2}$ linearly while adding an extra stage $r_*(\mathrm b) = 4$ suppresses the worst-case non-hit contribution $q_{\mathrm{mass}} b_*^{r_*-1}$ from $q_{\mathrm{mass}} b_*^2 \approx 0.03275$ to $q_{\mathrm{mass}} b_*^3 \approx 0.01072$, paying for the larger polynomial prefactor $c_{\mathrm{cont}}(\mathrm b) \approx (400/83)^{A_*(\mathrm b)}$. Specifically, in \texttt{E146} we set:
+\[
+r_*(\mathrm b) = 4, \quad A_*(\mathrm b) = \frac{56}{25} = 2.24, \quad a_{\mathrm{mx}}(\mathrm b) = \frac{199}{100} = 1.99 < 2, \quad \mathrm{gapSplit}(\mathrm b, m) = \frac{3m}{2}.
+\]
+The choice $A_*(\mathrm b) = 56/25$ respects both $A_*(\mathrm b) \le 5/2$ required by \texttt{Case3/C3BadJAbsorb.lean} and $a_{\mathrm{mx}}(\mathrm b) < 2$ required by \texttt{Transfer/S02Amix.lean} and \texttt{Mixing/MxProfilePower.lean}, while closing the two exact rational gates in \texttt{Case3/C3NeartopPaid.lean} with $\mathrm{gapSplit}(\mathrm b, m) = 3m/2$:
+\[
+\Bigl(\frac{38177}{125000}\Bigr)^{25}\Bigl(\frac{2048}{1279}\Bigr)^{56} < \Bigl(\frac{999}{1000}\Bigr)^{25}, \qquad
+\Bigl(\frac{96338641}{10^8}\Bigr)^{25}\Bigl(\frac{2048}{2045}\Bigr)^{56} < \Bigl(\frac{97}{100}\Bigr)^{25}.
+\]
+With $K_*(\mathrm b) = [1200, 460, 260, 1024]$ and $R_\Omega(\mathrm b) = 55 V_*(\mathrm b) = 2{,}521{,}227{,}115$, \texttt{Transfer/S02BudgetPlus.lean} certifies
+\[
+1 - \Bud(\mathrm b) \in \Bigl(\frac{7933005769810}{10^{15}},\, \frac{7933005769811}{10^{15}}\Bigr),
+\]
+and \texttt{Transfer/S02Log2Bstar.lean} establishes $\log_2 B_F(\mathrm b) \in (147.3581445775, 147.3581445776)$. Although $\log_2 B_F(\mathrm b)$ rises from $88.12$ to $147.36$, increasing $\gamma = a_{\mathrm{mx}}(\mathrm b) - \tfrac{1}{2}$ from $0.95$ to $1.49$ reduces $N_*$ from $9853$ to $8667$.
+
+\subsection{Downstream threshold reconciliation ($\mathrm{cap\_denom} = 79$, $\Hhist = 360$, and split tail)}
+Lowering $N_*$ below $\sim 9300$ breaks the upstream first-crossing cap sum inequality $82(1 + \sum_{j<n}(K_j+3)) < n^2$ (since $30n^2 - 293806n - 9184 > 0$ fails around $n = 9794$). Re-balancing the three linked terminal/seed constants resolves this cleanly:
+\begin{itemize}
+\item In \texttt{FirstCrossing/FcCapSumProp.lean}, changing the denominator from $82$ to $79$ turns the quadratic condition into $33n^2 - 283057n - 8848 > 0$, which holds for all $n \ge 8667$, while preserving $39 \cdot 79 \le 78 \cdot 40$ in \texttt{Terminal/Overlap.lean}.
+\item In \texttt{Seed/S05WidthSumBound.lean}, shrinking $n/62$ to $n/61$ ($16\cdot 61\cdot 69 \le 8 \cdot 8667$) gives $2\sum_{j<n}\mathrm{wd}(b_j)+1 < 37474\sqrt{n}\,g^{n/2}$.
+\item In \texttt{Seed/PairingSharp.lean} and \texttt{Recipe/PhHhist.lean}, setting $\Hhist = 360$ satisfies $\frac{97}{128} \cdot \frac{37474}{79} = \frac{1817489}{5056} \le 360$, keeps $\Hhist/79 \le 5$ in \texttt{Terminal/LengthRemoved.lean} and \texttt{S06UnfilteredError.lean}, and preserves $\Hhist(\mathrm{bootW}/2^{23} + 1/2) < 2^8$ in \texttt{Recipe/PhEjSplit.lean}.
+\item In \texttt{Recipe/PhEjGeometric.lean} and \texttt{Recipe/NstarTail.lean}, bounding the three split terms by separate geometric rates ($\rho_{\mathrm{mx}} = 985683/10^6$, $\rho_{\mathrm{central}} = 990386/10^6$, and $2^{-78}(199/200)^k$) gives
+\[
+\sum_{j = 8667}^{n-1} E_j \le \frac{12242}{14317} + \frac{1}{9614} + 200 \cdot 2^{-78} < \frac{6}{7} \le \theta_{\mathrm{tl}},
+\]
+with rational margin $6/7 - 117708905/137643638 = 1899493/963505466$.
+\end{itemize}
+At $N_* = 8667$, the conductor \texttt{conductor\_value} in \texttt{Recipe/PhQstarValue.lean} is the $44$-digit integer
+\[
+q_* = 4739495631491326086 \cdot 10^{25} + 987235056234671117946540,
+\]
+for which $800 + 317 q_* < 200 \cdot 2^{146}$ (ratio $\approx 0.8421356$), certifying $\Etow = 146$. Full exact constants are recorded in Table~\ref{tab:e146-exact}.
+
+\begin{table}[h]
+\centering
+\caption{Verified exact constants for \texttt{E146} (\texttt{scripts/round36\_e146\_constants.json}).}
+\label{tab:e146-exact}
+\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Exact Lean 4 Value / Bound \\
+\midrule
+$\mathrm{schedule}(\mathrm b)$ & $[169,\, 25318,\, 1423596,\, 45840492,\, 5678720941]$ \\
+Stage deadlines ($G=6144, d=5$) & $(169,\, 1405267,\, 45828983,\, 5678716252)$ \\
+$V_*(\mathrm b),\ P_*(\mathrm b),\ R_\Omega(\mathrm b)$ & $45840493,\ 5678720942,\ 2521227115$ \\
+$D_{\mathrm{sc}}(\mathrm b),\ D_F(\mathrm b)$ & $4237724115952869761,\ 8475448231905739528$ \\
+$c_{\mathrm{cont}}(\mathrm b),\ x_W(\mathrm b)$ & $169375058411/5000000000,\ 1133559/312500$ \\
+$E^{\mathrm{mx}}_{8667},\ \rho_{\mathrm{mx}},\ \rho_{\mathrm{central}}$ & $< 12242/10^6,\ 985683/10^6,\ 990386/10^6$ \\
+$\lfloor b_{8667}/5 \rfloor,\ K_{\mathrm{wd}},\ k_{\div 5}$ & $291053,\ 9345,\ 1733$ \\
+Conductor $q_*$ ($44$ digits) & $4739495631491326086 \cdot 10^{25} + 987235056234671117946540$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Level-3 Spectral Gap Barrier and Numerical Probes}
+
+Removing the outer exponential layer altogether—shrinking $\tow_3(\Etow) \to \tow_2(\approx 167)$—requires replacing the single-step good-seed search ($v < 2\cdot 3^{q_*}$, yielding $2^{5\cdot 3^{q_*}}$) with a bounded-valuation multi-step inverse tree of depth $m = O(q_*)$ and step valuations $a_i \in \{3,\dots,K\}$. We tested both the dynamical mixing spectrum and empirical hot cylinders:
+
+\subsection{Level-3 Markov spectral gap collapse}
+On $U_q = (\Z/3^q\Z)^\times$ ($\phi(3^q) = 2\cdot 3^{q-1}$), consider the uniform inverse Syracuse transition operator over bounded halving steps $a \in \{3,\dots,K\}$ ($u \mapsto (2^a u - 1)/3 \bmod 3^q$). Exact numerical computation of the second largest eigenvalue $|\lambda_2(q)|$ in \texttt{scripts/round35\_level3\_probe.py} (\texttt{round35\_level3\_probe\_results.json}) shows:
+\begin{itemize}
+\item For $K = 6$: $\lambda_2(q) = 0.712386$ ($q=3$), $0.964383$ ($q=4$), $0.995995$ ($q=5$), $0.999554$ ($q=6$), giving spectral gap $1 - \lambda_2(q) \approx 0.036 \cdot 3^{-2(q-4)}$ ($3^2 = 9$ contraction per $q$-step).
+\item For $K = 18$: $\lambda_2(q) = 0.687013$ ($q=4$), $0.960520$ ($q=5$), $0.995551$ ($q=6$), still collapsing at $\Theta(3^{-2q})$ despite a $4\times$ wider valuation window ($L^2$ excess decays by $\approx 0.161$ per step at $q=4$).
+\end{itemize}
+This explains why \emph{spectral/Fourier-norm} arguments alone cannot reach $U_q$ in $O(q)$ steps: mixing time scales as $\Theta(q \cdot 3^{2q})$, forcing $\log t_1 \sim 3^{\Omega(q)}$ and recovering three exponentials. Achieving $\tow_2$ instead requires either a purely algebraic surjectivity proof for multi-step bounded preimages (confirmed computationally to hit $100\%$ of $U_q$ for $q \le 6$) or a higher-moment concentration bound on $\Psi(y)$.
+
+\subsection{Hot-cylinder amplification ($\bmod\, 3^q$, $q \le 11$)}
+In \texttt{scripts/round35\_hot\_cylinder.cpp} (24-thread C++17), we computed exact backward cylinder weights $Y_q(r)$ across $q = 1,\dots,11$ (Table~\ref{tab:hot-cyl}). While upstream \texttt{Seed/S05GoodResidue.lean} uses the single $q=8$ residue $6275$ (mean $0.877821 > 13/15$, locking \texttt{tailMargin} at $6/7$), deeper residues reach mean $1.003597$ at $q=10$ ($r=6275$) and $1.037716$ at $q=11$ ($r=173$), and top-$1024$ windows average $2.537856$. In our heuristic optimizer (\texttt{scripts/round35\_joint\_sweep\_results.json}), combining hot cylinders with $g = 1.018 < 2^{1/28}$ lowers $\Etow$ toward $144$--$131$, but increasing $g$ above $101/100$ weakens the accelerated time coefficient beyond $3.4881$.
+
+\begin{table}[h]
+\centering
+\caption{Exact C++17 backward-tree cylinder means across $q = 1\dots 11$ (\texttt{round35\_hot\_cylinder\_results.json}).}
+\label{tab:hot-cyl}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & Top-$384$ argmax $r$ & Top-$384$ mean & Top-$512$ mean & Top-$1024$ mean \\
+\midrule
+$8$ & $6275$ & $0.877821$ & $1.037232$ & $2.074464$ \\
+$9$ & $6275$ & $0.970093$ & $1.169569$ & $2.309181$ \\
+$10$ & $6275$ & $1.003597$ & $1.269857$ & $2.402996$ \\
+$11$ & $173$ & $1.037716$ & $1.347195$ & $2.537856$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formalization Verification and Outlook}
+
+Across the fork branch \texttt{aaddbda:improve-tower-e146} ($77$ modified files relative to \texttt{c2e1f71}), we verified:
+\begin{itemize}
+\item \texttt{lake build}: \textbf{4413 jobs} passed, exit code $0$, zero warnings.
+\item \texttt{lake build Solution}: \textbf{4414 jobs} passed, exit code $0$, zero \texttt{sorry} in \texttt{CollatzPosDens/} and \texttt{Solution/}.
+\item Axiom audit via \texttt{lake env lean --stdin}: all four challenge theorems in \texttt{Solution.Basic} depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]}; \texttt{CollatzPosDens.towerExp = 146} and $1/2^{2^{2^{163}}} < \texttt{collatzDensity}$ are kernel-checked.
+\item Comparator status: Lean~\texttt{v4.35.0-rc2} ships \texttt{lake comparator}, and running \texttt{lake comparator --config=Comparator/comparator.json} exited before comparison with code~$2$ (\texttt{nanoda\_bin not found}) because Rust/\texttt{cargo} is not installed locally to build \texttt{nanoda\_bin}.
+\end{itemize}
+
+Two concrete open directions emerge: (1) exploring $r_*(\mathrm b) = 5$ or multi-cylinder $q \in \{10,11\}$ tables in \texttt{Seed/} to raise \texttt{tailMargin} $> 1.037$ while keeping $g = 101/100$; and (2) formalizing a non-spectral $3$-adic surjectivity lemma for bounded-valuation inverse trees to collapse $\tow_3(146) \to \tow_2$.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
