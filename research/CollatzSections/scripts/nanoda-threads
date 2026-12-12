@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Select the Nanoda thread count without changing its proof inputs."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+checker, threads, config = sys.argv[1:]
+settings = json.loads(Path(config).read_text())
+settings["num_threads"] = int(threads)
+print(f"Nanoda num_threads={threads}", file=sys.stderr, flush=True)
+with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as fp:
+    json.dump(settings, fp)
+    fp.flush()
+    result = subprocess.run([checker, fp.name], check=False)
+sys.exit(result.returncode if result.returncode >= 0 else 128-result.returncode)

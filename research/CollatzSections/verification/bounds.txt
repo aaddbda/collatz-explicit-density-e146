@@ -1,0 +1,5 @@
+small parity checks 4536
+uniform schedules 15 2000
+m,d,necessary budget,construction fraction 380 4 9388625251260816305710478360435528295140990254 0.9073271887534993
+m,d,necessary budget,construction fraction 433 18 4534995933740 0.8866889049724254
+extended fraction 0.9567801525310191

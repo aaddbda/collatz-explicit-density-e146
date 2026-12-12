@@ -1,0 +1,24 @@
+⚠ [2043/2180] Replayed Challenge.Comparison
+warning: Challenge/Comparison.lean:10:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:22:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:34:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:46:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:51:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:62:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:67:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:72:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:76:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:80:8: declaration uses `sorry`
+warning: Challenge/Comparison.lean:92:8: declaration uses `sorry`
+Build completed successfully (4427 jobs).
+'one_edge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_edge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_edge_density_329' depends on axioms: [propext, Classical.choice, Quot.sound]
+'missing_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'general_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'parity_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'uniform_square_root_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_edge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'deep_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_edge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'deep_density' depends on axioms: [propext, Classical.choice, Quot.sound]

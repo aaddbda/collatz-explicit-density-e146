@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge.Comparison",
+  "solution_module": "Solution.Comparison",
+  "theorem_names": [
+    "one_edge_density",
+    "two_edge_density",
+    "two_edge_density_329",
+    "missing_class",
+    "general_sections",
+    "parity_obstruction",
+    "uniform_square_root_sections",
+    "four_edge_cover",
+    "deep_cover",
+    "four_edge_density",
+    "deep_density"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}
