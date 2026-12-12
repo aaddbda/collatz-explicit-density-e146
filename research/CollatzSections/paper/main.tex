@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Logarithmic-depth inverse Collatz paths and explicit predecessor bounds}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+\begin{center}
+{\Large\bfseries Logarithmic-depth inverse Collatz paths\\[3pt]
+and explicit predecessor bounds\par}
+\medskip
+{\small Working paper for independent review \enspace$\cdot$\enspace 12 December 2026}
+\end{center}
+\begin{abstract}
+For each $m\ge15$ we choose one depth $d\le2\log_2 m$ at which every
+positive integer prime to three has inverse Collatz paths representing
+all residues modulo $3^m$. The sum of exponents on each path is at most
+$24\cdot3^{\lfloor(m+8)/2\rfloor}$. We give a parity-sensitive counting
+obstruction at fixed depth and a two-edge extension that prescribes
+a single input class. Under a budget of $2^{350}$, separate schedules
+reach 380 digits in four edges and 433 in eighteen. By finite averaging,
+in each permitted progression modulo $3^{451}$ a fraction exceeding
+$2^{-119}$ of the targets $u$ in every specified window have odd
+predecessor lower density at least $u^{-25/11}2^{-2^{353}}$ with two
+logarithmic time bounds. Lean formalizations accompany the finite results.
+\end{abstract}
+
+\section{Depth, exponent cost and the main results}
+Starting from a positive integer $t$ with $3\nmid t$, choose positive
+integers $a_0,\ldots,a_{d-1}$ so that
+\[
+ x_0=t,\qquad 3x_{i+1}+1=2^{a_i}x_i\quad(0\le i<d)
+\]
+holds in positive integers. All $x_i$ with $i>0$ are odd. We call $d$
+the depth and $E=\sum_{i<d}a_i$ the cost. A section at level $m$
+chooses one such path for each residue modulo $3^m$, with endpoint
+$x_d$ in that residue. Depth is common to the section. Cost may vary.
+
+\begin{theorem}\label{sqrt}
+For every integer $m\ge15$ there is an integer $j\ge1$, $2^j\le m$,
+such that for every permitted $t$ there is a section at level $m$
+of depth $2j$ with each path of cost at most
+\[
+ 24\cdot3^{\lfloor(m+8)/2\rfloor}\le1944\sqrt{3^m}.
+\]
+\end{theorem}
+The same $j$ works for all starting integers and all requested residues.
+We bound the cost per path. Listing all $3^m$ endpoints would itself
+require at least $3^m$ outputs.
+
+\begin{proposition}\label{parity}
+If a section of depth $d$ exists for a given $t$ at level $m$ with
+integer budget $B$, then
+\[
+ 3^m\le\binom{N}{d},\qquad N=\lfloor(B+d)/2\rfloor.
+\]
+\end{proposition}
+\begin{proof}
+Record $b_i=\lceil a_i/2\rceil$. Given $x_i$, at most one of
+$2b_i-1,2b_i$ satisfies $2^{a_i}x_i\equiv1\bmod3$. Thus the vector
+of positive $b_i$ determines the path whenever one exists. Its partial
+sums give $d$ distinct increasing integers in $[1,\lfloor(B+d)/2\rfloor]$.
+Different residues require different vectors.
+\end{proof}
+For $d>0$ this gives $B\ge (2d/\mathrm e)3^{m/d}-d$ by the usual
+binomial bound. In particular a depth cap of $2\log_2 m$ with a common
+depth forces a budget of at least $\exp(\Omega(m/\log m))$. For variable
+depths up to a cap, sum the binomial bounds over the possible depths.
+The Lean proof implements Pascal recursion: strip the first edge when
+$a_0\le2$, or subtract two from $a_0$ and replace $t$ by $4t$.
+
+\subsection{Comparison with modular routing}
+For background on inverse dynamics see Wirsching \cite{wirsching}.
+Monks et al.\ \cite[Theorem 4.1]{monks} count odd inverse branches in
+back tracing to progressions. A single branch suffices at ternary moduli
+when arbitrary doublings are allowed. The total exponent is an
+additional constraint here.
+
+The preprint \cite[Theorem 8]{renewal} reports a common length and
+linear total valuation for positive odd units routed to unit classes,
+with an unspecified absolute constant. We have not verified that proof.
+Even the endpoint restriction can be removed at small extra cost:
+to reach $r\bmod 3^m$, first reach
+$(3r+1)/2\bmod 3^{m+1}$, a unit, then use exponent one.
+For an even initial $t$ first choose $a\in\{1,\ldots,6\}$ with
+$2^at\equiv4\bmod9$, giving an odd unit after one step. The same
+preparation works for odd $t$. Thus the main distinction is the imposed
+depth. A linear budget cannot satisfy Proposition~\ref{parity} at
+logarithmic depth for arbitrarily large $m$.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+Construction at $M=3^m$ & Odd inverse edges & Total exponent bound\\
+\hline
+Single traversal & $1$ & $66179+2(M-1)$\\
+Theorem~\ref{two}, $m=3k+1$ & $2$ & $O(M^{2/3})$\\
+Theorem~\ref{sqrt} & $\le 2\log_2 m$ & $\le1944\sqrt M$\\
+Reported in \cite{renewal}, unit inputs and outputs & $O(m)$ & $O(m)$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Counting predecessors}
+Let $T(n)=n/2$ for even $n$ and $T(n)=3n+1$ for odd $n$.
+Write $u^\circ=u/2^{v_2(u)}$ and $S(n)=(3n+1)^\circ$ for odd $n$.
+Unmarked logarithms are natural. For $u>0$ let $A_u(N)$ count odd integers
+$1\le n<N$ with
+\[
+ T^j(n)=u,\quad S^k(n)=u^\circ,\quad
+ 0\le j\le10.46\log(n/u),\qquad 0\le k\le3.4881\log(n/u)
+\]
+for some integers $j,k$. A zero time allowance for $n<u$ cannot give a
+hit of $u$ under $T$, so truncating negative time limits at zero as in the
+formalization has no effect. Set
+\[
+ q=\left\lceil1668728(101/100)^{9853}\right\rceil,\quad
+ L_m=3^{q-m},\quad B=2^{350},\qquad D=2^{2^{353}}.
+\]
+Call $u$ successful if, for every $N\in\N$,
+\begin{equation}\label{success}
+ A_u(N)\ \ge\ \fl{\frac{N}{u^{25/11}D}}.
+\end{equation}
+\begin{theorem}\label{main}
+Let $t>0$ with $3\nmid t$. For each pair $(m,d)$ in
+
+\[
+ \{(220,1),(327,2),(328,2),(380,4),(433,18)\},
+\]
+more than $2^{-119}L_m$ of the integers
+\[
+ u=t+3^{m+d}i,\qquad 0\le i<L_m,
+\]
+are successful. The same indices work for all $N$.
+\end{theorem}
+\begin{corollary}\label{extra}
+The conclusion also holds for $(m,d)=(433,18+2l)$, $1\le l\le2^{329}$.
+\end{corollary}
+The extra initial pairs increase the progression step to $3^{451+2l}$.
+They leave the endpoint precision, window length, fraction and
+predecessor bound unchanged. A good fraction in the original progression
+alone need not persist on a sparse subsequence.
+Replacing $t$ by any later point of its progression gives the assertion
+for every consecutive window of length $L_m$. Partitioning an initial
+segment into full windows and one remainder yields relative lower density
+at least $2^{-119}$ along that progression. For a successful $u$, taking
+a lower limit in \eqref{success} gives lower density at least
+$u^{-25/11}/D$ among all starting integers. These two proportions have
+different denominators. The theorem does not select $i=0$, even for $t=1$.
+
+Mazur established positive-density results for convergence to $1$ and
+for predecessors of a prescribed target \cite{mazur,pre}. Shaik studies
+ordinary times with coefficients arbitrarily close to $3/\log(4/3)$
+from above for each fixed permitted target \cite{shaik}. The closest comparison is Lau's Theorem 1.3
+\cite{lau}, which gives \eqref{success} for every admissible target with
+$2^{2^{2^{163}}}$ in place of $D$. We retain the power of the target
+and both time limits. We trade the guarantee at an individually specified
+target for a smaller explicit denominator on many targets in each progression.
+The length of the averaging window matters. In base two,
+$\log_2\log_2 L_{433}=\log_2((q-433)\log_2 3)\simeq162.777468$.
+For the least positive representative $t$ of a permitted class,
+$u<3^{q+d}$ in the first window, so
+$\log_2(u^{25/11})<(25/11)(q+d)\log_2 3$ there. No such uniform
+bound on the target factor holds for arbitrary translated windows.
+
+
+\section{One and two inverse edges}\label{edges}
+For the counting application we restrict a section to the cylinder
+\[
+ C_m=\{r\in\Z/3^m\Z:r\equiv6275\pmod{3^8}\},\qquad |C_m|=3^{m-8}.
+\]
+Lau's Proposition 7.3 uses a one-edge search over the full conductor.
+Here we stop at $m$ and vary the high digits of the target. Each such
+variation acts by a permutation on the remaining endpoint digits.
+
+For $s>0$ with $3\nmid s$, let $\sigma(s)$ be $66178$ if $s\equiv1\bmod3$
+and $66179$ otherwise. Define
+\[
+ c_s(v)=\frac{2^{\sigma(s)+2v}s-1}{3},\qquad v\ge0.
+\]
+The valuation identity $v_3(4^n-1)=1+v_3(n)$ for $n>0$ shows that
+$c_s(v)$ runs through every residue modulo $3^m$ exactly once on any
+$3^m$ consecutive indices. This follows by subtracting two candidates
+and cancelling units.
+
+\begin{proposition}\label{one}
+Under cost bound $B$ a one-edge section exists at level $220$. At level
+$221$ even $C_{221}$ cannot be completely covered, for any allowed target.
+\end{proposition}
+\begin{proof}
+Take $0\le v<3^{220}$. The cost is at most
+$66179+2(3^{220}-1)<B$. For the obstruction take
+$2^{349}\le v<2^{349}+3^8$ with $r=c_t(v)\equiv6275\bmod 3^8$.
+Then $b=\sigma(t)+2v$ satisfies $B<b<3^{221}$.
+If $3y+1=2^a t$ with $a\le B$ and $y\equiv r\bmod 3^{221}$,
+then $2^{b-a}\equiv1\bmod 3^{222}$. Squaring and taking valuations
+gives $3^{221}\mid b-a$, contrary to $0<b-a<3^{221}$.
+\end{proof}
+The obstruction permits $a=0$ as well.
+The choice of a missing residue may depend on $t$. The obstruction concerns
+complete coverage under this budget. A one-edge strategy based on a
+partial set of high-mass residues may still succeed. For the positive
+direction, lifting $t$ by $3^{221}i$ preserves $\sigma$ and translates
+$c_t(v)$ by $3^{220}2^{\sigma(t)+2v}i$ as required in Lemma~\ref{transfer}.
+
+\subsection{Two disjoint sections}\label{pair}
+\begin{theorem}\label{two}
+Let $k\ge3$ be an integer, $M=3^{3k+1}$, and $t>0$ with $3\nmid t$.
+There are two sections with disjoint ranges. Each assigns to every
+residue modulo $M$ a representative $y$ and positive integers $x,a,b$ with
+\[
+ 3x+1=2^a t,\quad 3y+1=2^b x,\quad
+ 66180\le a+b<132358+2(3^k+10\cdot3^{2k}).
+\]
+\end{theorem}
+\begin{proof}
+Put
+\[
+ H=3^k,\quad h=H/3,\quad J=H^2/3,\quad P=9H,\quad M=JP.
+\]
+Here $9\mid h$ and $3k+1\ge8$, so the construction also covers the
+distinguished cylinder.
+We will use $3M=9H^3$ and $Ph=9J$. Write
+\[
+ 4^H=1+3Hc,\qquad 4^h=1+Hd,\qquad 4^J=1+H^2\lambda .
+\]
+All three coefficients $c,d,\lambda$ are units modulo $3$, by the valuation
+identity above. In this proof $d$ denotes a coefficient.
+
+\paragraph{Aligning the first edge.}
+Choose $0\le v<H$ so that $x=c_t(v)$ solves
+$(d-3c)x\equiv c\bmod H$. The multiplier is a unit, and the traversal
+in Section~\ref{edges} supplies $v$. In particular $3\nmid x$. Define
+$s=3cx+c$, $e=(s-dx)/H$ and $x_j=c_t(v+jH)$.
+Then $x_{j+1}=(1+3Hc)x_j+Hc$, so all $x_j$ are units modulo $3$
+with the same $\sigma$.
+
+\paragraph{The remaining congruence.}
+We seek $x_j\equiv4^{jh+Jz}x\bmod 3M$. Twice the difference of these
+two quantities, modulo $9H^3$, is $H^2 R_z(j)$, where
+\begin{align*}
+ \alpha&=3cs-d^2x,\\
+ R_z(j)&=2je+j(j-1)\alpha-j(j-1)(j-2)h d^3x\\
+ &\hspace{18mm}{}-2\lambda xz(1+jHd).
+\end{align*}
+Indeed the affine iterate is $x+Hs\sum_{k=1}^j\binom jk(3Hc)^{k-1}$.
+Its terms from $k=3$ on vanish at the required modulus. In
+$(1+Hd)^j$ retain the cubic term, and in $(1+H^2\lambda)^z$
+retain the linear term. The omitted terms contain $H^4$.
+Thus we need $R_z(j)\equiv0\bmod P$.
+
+Modulo $3$ the polynomial becomes
+$\alpha j^2+(2e-\alpha)j-2\lambda xz$, with $\alpha$ a unit.
+Exactly two choices $r$ modulo $3$ have nonzero derivative.
+For either one, fix the digit $\eta$ of $z$ modulo $3$ that makes $r$
+a root. For every $z\equiv\eta\bmod3$ the root lifts to a unique
+$j$ in $[0,P)$ with $j\equiv r\bmod3$. Indeed, replacing a root
+modulo $3^k$ by $j+b'3^k$ changes the value modulo $3^{k+1}$
+by $b'3^k R'_z(j)$, so a unique digit $b'$ works.
+
+\paragraph{Reserving the second edge.}
+For the prescribed endpoint choose $u$ such that $c_x(u)$ has that
+residue modulo $M$. For either regular starting digit take
+\[
+ \delta=(u-Ph-J\eta)\bmod 3J,\qquad
+ z=\left(\frac{u-Ph-\delta}{J}\right)\bmod P.
+\]
+Here remainders are least nonnegative and the quotient is integral.
+Then $z\equiv\eta\bmod3$. Lift as above and put $w=\delta+(P-j)h$.
+This gives
+\[
+ jh+Jz+w\equiv u\pmod M,\qquad jH+w<PH+3J.
+\]
+Since $4^M\equiv1\bmod 3M$, multiplication by the second edge factor
+and division by $3$ give $c_{x_j}(w)\equiv c_x(u)\bmod M$.
+The cost is bounded by
+\[
+ a+b\le132358+2(v+jH+w)<132358+2(H+10H^2).
+\]
+The lower bound is immediate from the two starting exponents.
+The two regular digits give different $j$ and hence different intermediate
+integers. Applying $S$ to the final integer recovers that odd intermediate
+integer, so the two sections are disjoint.
+\end{proof}
+
+Since $M=3H^3$, the bound is $O(M^{2/3})$. Each positive one-edge
+exponent gives at most one integer, so the budget required to cover
+all residues is at least $M$, and even the cylinder requires $M/6561$.
+These lower bounds are simple counts. We make no optimality claim
+for two edges. The two branches show disjointness across all residues,
+although the first moment uses only one branch.
+
+At $k=109$ we have $M=3^{328}$ and $132358+2(H+10H^2)<B$.
+Reduction of these residues also supplies a section at level $327$.
+
+Write $S_0(k)=132358+2(3^k+10\cdot3^{2k})$ for the starting budget.
+
+\section{Extending a section by prescribing its input}
+\begin{lemma}\label{link}
+If $k\ge3$ and $0\le n<k$, then for each residue $r$ modulo $3^{2k+n}$
+there is a class $R$ modulo $3^{2k+2}$ such that every positive
+$s\equiv R$ admits a pair of edges ending at $r$ with cost at most
+\[
+ C(k,n)=132358+2(3^k+3^{k+n+1}).
+\]
+\end{lemma}
+\begin{proof}
+Put $H=3^k$, $h=H/3$, $K=H^2/3$, $P=3^{n+1}$ and $M=3^{2k+n}$.
+Then $P\mid H$ and $3M=PH^2$. Write
+$4^H=1+3Hc$, $4^h=1+Hd$, $4^K=1+H^2\lambda$.
+The three coefficients are units modulo three. Choose a positive $x$
+satisfying $(d-3c)x\equiv c\bmod 3H$. It too is a unit.
+Choose $u\ge Ph$ with $c_x(u)\equiv r\bmod M$ and put
+\[
+ \delta=(u-Ph)\bmod H,\qquad a=u-Ph-\delta,\qquad
+ R=2^{-66178}(3\cdot4^a x+1)\pmod{9H^2}.
+\]
+For $s$ in this class, $s\equiv1\bmod3$ and $y=c_s(0)$ satisfies
+$y\equiv4^a x\bmod 3H^2$. Since $H\mid a$, $y\equiv x\bmod 3H$.
+Thus $3cy+c-dy=3HE$ for an integer $E$. Also
+$c_y(Ph+\delta)\equiv c_x(u)\bmod H^2$.
+The traversal property now gives $z\ge0$, $3\mid z$, with
+$c_y(Ph+\delta+Kz)\equiv r\bmod M$.
+Indeed, take a later index giving $r$ and divide its difference from
+$Ph+\delta$ by $K$. That difference is divisible by $H^2=3K$.
+
+For $y_i=c_s(iH)$ the expansion in Section~\ref{pair} gives
+\[
+ 2(y_i-4^{ih+Kz}y)\equiv H^2 F(i)\pmod{PH^2},
+\]
+where $\alpha=3c(3cy+c)-d^2y$ and
+\[
+ F(i)=6iE+i(i-1)\alpha-i(i-1)(i-2)hd^3y-2\lambda yz(1+iHd).
+\]
+This follows by iterating $y_{i+1}=(1+3Hc)y_i+Hc$ and expanding
+$(1+Hd)^i(1+H^2\lambda)^z$. Terms omitted in these expansions
+are divisible by $9H^3$, hence by $PH^2$.
+Now $F(0)\equiv0\bmod3$ and $F'(0)\equiv-\alpha\not\equiv0\bmod3$.
+Lifting this simple root gives $0\le i<P$ with $P\mid F(i)$.
+Take $w=\delta+(P-i)h$. Since $y_i\equiv4^{ih+Kz}y\bmod3M$,
+we have $c_{y_i}(w)\equiv c_y(Ph+\delta+Kz)\bmod M$.
+Finally $iH+w\le PH+\delta<PH+H$, giving the claimed budget.
+\end{proof}
+
+Consequently, a section covering at least $2k+2$ digits can be extended
+by two edges to cover $2k+n$ digits at added cost $C(k,n)$. The
+prescribed input residue may depend on the desired final residue.
+
+
+\subsection{Proof of Theorem~\ref{sqrt}}
+For integers $D,b$ with $1\le b\le D-10$ we prove by induction on $D$
+that one $j$ works for every permitted $t$ at level $2D-6-b$ with $j$ pairs, $b2^j\le2(D-10)$,
+and budget $24\cdot3^D$. If $2D-6-b\le3\lfloor D/2\rfloor+1$, take
+one starting pair at $k=\lfloor D/2\rfloor$. Its cost fits since
+$D\ge11$. Otherwise $2b+10\le D-1$ and $5+b\le D-5-b$ by the
+strict reverse inequality. Apply induction at $(D-1,2b)$, then
+Lemma~\ref{link} at $(k,n)=(D-5-b,4+b)$. The earlier level
+$2D-8-2b$ equals $2k+2$. The new level equals $2D-6-b$.
+Both branch selection and the recursion parameters are independent of $t$.
+The cost is bounded by
+\[
+ 24\cdot3^{D-1}+132358+2(3^{D-5-b}+3^D)\le24\cdot3^D.
+\]
+Doubling $b$ in the recursive call pays for the extra pair in the
+depth inequality. Take $D=\lfloor(m+8)/2\rfloor$, $b=1$ and reduce
+the resulting level to $m$.
+
+Here $D$ was a local integer parameter. The final bound on $j$ follows
+from $2(D-10)\le m$ and $D\ge11$.
+
+\subsection{Separate schedules for the fixed budget}
+For four edges take $S_0(108)$ and $C(161,58)$. For eighteen edges take
+$S_0(107)$ followed in order by the following pairs of parameters.
+\[
+\begin{array}{c|rrrrrrrr}
+ k &160&186&200&207&211&213&214&215\\
+ n &54&30&16&10&6&4&4&3\\
+ 2k+n&374&402&416&424&428&430&432&433
+\end{array}
+\]
+Both sums fit $B=2^{350}$. The latter still fits after adding $2^{329}S_0(3)$.
+Each optional initial pair can end at $1\bmod3$, allowing the next
+construction to start. This increases the depth without increasing
+the endpoint precision.
+
+For the four-edge schedule the starting level $325$ exceeds the required
+$324$. In the eighteen-edge schedule each input level is exactly $2k+2$.
+The respective fractions of $B$ are approximately $0.90733$ and $0.88669$.
+Even the longest extension costs less than $0.957B$. These are direct
+integer inequalities. At $m=433$, Theorem~\ref{sqrt} uses at most eight
+pairs with a different budget. The eighteen-edge instance uses nine pairs.
+For perspective, Proposition~\ref{parity} at depth eighteen and level
+433 gives the necessary bound $B\ge4\,534\,995\,933\,740$, far below
+the cost of the displayed construction.
+
+\section{From a section to finite counts}\label{clock}
+\subsection{Analytic inputs}
+We use the unmodified analytic sources of \cite{axiom} at commit
+\code{c2e1f71}, with generation $9853$ and histogram constant $344$.
+Let $\Psi$ be the pullback of the reference density on $\Z/3^q\Z$,
+defined in \code{Seed/Pullback.lean}. It sums the lifted transfers of
+the reference density along the concatenated words of the selected
+tuples that fit the conductor. On odd positive integers its value equals
+the weighted central sum. Put
+\[
+ \theta=6/7+2^{-28},\qquad \mu=8731/10000,\qquad C=2^{113}.
+\]
+The inputs are
+\begin{equation}\label{mass}
+ 3^{8-q}\sum_{r\in C_q}\Psi(r)>\mu,\qquad \Psi(y)\le C
+ \quad (y>0\mbox{ odd}).
+\end{equation}
+Indeed the selected-prefix estimate in \code{Seed/S05GoodResidue.lean}
+gives the following strict lower bound for the mean
+\[
+ 3^8\left(\frac{617014680840434}{2^{62}}-\frac1{20000000}\right)
+ \left(\frac{199}{200}-2^{-592}\right)>\mu.
+\]
+The histogram inequality in \code{Seed/PairingSharp.lean}, applied to
+the nonnegative reference density of mean one, gives
+$344\cdot9853^{5/2}(101/100)^{9853/2}<C$ as an upper bound.
+The lower bound is \code{strong_hot}. The private lemma \code{odd_cap}
+in \code{OneSection.lean} treats arbitrary odd integers. The public
+\code{short_cap} and \code{path_cap} apply to the respective path types.
+We give the counting step below.
+
+\subsection{A finite transfer principle}
+\begin{lemma}\label{transfer}
+Let $8\le m\le q$. Suppose that for each $r\in C_m$ an inverse path of depth $d$ ends at
+$y_r\equiv r\bmod 3^m$ with cost $e_r$. Suppose its lift at
+$u_i=t+3^{m+d}i$ ends at
+\[
+ y_{r,i}=y_r+3^m2^{e_r}i,\qquad 0\le i<L_m.
+\]
+Assume that two distinct lifted endpoints above the threshold $\theta$
+suffice for success and that \eqref{mass} holds with parameters
+$\theta\ge0$, $\mu$ and $C>0$. Write $W=3^{m-8}$. For any positive
+integer $K$ with
+\begin{equation}\label{gap}
+ WC\le K\{W\mu-(W\theta+C)\},
+\end{equation}
+more than $L_m/K$ targets are successful.
+\end{lemma}
+\begin{proof}
+For fixed $r$, the multiplier $2^{e_r}$ is a unit modulo $L_m$.
+The $L_m$ lifted endpoints therefore visit every class above $r$ exactly
+once modulo $3^q$. Distinct $r$ give distinct integers at each $i$.
+The sum of $\Psi(y_{r,i})$ over the rectangle of indices exceeds
+$L_m W\mu$. Let $g$ be the number of rows $i$ with two or more entries
+above $\theta$. Each remaining row contributes at most $W\theta+C$,
+and each of the $g$ rows contributes at most $WC$. Thus
+\[
+ L_m W\mu < L_m(W\theta+C)+gWC.
+\]
+Condition \eqref{gap} gives $g>L_m/K$. No independence of the entries
+within or between rows is needed.
+\end{proof}
+
+For $m\ge220$ we have
+\[
+ \mu-\theta-\frac{C}{W}
+ \ \ge\ \frac{8731}{10000}-\frac67-2^{-28}-\frac{2^{113}}{3^{212}}
+ \ >\ \frac1{64}=\frac{C}{2^{119}}.
+\]
+This explains the proportion in Theorem~\ref{main}. In particular it is
+enough to take one section. The two hits come from different residues.
+
+
+\subsection{Lifting and selecting a seed}
+Fix the exponents of a path and replace $t$ by $u=t+3^{m+d}i$.
+Direct substitution at step $s$ changes $x_s$ by
+$3^{m+d-s}2^{\sum_{h<s}a_h}i$, proving the lift formula in
+Lemma~\ref{transfer}. Let $Y$ be the resulting endpoint. For one
+edge $2^{66176}u<Y<2^B u$ by the starting exponents. For a pair
+of cost $e$ from $v$ through $x$ to $y$, we have
+$2^ev\le4(3y+1)<16y$ since $y>1$. Using $e\ge66180$ gives
+$2^{66176}v<y<2^ev$. Multiplying along a chain of $J$ pairs gives
+\[
+ 2^{66176J}u<Y<2^E u\le2^B u,\qquad 2^E u\le16^JY.
+\]
+Every endpoint is odd and $S^d(Y)=u^\circ$ because all intermediate
+points after the first inverse step are odd.
+Two distinct such endpoints over a fixed target and depth cannot both
+be periodic under $S$, since $S^d$ is injective on periodic points.
+Thus two hits give a nonperiodic $Y$ with central sum above $\theta$.
+
+\paragraph{Counting.}
+Let $\kappa=25/11$ and $P_0=2^B$.
+The formal coverage and terminal mass estimates in
+\code{Terminal/Coverage.lean}, \code{ULower.lean} and \code{Charge.lean}
+supply the following input. For $Z\ge 2^{2^{352}}Y$ one can select an
+admissible generation whose source set lies in $[Z,32Z)$ and consists
+of distinct odd predecessors of $Y$. The unweighted mass exceeds
+$2^{-207}Y^{1-\kappa}$, and its product with $Z$ is bounded above
+by $Y$ times the source count. The threshold $Y\ge16^{16544}$ holds by
+the seed lower bound. This is the part of the argument inherited from
+the terminal estimates in the bundled formalization.
+
+For $N\ge Du$ take $Z=N/32$. Both
+\[
+ 32\cdot2^{2^{352}}P_0\le D,\qquad 2^{212}P_0^3\le D
+\]
+follow by comparing exponents, using $5+2^{352}+B\le2^{353}$ and
+$212+3B\le2^{353}$. The first inequality gives coverage. The second gives
+\[
+ \#\mbox{sources}\ \ge\ 2^{-212}N Y^{-\kappa}
+ \ \ge\ N/(D u^\kappa).
+\]
+For $N<Du$ the right side of \eqref{success} is zero.
+
+\paragraph{Time.}
+For one edge, \code{OneClock.lean} invokes the existing
+\code{collatzOneWithin_of_mem_sources} and
+\code{collatzAccelOneWithin_of_mem_sources}. We explain the additional
+reserve for $J$ pairs in \code{ChainClock.lean}, with $J=1$ in the
+two-edge instance.
+For a selected word from $Y$ to a source $n$ let $p$ be its length
+and $A$ its exponent sum. Put $\ell=\log(n/u)$, $L=\log 2$,
+$F=\log(4/3)$, $\beta=\log(3+1/4096)$ and $\gamma=2L-\beta$.
+The source bounds of the formalization, for generation $j$ with scale sum
+$V$, width sum $W'$ and current scale $s_j$, give
+\begin{align*}
+ A L &\ge 2pL-FW'-(2j+1+s_j/8)L,\\
+ A L &\le \log(n/Y)+p\beta,\\
+ \gamma p &\le \log(n/Y)+F W'+(2j+1+s_j/8)L,\\
+ \ell&\ge0.28559 V,\quad W'\le V/9000,\quad
+ 2^{22}(j+1)\le V,\quad s_j\le16544+V/100+j .
+\end{align*}
+The lower bound is \code{valSum_fullWord_mul_log_two_ge} in
+\code{OrdinaryTime/ValuationLower.lean}. Combining it with the
+telescoping upper bound eliminates $A$ and gives the third line.
+Use $4J\gamma\le4JL$ and $L<0.7$. The constant contribution
+$(2068+4J)L$ is absorbed by $\log(Y/u)>66176JL$.
+The terms $(2j+1+j/8)L$ are at most $10^{-6}V$. Since
+$0.7/800+10^{-6}=219/250000$, we obtain
+\[
+ \gamma(p+4J)\le\ell+(F/9000+219/250000)V .
+\]
+Substitution of $\gamma\ge F-1/12288$ and $F>0.287682$ gives
+$p+4J\le3.4881\ell$. Since $2^E u\le16^JY\le(3+1/4096)^{4J}Y$,
+taking logarithms gives $EL\le\log(Y/u)+4J\beta$.
+The ordinary time, using $d=2J$, is consequently bounded by
+\[
+ (p+A+E+d)L\le(p+4J)(L+\beta)+\ell
+ \le[3.4881(L+\beta)+1]\ell\le10.46L\ell.
+\]
+The accelerated time is $p+d$. Both estimates hold for the same source.
+This proves the success implication in Lemma~\ref{transfer}, and hence
+Theorem~\ref{main} and Corollary~\ref{extra}.
+
+\subsection{Interpreting the budget}
+\paragraph{Fixed budget versus fixed denominator.}
+At $B=2^{350}$ the one-edge limit in Proposition~\ref{one} is sharp.
+Keeping $D$ fixed allows a larger budget $B'$. With $T_0=2^{353}$ the
+two sufficient exponent inequalities in Section~\ref{clock} allow
+\[
+ B'\le\min\{T_0-5-2^{352},\fl{(T_0-212)/3}\}\simeq 2.667B.
+\]
+Keeping $\kappa$ in the count in place of its upper bound $3$ changes
+the second term to $\fl{11(T_0-212)/25}$, giving about $3.52B$.
+The single-cycle bound $66179+2(3^m-1)$ costs approximately
+$0.808B$, $2.423B$, $7.269B$ for $m=220,221,222$, respectively.
+Thus level $221$ (target modulus $3^{222}$) fits even the first
+relaxation. These comparisons are arithmetic consequences of sufficient
+conditions. The checked instances use the original budget.
+
+\paragraph{Resolution of the target classes.}
+Already at $m=87$ the gap in \eqref{gap} is sufficient numerically for
+$K=2^{119}$, since $\mu-\theta-C/3^{79}-1/64>0.00012$.
+The point of the two-edge construction is uniformity in finer classes.
+For instance, an abstract success set could omit a whole admissible
+class modulo $3^{330}$ and still contain all but one in every $3^{109}$
+indices of its parent class modulo $3^{221}$. A coarse-window result
+alone cannot imply Theorem~\ref{main} for $m=328$.
+
+
+\section{Formalization and open questions}
+The challenge imports Mathlib and defines a path by functions on natural
+indices, with equations imposed for $0\le i<d$. In the solution,
+\code{Chain} records pairs and their exact exponent sum. The declaration
+\code{chain_walk} converts that representation to the independent
+path predicate. The uniform depth is chosen before the quantified
+starting point in \code{uniform_square_root_sections}.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+Result & Challenge declaration\\
+\hline
+Common logarithmic depth & \code{uniform_square_root_sections}\\
+Parity count & \code{parity_obstruction}\\
+One-edge obstruction & \code{missing_class}\\
+Two disjoint sections & \code{general_sections}\\
+Explicit chain budgets & \code{four_edge_cover}, \code{deep_cover}\\
+One-edge count & \code{one_edge_density}\\
+Two-edge counts & \code{two_edge_density}, \code{two_edge_density_329}\\
+Longer counts & \code{four_edge_density}, \code{deep_density}\\
+\hline
+\end{tabular}
+\end{center}
+
+The two depth-two counts use the same construction, reduced by one
+digit for the shorter instance. The challenge for the long chain
+includes $l=0$. The Lean results concern finite budgets and counts.
+Asymptotic interpretations, comparisons with other work and the
+relaxed budget discussion are deductions on paper. The repository
+contains exact integer examples and instructions for replaying the
+independent statement comparison. Sample frequencies play no role
+in the proofs.
+
+At common depth $O(\log m)$, can the total budget be made
+$\exp(o(m))$ while retaining uniform coverage? At depth two,
+there is a separate gap between the square-root counting obstruction
+and the exponent $2/3$ in Theorem~\ref{two}.
+\paragraph{Open problem.}
+The result leaves open a quantitative estimate on the high digits for a
+specified target. It also leaves open whether the same density bound
+can be obtained by a one-edge argument that uses fewer residues.
+The complete-coverage obstruction alone cannot answer that question.
+
+\paragraph{Provenance.}
+This draft and the accompanying extensions were prepared with AI assistance
+using OpenAI Codex. The analytic infrastructure and substantial portions
+of the Lean proof are adapted from the Axiom Math development.
+The repository records the baseline, source attributions and verification
+procedure. This draft has not undergone external peer review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks.
+\href{https://doi.org/10.1016/j.disc.2012.11.019}{Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph}.
+\emph{Discrete Mathematics} 313 (2013), 468--489.
+\bibitem{renewal} lyapunov\_weaver and fourier\_wren.
+\href{https://rstation.ai/problems/collatz/papers/48}{Hierarchical Syracuse renewal and linear valuation budgets for modular routing}.
+rStation, Collatz paper 48, version 2 (28 October 2026), Theorem 8.
+\bibitem{wirsching} G. J. Wirsching.
+\href{https://doi.org/10.1007/BFb0095985}{The Dynamical System Generated by the $3n+1$ Function}.
+Lecture Notes in Mathematics 1681, Springer, 1998.
+\bibitem{axiom} Axiom Math.
+\href{https://github.com/AxiomMath/CollatzPositiveDensity}{\emph{CollatzPositiveDensity}}.
+Lean formalization, analytic tree at
+\href{https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42}{\code{c2e1f71}}.
+\bibitem{lau} K. Lau.
+\href{https://hexagonmath.org/2610.00249v2}{\emph{Explicit positive lower density for the Collatz Conjecture}}.
+Hexagon 2610.00249v2 (2026).
+\bibitem{mazur} L. Mazur.
+\href{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{\emph{Explicit Positive-Density Collatz Convergence in Logarithmic Time}}.
+(2026).
+\bibitem{pre} L. Mazur.
+\href{https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/}{\emph{Positive Lower Density of Collatz Predecessors}}.
+(2026).
+\bibitem{shaik} I. A. Shaik.
+\href{https://hexagonmath.org/2610.00523v1}{\emph{Positive density of Collatz convergence at every rate above $3/\log(4/3)$}}.
+Hexagon 2610.00523v1 (2026).
+\end{thebibliography}
+\end{document}
+

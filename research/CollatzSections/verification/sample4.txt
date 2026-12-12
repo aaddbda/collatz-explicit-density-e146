@@ -1,0 +1,4 @@
+k = 4 endpoint digits = 13
+420 instances, two paths per instance
+SHA256 of compact JSON exponent pairs 0e800057958cc4fb192d3ef96b0465069b0c5377299b05ce987f52beadc7ea80
+t=1, residue 6275, exponents [(132596, 85814), (125468, 88190)]
