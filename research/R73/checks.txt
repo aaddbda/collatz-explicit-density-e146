@@ -1,0 +1,12 @@
+support rows 399 positive-length zero runs checked 224
+matched weighted scans 77 prior cross-checks 6 window witnesses 24
+packing required excess [(5, 19), (6, 14), (7, 5), (8, 1)]
+smallest single-path bound (Fraction(531441, 4294967296), 12, 5)
+packing excess, feasible cases, no zeros, longest run 2 23 0 4
+packing excess, feasible cases, no zeros, longest run 3 28 0 3
+packing excess, feasible cases, no zeros, longest run 4 31 0 2
+packing excess, feasible cases, no zeros, longest run 5 36 19 1
+packing excess, feasible cases, no zeros, longest run 6 38 33 1
+packing excess, feasible cases, no zeros, longest run 8 39 39 0
+root 96421 first cost >=20 21
+root 147967 first cost >=20 21

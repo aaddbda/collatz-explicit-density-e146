@@ -1,0 +1,54 @@
+N q k cap e-range period 1 1 10 16 20 24 59049
+mean 0.3745901654474437 zeros 19
+window 1 minimum average 0.0 first index 4211
+window 2 minimum average 0.024293452268466353 first index 49321
+window 4 minimum average 0.06021806504577398 first index 3392
+window 8 minimum average 0.14124435873236507 first index 30986
+window 16 minimum average 0.19955998662044294 first index 43403
+window 32 minimum average 0.27517541906854603 first index 23153
+window 64 minimum average 0.304937733708357 first index 28013
+N q k cap e-range period 1 1 10 16 21 24 59049
+mean 0.2831707592122257 zeros 19
+window 1 minimum average 0.0 first index 4211
+window 2 minimum average 0.024293452268466353 first index 49321
+window 4 minimum average 0.05660910566803068 first index 44216
+window 8 minimum average 0.11467210639966652 first index 42755
+window 16 minimum average 0.1640426706871949 first index 56525
+window 32 minimum average 0.22548004843702074 first index 53528
+window 64 minimum average 0.24083359276119154 first index 53528
+N q k cap e-range period 2 1 10 16 20 24 177147
+mean 0.3591051389230415 zeros 198
+window 1 minimum average 0.0 first index 377
+window 2 minimum average 0.016920863825362176 first index 167419
+window 4 minimum average 0.04940149822505191 first index 44216
+window 8 minimum average 0.11995407623180654 first index 30986
+window 16 minimum average 0.1840685284914798 first index 45590
+window 32 minimum average 0.2602820170650375 first index 23153
+window 64 minimum average 0.2862065900808375 first index 146111
+N q k cap e-range period 2 1 10 16 21 24 177147
+mean 0.2714648813707754 zeros 201
+window 1 minimum average 0.0 first index 377
+window 2 minimum average 0.016920863825362176 first index 167419
+window 4 minimum average 0.040724528749706224 first index 103265
+window 8 minimum average 0.09632054796384182 first index 30986
+window 16 minimum average 0.15063667551294202 first index 130883
+window 32 minimum average 0.20401125133867026 first index 172033
+window 64 minimum average 0.22270888320053928 first index 112577
+N q k cap e-range period 3 1 10 16 20 24 531441
+mean 0.34435749461408705 zeros 872
+window 1 minimum average 0.0 first index 377
+window 2 minimum average 0.014314679589006118 first index 344566
+window 4 minimum average 0.04448686890100362 first index 357686
+window 8 minimum average 0.10173398703045677 first index 30986
+window 16 minimum average 0.15813718867684656 first index 515795
+window 32 minimum average 0.23652861978916917 first index 405883
+window 64 minimum average 0.2644982160809377 first index 146111
+N q k cap e-range period 3 1 10 16 21 24 531441
+mean 0.2603164262836799 zeros 881
+window 1 minimum average 0.0 first index 377
+window 2 minimum average 0.014314679589006118 first index 344566
+window 4 minimum average 0.03057819724199362 first index 40571
+window 8 minimum average 0.08391603901691269 first index 30986
+window 16 minimum average 0.13021834337632754 first index 130883
+window 32 minimum average 0.18479450933773478 first index 526327
+window 64 minimum average 0.2037391293570181 first index 29606

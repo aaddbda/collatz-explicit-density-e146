@@ -1,0 +1,2 @@
+'R74.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R74.local_R6_H2' depends on axioms: [propext, Classical.choice, Quot.sound]

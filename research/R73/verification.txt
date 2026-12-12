@@ -1,0 +1,4 @@
+support rows 399 positive-length zero runs checked 224
+matched weighted scans 77 prior cross-checks 6 window witnesses 24
+cross-algorithm full rows 3, theoretical means 14, broad-window witnesses 14
+unique weighted settings 91

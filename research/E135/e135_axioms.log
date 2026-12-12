@@ -1,0 +1,19 @@
+'positive_density_collatz_reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_of_coprime_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'collatzDensity_lt_e135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_density_collatz_reaches_one_e135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_one_e135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e135' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e135' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+135
+7917

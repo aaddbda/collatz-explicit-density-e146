@@ -1,0 +1,12 @@
+cost rows 980 band rows 735 full direct checks N=1 k=8, cost witnesses 48
+witness 3 12 2411281 [28511278209, 24536630970, 173937450654] denominator 1099511627776
+witness 2 15 2 [732612144699, 40058245441296, 20866854958029] denominator 35184372088832
+N=2 r L 5 1 RMSE constant sqrt linear 1.984 0.931 0.333
+N=2 r L 5 2 RMSE constant sqrt linear 0.781 0.334 0.381
+N=2 r L 5 8 RMSE constant sqrt linear 0.661 0.809 0.953
+N=2 r L 7 1 RMSE constant sqrt linear 0.484 0.357 0.93
+N=2 r L 7 2 RMSE constant sqrt linear 0.0 0.402 0.782
+N=2 r L 7 8 RMSE constant sqrt linear 0.484 0.605 0.718
+N=2 r L 13 1 RMSE constant sqrt linear 0.331 0.537 0.975
+N=2 r L 13 2 RMSE constant sqrt linear 0.433 0.716 0.997
+N=2 r L 13 8 RMSE constant sqrt linear 0.661 0.774 0.878

@@ -1,0 +1,1 @@
+'R72.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

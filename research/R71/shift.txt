@@ -1,0 +1,4 @@
+3 eta/Lambda 0.791504 J 1.206055 full J False half J True reached [0, 1, 2]
+5 eta/Lambda 0.895996 J 1.014954 full J False half J True reached [0, 1, 2]
+7 eta/Lambda 0.905182 J 0.855604 full J True half J True reached [0, 1, 2]
+9 eta/Lambda 0.892143 J 0.727087 full J True half J True reached [0, 1, 2]

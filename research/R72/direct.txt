@@ -1,0 +1,2 @@
+missing classes confirmed 12
+minimum sufficient prefix cost distribution [(0, 3024), (1, 1566), (2, 2493), (3, 1574), (4, 1576), (5, 1282), (6, 1393), (7, 136), (8, 66), (9, 12)]

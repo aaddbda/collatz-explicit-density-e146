@@ -1,0 +1,18 @@
+N q k cap e-range period 1 1 10 16 20 24 59049
+mean 0.3745901654474437 zeros 19
+window 1 minimum average 0.0 first index 4211
+window 2 minimum average 0.024293452268466353 first index 49321
+window 4 minimum average 0.06021806504577398 first index 3392
+window 8 minimum average 0.14124435873236507 first index 30986
+window 16 minimum average 0.19955998662044294 first index 43403
+window 32 minimum average 0.27517541906854603 first index 23153
+window 64 minimum average 0.304937733708357 first index 28013
+N q k cap e-range period 2 1 10 16 21 24 177147
+mean 0.2714648813707754 zeros 201
+window 1 minimum average 0.0 first index 377
+window 2 minimum average 0.016920863825362176 first index 167419
+window 4 minimum average 0.040724528749706224 first index 103265
+window 8 minimum average 0.09632054796384182 first index 30986
+window 16 minimum average 0.15063667551294202 first index 130883
+window 32 minimum average 0.20401125133867026 first index 172033
+window 64 minimum average 0.22270888320053928 first index 112577

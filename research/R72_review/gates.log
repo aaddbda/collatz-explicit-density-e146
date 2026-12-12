@@ -1,0 +1,2 @@
+'R72Review.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPosDens.Dbad_lt_Dsc' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,46 @@
+N=2 q=1 k=3 b=8 roots=486 J/2=0.648438 TV=0.407552 R=1.606339
+passes joint shifted squared geometric actual: 9 247 5 0 486
+minima P P2 geometric support (value@root): 0.07096354@547 0.05899429@547 0.004646274@187 0.1851852@91
+N=2 q=1 k=3 b=12 roots=486 J/2=0.648438 TV=0.407552 R=1.606339
+passes joint shifted squared geometric actual: 300 476 180 0 486
+minima P P2 geometric support (value@root): 0.265625@205 0.450531@619 0.009097422@79 0.2592593@205
+N=2 q=1 k=3 b=16 roots=486 J/2=0.648438 TV=0.407552 R=1.606339
+passes joint shifted squared geometric actual: 471 486 430 0 486
+minima P P2 geometric support (value@root): 0.4811198@556 0.9401436@556 0.00964389@79 0.5925926@205
+N=3 q=1 k=3 b=8 roots=1458 J/2=0.603027 TV=0.363118 R=1.758362
+passes joint shifted squared geometric actual: 0 0 0 0 1458
+minima P P2 geometric support (value@root): 0.02457682@547 0.02015519@547 0.0007344455@565 0.0617284@205
+N=3 q=1 k=3 b=12 roots=1458 J/2=0.603027 TV=0.363118 R=1.758362
+passes joint shifted squared geometric actual: 1 418 1 0 1458
+minima P P2 geometric support (value@root): 0.1131185@205 0.1659944@1816 0.001363642@2023 0.09876543@205
+N=3 q=1 k=3 b=16 roots=1458 J/2=0.603027 TV=0.363118 R=1.758362
+passes joint shifted squared geometric actual: 323 1308 198 0 1458
+minima P P2 geometric support (value@root): 0.1665039@2140 0.2931654@2140 0.001508699@2023 0.2098765@205
+N=4 q=1 k=3 b=8 roots=4374 J/2=0.552816 TV=0.323364 R=1.873021
+passes joint shifted squared geometric actual: 0 0 0 0 4374
+minima P P2 geometric support (value@root): 0.00785319@2023 0.004536688@3868 0.0001380254@2023 0.02057613@205
+N=4 q=1 k=3 b=12 roots=4374 J/2=0.552816 TV=0.323364 R=1.873021
+passes joint shifted squared geometric actual: 0 0 0 0 4374
+minima P P2 geometric support (value@root): 0.03385417@6397 0.03517503@3784 0.0002751801@6397 0.03292181@205
+N=4 q=1 k=3 b=16 roots=4374 J/2=0.552816 TV=0.323364 R=1.873021
+passes joint shifted squared geometric actual: 0 78 0 0 4374
+minima P P2 geometric support (value@root): 0.06551107@6388 0.065061@6433 0.0003064628@6397 0.06995885@205
+N=4 q=2 k=3 b=8 roots=13122 J/2=0.805528 TV=0.560181 R=10.193103
+missing root classes and targets: [(673, [7]), (3436, [6]), (4426, [7]), (5128, [7]), (7234, [7]), (9997, [6]), (10987, [7]), (11689, [7]), (13795, [7]), (16558, [6]), (17548, [7]), (18250, [7])]
+passes joint shifted squared geometric actual: 0 0 0 0 13110
+minima P P2 geometric support (value@root): 0.00261773@6397 0.001512229@3868 4.600846e-05@6397 0.006858711@5047
+N=4 q=2 k=3 b=12 roots=13122 J/2=0.805528 TV=0.560181 R=10.193103
+passes joint shifted squared geometric actual: 0 0 0 0 13122
+minima P P2 geometric support (value@root): 0.01128472@6397 0.01172501@10345 9.172671e-05@6397 0.01097394@6766
+N=4 q=2 k=3 b=16 roots=13122 J/2=0.805528 TV=0.560181 R=10.193103
+passes joint shifted squared geometric actual: 0 0 0 0 13122
+minima P P2 geometric support (value@root): 0.02185059@15262 0.021687@12994 0.0001021543@6397 0.02331962@6766
+N=5 q=1 k=3 b=8 roots=13122 J/2=0.507477 TV=0.290731 R=1.951663
+passes joint shifted squared geometric actual: 0 0 0 0 13122
+minima P P2 geometric support (value@root): 0.002085368@3868 0.0007650079@3868 2.128313e-05@565 0.006858711@5047
+N=5 q=1 k=3 b=12 roots=13122 J/2=0.507477 TV=0.290731 R=1.951663
+passes joint shifted squared geometric actual: 0 0 0 0 13122
+minima P P2 geometric support (value@root): 0.008789062@11041 0.007727629@11041 4.892789e-05@2023 0.01097394@6766
+N=5 q=1 k=3 b=16 roots=13122 J/2=0.507477 TV=0.290731 R=1.951663
+passes joint shifted squared geometric actual: 0 0 0 0 13122
+minima P P2 geometric support (value@root): 0.01895142@4921 0.02115778@4921 5.816744e-05@6397 0.02331962@6766

@@ -1,0 +1,4 @@
+Jmin bits 333 L bits 165
+exponent 351.8038 histogram bits 201
+budget fraction 0.0029296875
+suffix squared error <2^-500, gate 2^-295, conditional on stopped descent

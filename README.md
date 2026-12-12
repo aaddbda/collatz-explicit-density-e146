@@ -5,7 +5,13 @@
 
 Companion paper, constant anatomy, spectral probes, and reproducible precomputation scripts for tightening the explicit triple-exponential lower-density tower exponent in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity) from **`E_tow = 163`** (`1 / 2^2^2^163`) down to **`E_tow = 146`** (`1 / 2^2^2^146`). The external headline constants (`g = 101/100`, `10.46 log n`, `3.4881 log n`, `t^(25/11)`) are unchanged; the internal bootstrap-transfer and propagation-tail constants are re-tuned (see the paper, Table 1).
 
-## Headline Comparison
+## Later results
+
+- [E135 Lean proofs](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e135) and [verification records](research/E135/) improve the triple exponential bound for individual targets.
+- [Inverse Collatz paths and explicit predecessor bounds (PDF)](research/CollatzSections/paper/main.pdf) gives a common-depth construction and a double exponential bound for a positive fraction of targets in finite progressions.
+- [Research index and reproducibility guide](research/) covers the two results, their different quantifiers and the ongoing fixed-target experiments through R74.
+
+## E146 comparison
 
 | Track / Milestone | Gap $G$ | $r_*(\mathrm b)$ | $A_*(\mathrm b)$ | $a_{\mathrm{mx}}(\mathrm b)$ | $N_*$ | Conductor $q_*$ | Tower $E_{\mathrm{tow}}$ | Relative density gain |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |

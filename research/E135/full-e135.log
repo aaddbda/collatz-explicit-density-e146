@@ -1,0 +1,19 @@
+Resolving dependencies
+Building Challenge.E135
+⚠ [2038/2038] Built Challenge.E135 (802ms)
+warning: Challenge/E135.lean:60:8: declaration uses `sorry`
+warning: Challenge/E135.lean:65:8: declaration uses `sorry`
+warning: Challenge/E135.lean:73:8: declaration uses `sorry`
+warning: Challenge/E135.lean:83:8: declaration uses `sorry`
+warning: Challenge/E135.lean:95:8: declaration uses `sorry`
+Build completed successfully (2038 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, collatzDensity_lt_e135, positive_density_collatz_reaches_one_e135, positive_density_collatz_and_collatzAccel_reaches_one_e135, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e135, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e135, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.E135
+Building Solution.E135
+Build completed successfully (4415 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, collatzDensity_lt_e135, positive_density_collatz_reaches_one_e135, positive_density_collatz_and_collatzAccel_reaches_one_e135, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e135, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e135, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution.E135
+Running nanoda kernel on solution
+Nanoda num_threads=24
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
