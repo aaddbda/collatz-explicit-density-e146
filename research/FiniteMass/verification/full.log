@@ -1,0 +1,10 @@
+python3 dual.py
+['R99.compatF', 'R99.childRed', 'R99.gateRed', 'R99.asSum', 'R99.startObs', 'R99.nextObs', 'R99.project', 'R99.blocked', 'R99.shiftGate', 'R99.mass', 'R99.codeEq', 'R99.mid', 'R99.endEq', 'R99.terminal', 'R99.rotate', 'R99.iterate', 'R99.lastRot', 'R99.peel', 'R99.launch', 'R99.endObs', 'R99.tailProof', 'R99.routePoint', 'R99.upSet', 'R99.splitEnergy', 'R99.projectFreq', 'R99.bottom', 'R99.partialEnergy', 'R99.parse', 'R99.centered', 'R99.distCenter', 'R99.distinct', 'R99.restricted', 'R99.lowDigit', 'R99.compare', 'R99.comparison', 'R99.path99', 'R99.low99', 'R99.boost99', 'R99.done99', 'Audit99.joint', 'Audit99.height', 'Audit99.projected']
+{'githash': '11acb17ec6b07a8f9e9173e6845197929540936b', 'version': '4.35.0-rc2'}
+SHA256 848370788b337d61b21be1677e5a7d93983e27a794b2ff05f1567966c5f7ae56
+checked names ['Audit99.height', 'Audit99.joint', 'Audit99.projected', 'R99.asSum', 'R99.blocked', 'R99.boost99', 'R99.bottom', 'R99.centered', 'R99.childRed', 'R99.codeEq', 'R99.compare', 'R99.comparison', 'R99.compatF', 'R99.distCenter', 'R99.distinct', 'R99.done99', 'R99.endEq', 'R99.endObs', 'R99.gateRed', 'R99.iterate', 'R99.lastRot', 'R99.launch', 'R99.low99', 'R99.lowDigit', 'R99.mass', 'R99.mid', 'R99.nextObs', 'R99.parse', 'R99.partialEnergy', 'R99.path99', 'R99.peel', 'R99.project', 'R99.projectFreq', 'R99.restricted', 'R99.rotate', 'R99.routePoint', 'R99.shiftGate', 'R99.splitEnergy', 'R99.startObs', 'R99.tailProof', 'R99.terminal', 'R99.upSet']
+axioms ['Classical.choice', 'Quot.sound', 'propext']
+Bytes 384130737 SHA256 848370788b337d61b21be1677e5a7d93983e27a794b2ff05f1567966c5f7ae56
+Nanoda exit 0 elapsed 1000.4
+Lean exit 0 elapsed 1078.6
+Both kernels accepted the same export

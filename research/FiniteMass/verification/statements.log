@@ -1,0 +1,11 @@
+'Audit99.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit99.height' depends on axioms: [propext]
+'Audit99.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Audit99.shared : (D h k : ℕ) → ℕ → (Branch → Kernel (X D) (X (h + k))) → Prop :=
+fun D h k n K =>
+  ∃ S,
+    9999 * 3 ^ (D + 2 * n) < 10000 * S.card ∧
+      ∀ x ∈ S, ∀ (b : Branch), ∃ y z, R92.reaches D n x y ∧ (K b).path y z ∧ 43 / 500 < actual h k z
+def Audit99.uniform : (D h k : ℕ) → (Branch → Kernel (X D) (X (h + k))) → Prop :=
+fun D h k K => ∀ (b : Branch) (x : X D), 521 / 1000 ≤ (K b).run (proj (splitD h k) (actual h k)) x
+replaying Statements
