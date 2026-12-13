@@ -4,7 +4,7 @@ The analytical development comes from [Axiom Math](https://github.com/AxiomMath/
 
 ## Review the changes in four parts
 
-The [review-r70 branch](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r70) starts at 7dbce04. Its final Git tree matches f7f06cf. The main branch preserves the original snapshot. The first group keeps the pinned analytical sources available offline. Reviewers can skip it after verifying the hashes.
+The [review-r70 branch](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r70) starts at 7dbce04. Both 71814ee and f7f06cf resolve to Git tree `c2024bf728784716c0e238c8298a9b3f8388a8ca`, verified with `git rev-parse 71814ee^{tree} f7f06cf^{tree}` in a clone containing both commits. The main branch preserves the original snapshot. The first group keeps the pinned analytical sources available offline. Reviewers can skip it after verifying the hashes.
 
 | Commit | Files | Scope |
 |---|---:|---|

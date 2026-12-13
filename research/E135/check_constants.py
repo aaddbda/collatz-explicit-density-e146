@@ -221,7 +221,7 @@ u_b_hi = Fraction(u_b_hi_num, 10**8)
 v_b_hi_num = math.ceil((z0 * cbt_log_hi / ((z0 - 1)**2)) * 10**8)
 v_b_hi = Fraction(v_b_hi_num, 10**8)
 
-# ---- Minimal N_* ----
+# ---- Selected N_* ----
 l2_d15_lo = Fraction(693147180559945, 10**15)
 l2_d15_hi = Fraction(693147180559946, 10**15)
 lg_d15_lo = Fraction(9950330853168, 10**15)
@@ -407,3 +407,7 @@ print("Parameter snapshot matches. Conductor",q_star)
 print("Tower slack",200*2**E_tow-800-317*q_star)
 print("History slack",H_hist-Fraction(25*wd_total_coeff,64*cap_denom))
 print("Tail slack",gap_to_6_7-Fraction(200,2**70))
+
+assert (slack_b_lo, slack_b_hi) == (3532428780980, 3532428780981)
+assert str(slack_b) == pathlib.Path(__file__).with_name("bootstrap.txt").read_text().strip()
+print("Bootstrap slack", slack_b_lo, "< slack * 10^15 <", slack_b_hi)

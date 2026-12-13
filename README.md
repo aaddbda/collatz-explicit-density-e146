@@ -2,7 +2,9 @@
 
 For a prescribed positive target coprime to three, review [E135 at e135-v1](research/E135/TABLE.md). The [R70 paper](research/CollatzSections/paper/main.pdf) gives a double exponential denominator for **more than a fraction 2⁻¹¹⁹** of the targets u in each specified finite progression. **The proof does not guarantee i = 0.** The density bound depends on the selected u through u^(25/11).
 
-[Review guide](research/) · [Parameter table](research/E135/TABLE.md) · [Eleven statements](research/DECLARATIONS.md) · [Run the checks](research/REPLAY.md) · [Source changes](research/NOTICE.md)
+[Evidence index](research/EVIDENCE.md) · [Review guide](research/) · [Parameter table](research/E135/TABLE.md) · [Eleven statements](research/DECLARATIONS.md) · [Run the checks](research/REPLAY.md) · [Source changes](research/NOTICE.md)
+
+This paper repository includes the R70 analysis snapshot. For E146 and E135 use the [separate Lean fork](https://github.com/aaddbda/CollatzPositiveDensity). The [R99 review branch](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r99-finite-mass/research/FiniteMass) covers a finite model only.
 
 ## E146 paper and upstream submission
 
@@ -13,7 +15,7 @@ Companion paper, constant anatomy, spectral probes, and reproducible precomputat
 
 ## Later results
 
-- [E135 Lean proofs](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e135) and [verification records](research/E135/) improve the triple exponential bound for individual targets.
+- [E135 Lean proofs](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) and [verification records](research/E135/) improve the triple exponential bound for individual targets.
 - [Inverse Collatz paths and explicit predecessor bounds (PDF)](research/CollatzSections/paper/main.pdf) gives a common-depth construction and a double exponential bound for a positive fraction of targets in finite progressions.
 - [Research index and reproducibility guide](research/) covers the two results, their different quantifiers and the ongoing fixed-target experiments through R74.
 
@@ -26,15 +28,15 @@ Companion paper, constant anatomy, spectral probes, and reproducible precomputat
 | **Submitted `E146` (PR #6)** | **`6144`** | **`4`** | **`56/25`** | **`199/100`** | **`8667`** | **44 digits ($\sim 4.739 \times 10^{43}$)** | **`146`** | **$2^{2^{2^{163}} - 2^{2^{146}}}\times$** |
 
 - **Lean 4 formalization branch**: [`aaddbda/CollatzPositiveDensity` (`improve-tower-e146`)](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e146)
-- **Upstream PR**: [`AxiomMath/CollatzPositiveDensity#6`](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6) (open)
+- **Upstream PR**: [`AxiomMath/CollatzPositiveDensity#6`](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6)
 - **Trust anchor untouched**: `Challenge/Basic.lean`, `Comparator/comparator.json` and `lakefile.toml` are byte-identical to upstream `c2e1f71`. The sharpened statements live in the companion `Challenge/E146.lean` (with `collatzDensity_lt_e146`), checked by `Comparator/comparator_e146.json`.
-- **Lean verification (`v4.35.0-rc2`)**: `lake build` (4413 jobs, 0 warnings); 0 `sorry` in `CollatzPosDens/` and `Solution/` (the `sorry`s in `Challenge/{Basic,E146}.lean` are the challenge statements themselves); `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all nine exported theorems. The proofs use `decide +kernel` (kernel reduction) but no `native_decide`. See [`verification/`](verification/) for logs.
+- **Lean verification (`v4.35.0-rc2`)**: `lake build` (0 warnings in the recorded run); 0 `sorry` in `CollatzPosDens/` and `Solution/` (the `sorry`s in `Challenge/{Basic,E146}.lean` are the challenge statements themselves); `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all nine exported theorems. The proofs use `decide +kernel` (kernel reduction) but no `native_decide`. See [`verification/`](verification/) for logs.
 
 ## Contents
 
 - [`paper/main.tex`](paper/main.tex) — LaTeX source (single source of truth for the PDF).
 - [`paper/refs.bib`](paper/refs.bib) — Bibliography.
-- [`paper/collatz_explicit_density_e146.pdf`](paper/collatz_explicit_density_e146.pdf) — PDF compiled from `main.tex` with Tectonic.
+- [`paper/collatz_explicit_density_e146.pdf`](paper/collatz_explicit_density_e146.pdf) — PDF compiled from `main.tex` with Tectonic. Distribute this seven-page version. Printing HTML can flatten nested exponents. Verify the archived PDF against [its SHA256](research/records.sha256).
 - [`scripts/`](scripts/) — exact rational precomputation (`round35_*`, `round36_e146_constants.py`), JSON outputs, 24-thread C++17 hot-cylinder solver and the Level-3 spectral-gap probe. Scripts write their JSON next to themselves (no machine-specific paths).
 - [`verification/`](verification/) — saved build / axiom-audit / comparator logs.
 - [`Makefile`](Makefile) — `make paper`, `make scripts`.
