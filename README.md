@@ -15,7 +15,8 @@ Companion paper, constant anatomy, spectral probes, and reproducible precomputat
 
 - [E135 Lean proofs](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e135) and [verification records](research/E135/) improve the triple exponential bound for individual targets.
 - [Inverse Collatz paths and explicit predecessor bounds (PDF)](research/CollatzSections/paper/main.pdf) gives a common-depth construction and a double exponential bound for a positive fraction of targets in finite progressions.
-- [Research index and reproducibility guide](research/) covers the two results, their different quantifiers and the ongoing fixed-target experiments through R74.
+- [R99 finite-model mass bounds](research/FiniteMass/) give two reachable mass witnesses for more than 99.99% of starting residues, one per branch. The witnesses may coincide. A prescribed integer target is not guaranteed to succeed.
+- [Research index and reproducibility guide](research/) separates the three results and their quantifiers.
 
 ## E146 comparison
 

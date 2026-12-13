@@ -4,6 +4,7 @@ For each prescribed positive target coprime to three, the review version is [E13
 
 | Review task | Start here |
 |---|---|
+| Review the R99 finite model | [Statements and scope](FiniteMass/) · [Proof outline](FiniteMass/PROOF.md) · [42-declaration record](FiniteMass/verification/full.log) |
 | Check E135 against the earlier [E146 paper](../paper/) | [Parameters, margins and arithmetic script](E135/TABLE.md) |
 | Inspect the eleven R70 results | [Paper to Lean crosswalk](DECLARATIONS.md) |
 | Repeat the kernel checks | [Commands and working directories](REPLAY.md) |
@@ -22,6 +23,10 @@ The [comparison log](E135/full-e135.log), [exit code](E135/full-e135.exit) and [
 For each m ≥ 15, a common depth 2j with 2^j ≤ m works for every admissible starting value and every requested residue modulo 3^m. Each path costs at most 24 · 3^floor((m+8)/2) in total exponent. An exact-depth counting obstruction complements the construction.
 
 For the separate schedules in the paper, more than a fraction 2^(-119) of targets in each indicated finite progression satisfy a predecessor density bound with double exponential denominator 2^(2^353) and target factor u^(25/11). The good set works simultaneously for all counting cutoffs. It need not contain the initial target. The snapshot reproduces the R70 source tree with Git tree ID `0f76d190663dd4a868e9f4a34140df415fa572aa`. See [attribution and scope](CollatzSections/NOTICE.md).
+
+## Finite mass on two branches
+
+[R99](FiniteMass/) gives a projected expectation of at least 0.521 for every route start. In the larger finite entry space, more than 99.99% of starts admit a reachable point of actual mass above 0.086 on each branch. These are separate assertions with different domains. The common set still allows exceptions. This result concerns residues in the finite model, with no new bound for the natural density of integers reaching 1.
 
 ## Work in progress
 
