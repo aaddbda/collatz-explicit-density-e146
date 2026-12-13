@@ -411,3 +411,5 @@ print("Tail slack",gap_to_6_7-Fraction(200,2**70))
 assert (slack_b_lo, slack_b_hi) == (3532428780980, 3532428780981)
 assert str(slack_b) == pathlib.Path(__file__).with_name("bootstrap.txt").read_text().strip()
 print("Bootstrap slack", slack_b_lo, "< slack * 10^15 <", slack_b_hi)
+print(f"Bootstrap margin = {float(slack_b):.12e} ({float(slack_b):.6%} of budget). "
+      "The 1e-15 interval width describes rounding precision.")

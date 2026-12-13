@@ -40,7 +40,9 @@ Companion paper, constant anatomy, spectral probes, and reproducible precomputat
 - [`paper/collatz_explicit_density_e146.pdf`](paper/collatz_explicit_density_e146.pdf) — PDF compiled from `main.tex` with Tectonic. Distribute this seven-page version. Printing HTML can flatten nested exponents. Verify the archived PDF against [its SHA256](research/records.sha256).
 - [`scripts/`](scripts/) — exact rational precomputation (`round35_*`, `round36_e146_constants.py`), JSON outputs, 24-thread C++17 hot-cylinder solver and the Level-3 spectral-gap probe. Scripts write their JSON next to themselves (no machine-specific paths).
 - [`verification/`](verification/) — saved build / axiom-audit / comparator logs.
-- [`Makefile`](Makefile) — `make paper`, `make scripts`.
+- [`Makefile`](Makefile) — `make pdf` (also available inside `paper/`), `make paper`, `make scripts`.
+
+To rebuild the paper, run `make pdf` at the repository root or in `paper/`. A local build can differ in metadata from the archived PDF. Restore the archived file before checking its published digest, or build in a separate checkout.
 
 ## Reproducing E146 from the paper repository root
 
