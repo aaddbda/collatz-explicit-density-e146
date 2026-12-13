@@ -1,13 +1,14 @@
 TECTONIC ?= tectonic
 PYTHON ?= python3
 
-.PHONY: all paper scripts clean
+.PHONY: all pdf paper scripts clean
 
 all: paper
 
+pdf: paper
+
 paper:
-	cd paper && $(TECTONIC) -X compile main.tex
-	mv paper/main.pdf paper/collatz_explicit_density_e146.pdf
+	$(MAKE) -C paper pdf TECTONIC="$(TECTONIC)"
 
 scripts:
 	$(PYTHON) scripts/round36_e146_constants.py
