@@ -2,6 +2,10 @@
 import json,sys,hashlib
 from pathlib import Path
 required = set(json.loads((Path(__file__).resolve().parents[1]/"verification/export_names.json").read_text()))
+if sys.argv[2:] == ["--foundation"]:
+    required = {"R91.joined", "R97.firstBound"}
+elif sys.argv[2:]:
+    raise SystemExit("unknown selection")
 allowed={'propext','Classical.choice','Quot.sound'}
 seen=set()
 axioms=set()

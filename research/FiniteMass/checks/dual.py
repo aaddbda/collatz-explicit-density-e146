@@ -1,7 +1,13 @@
 """Check an export of the actual R99 declarations using two independent kernels."""
-import hashlib, json, os, subprocess as sp, time, tempfile
+import sys, hashlib, json, os, subprocess as sp, time, tempfile
 from pathlib import Path
 names = json.loads((Path(__file__).resolve().parents[1]/"verification/export_names.json").read_text())
+if sys.argv[1:] not in ([], ["--foundation"]):
+    raise SystemExit("unknown selection")
+module = "Statements"
+if sys.argv[1:]:
+    module = "Foundation"
+    names = ["R91.joined", "R97.firstBound"]
 axioms=['propext','Classical.choice','Quot.sound']
 prims='Quot Quot.mk Quot.lift Quot.ind Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam'.split()
 def sha(p):
@@ -13,9 +19,9 @@ with tempfile.TemporaryDirectory(dir=os.environ['TMPDIR']) as tmp:
     config=Path(tmp)/'nanoda.json'
     print(names, flush=True)
     with export.open('wb') as dst:
-        sp.run(['leanexport','Statements','--',*names,*axioms,*prims],stdout=dst,check=True)
+        sp.run(['leanexport',module,'--',*names,*axioms,*prims],stdout=dst,check=True)
     export.chmod(0o400)
-    sp.run(["python3","inspect99.py",export],check=True)
+    sp.run(["python3",str(Path(__file__).with_name("inspect99.py")),export,*sys.argv[1:]],check=True)
     fingerprint=sha(export)
     print('Bytes',export.stat().st_size,'SHA256',fingerprint,flush=True)
     config.write_text(json.dumps(dict(use_stdin=False,export_file_path=str(export),
