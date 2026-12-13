@@ -1,0 +1,19 @@
+name: Review evidence
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the public proof history without building it
+        run: git clone --single-branch --branch e135-v1 --no-checkout https://github.com/aaddbda/CollatzPositiveDensity.git "$RUNNER_TEMP/fork"
+      - name: Check arithmetic, provenance and archived evidence
+        run: bash research/review.sh "$RUNNER_TEMP/fork"

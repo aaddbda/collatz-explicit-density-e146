@@ -2,12 +2,15 @@
 
 Use Linux, Git, Elan, Python 3.10+, GNU coreutils and bubblewrap with user namespaces enabled. The projects pin Lean v4.35.0-rc2. Network access is required for uncached dependencies. Run each block from the paper repository root, using a fresh destination for each clone. For all three projects the comparator entry point is `lake comparator --config=FILE`. A successful build alone does not establish kernel acceptance.
 
+The [evidence index](EVIDENCE.md) distinguishes archived checks from fresh runs. **Run each entire block.** E135 and E146 revisions belong to the Lean fork. The paper checkout does not contain those commits. The timing comments below are separate warm-cache observations. Leave memory for both checkers.
+
 ## E135 for individual targets
 
 ```bash
 set -e
 FORK="$(mktemp -d)/proof"
 git clone --branch e135-v1 https://github.com/aaddbda/CollatzPositiveDensity.git "$FORK"
+test "$(git -C "$FORK" rev-parse HEAD)" = b85933d191c99774e059a963785a32c6e2c8f3c8
 python3 research/E135/check_constants.py
 (
   cd "$FORK"
@@ -16,7 +19,7 @@ python3 research/E135/check_constants.py
   lake env which nanoda_bin
 )
 python3 research/E135/replay.py "$FORK" --threads 24 --show-config
-python3 research/E135/replay.py "$FORK" --threads 24
+python3 research/E135/replay.py "$FORK" --threads 24  # allow about 63 min for E135
 ```
 
 The [archived log](E135/full-e135.log) records 24 Nanoda workers and acceptance by both kernels. It did not capture a shell command. The portable wrapper above reconstructs the check using the tagged inputs and the local toolchain's Nanoda path. It changes the worker count and preserves the names and permitted axioms. For the default worker count use this alternative in the same shell after preparation.
@@ -33,12 +36,16 @@ DIR="$(mktemp -d)/proof"
 git clone https://github.com/aaddbda/CollatzPositiveDensity.git "$DIR"
 (
   cd "$DIR"
-  git checkout --detach 6c161770363aaa00e6829a12d4350d9b5b71ffd8
+  revision=6c161770363aaa00e6829a12d4350d9b5b71ffd8
+  git checkout --detach "$revision"
+  test "$(git rev-parse HEAD)" = "$revision"
+  test -f Challenge/Basic.lean
+  test -f Challenge/E146.lean
   lake exe cache get
   lake build Solution Solution.E146
   export PATH="$(dirname "$(lake env which nanoda_bin)"):$PATH"
-  lake comparator --config=Comparator/comparator.json
-  lake comparator --config=Comparator/comparator_e146.json
+  lake comparator --config=Comparator/comparator.json       # about 51 min
+  lake comparator --config=Comparator/comparator_e146.json  # about 52 min
 )
 ```
 

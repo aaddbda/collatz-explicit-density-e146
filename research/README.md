@@ -2,6 +2,17 @@
 
 For each prescribed positive target coprime to three, the review version is [E135, tag e135-v1](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) at `b85933d`. The R70 double exponential bound covers **more than a fraction 2⁻¹¹⁹** in each specified progression. **It does not guarantee i = 0.** Its density constant depends on the selected u through u^(25/11).
 
+[Evidence index](EVIDENCE.md) · [Reproduction costs](REPLAY.md) · [Lean fork](https://github.com/aaddbda/CollatzPositiveDensity)
+
+| Result | Scope for a prescribed target |
+|---|---|
+| E146 | Earlier explicit bound, submitted in PR #6 |
+| E135 | Stronger bound for every eligible target |
+| R70 | Double exponential bound for a positive fraction in specified progressions |
+| [R99](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r99-finite-mass/research/FiniteMass) | Finite residues only. No new integer density result |
+
+Run `bash research/review.sh /path/to/Lean-fork` from this repository on Linux with Python 3.11+ for the lightweight CI checks. The fork must contain the e135-v1 tag and its history. This does not invoke Lean.
+
 | Review task | Start here |
 |---|---|
 | Review the R99 finite model | [Statements and scope](FiniteMass/) · [Proof outline](FiniteMass/PROOF.md) · [42-declaration record](FiniteMass/verification/full.log) |

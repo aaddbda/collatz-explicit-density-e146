@@ -39,11 +39,13 @@ The conductor is $q_* = \lceil1668728(101/100)^{N_*}\rceil$.
 
 ## Arithmetic margins at E135
 
+The bootstrap margin is 1 − budPlus, approximately 0.00353243. The interval below has width 10⁻¹⁵. Its width measures rounding precision. The [exact numerator and denominator](bootstrap.txt) are checked using rational arithmetic. The script checks arithmetic consistency given the bridge coefficients. The bridge inequalities require the Lean proofs.
+
 | Check | Certificate | Remaining margin |
 |---|---|---|
 | Bootstrap budget | upper bound approximately 0.996467571219 | strictly between 3532428780980 and 3532428780981 units of 10⁻¹⁵ |
 | [History](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/CollatzPosDens/Recipe/PhHhist.lean) | (25/64)(37783/77) ≤ 200 | 41025/4928 |
-| [Tail](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/CollatzPosDens/Recipe/NstarTail.lean) | 94753013/136892773 + 200/2⁷⁰ < 6/7 | 158085547/958249411 − 200/2⁷⁰ |
+| [Tail](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/CollatzPosDens/Recipe/NstarTail.lean) | 94753013/136892773 + 200/2⁷⁰ < 6/7 | 23329309018091062266764516341/141412653147999347368848785408 |
 | [Tower](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/CollatzPosDens/Recipe/PhTowerConstantExp.lean) | 800 + 317q* < 200 · 2¹³⁵ | 86189890429906780338521349446170177537160 |
 
 Run `python3 research/E135/check_constants.py` from the paper repository root with assertions enabled. The script reads [bridge coefficients](bridge_rows.json), evaluates the selected N* = 7917 and compares the result to [the full parameter snapshot](constants.json). The latter includes the schedule, deadlines, widths, discount and tail constants. The stored gap_to_6_7 precedes the last tail correction. Decimal values are for display. This calculation checks the selected parameters without asserting optimality or independently proving the bridge inequalities.
