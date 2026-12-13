@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[cmex10]{amsmath}\usepackage{amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two-branch mass bounds in a finite Collatz model}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\begin{document}
+\newcommand{\source}{https://github.com/aaddbda/collatz-explicit-density-e146/tree/07d8e01bee30db7a5f9615f8a8b8d50565ec00b6/research/FiniteMass}
+\newcommand{\src}[1]{\href{\source/#1.lean}{\texttt{#1}}}
+\newcommand{\topline}[1]{\noindent{\color{ink}\small\bfseries R99 \quad / \quad FINITE MASS \hfill #1}\par\smallskip\hrule\medskip}
+\newcommand{\av}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\topline{TECHNICAL REPORT \quad 13 DEC 2026}
+{\color{ink}\LARGE\bfseries Two-branch mass bounds in a finite\\[3pt] Collatz model\par}
+\medskip
+For more than $99.99\%$ of the starting residues, each of two prescribed branches has a path to an endpoint of mass above $0.086$. A second estimate holds at every intermediate start, with the mass averaged over its high digits. This report gives the finite model and a proof outline linked to the Lean development.
+
+\section*{1 \quad Statements and scope}
+Write $X(s)=\Z/3^s\Z$, with the uniform measure. Set
+\[
+ h=3518810501581751276887196528,\quad k=408,\quad m=h+k,
+ \qquad D=m+22,\quad n=(2^{167}-D)/2.
+\]
+The operators act from left to right on samples. Expectations act in the reverse direction on functions. Section 2 defines the arrows and the mass $f$.
+\[
+ X(2^{167})\ \xrightarrow{\ n\ \mathrm{steps}\ }\ X(D)
+ \ \xrightarrow{\ K_b\ }\ X(m)\ \xrightarrow{\ \mathrm{reduction}\ }\ X(k).
+\]
+Let $\Pi f(z)=3^{-h}\sum_{v=0}^{3^h-1} f((z\bmod 3^k)+3^kv)$ and let $K_b F(y)$ denote the expected value of $F$ at the output of branch $b$ from $y$.
+
+\begin{theorem}[Uniform projected bound]
+For every $y\in X(D)$ and $b\in\{2,4\}$,
+\[
+ K_b(\Pi f)(y)\ge 521/1000.
+\]
+\end{theorem}
+\begin{theorem}[Common set for the actual mass]
+There exists $S\subset X(2^{167})$ with $10000|S|>9999\cdot 3^{2^{167}}$ such that for each $x\in S$ and each $b\in\{2,4\}$ there are $y\in X(D)$ and $z\in X(m)$ satisfying
+\[
+ x\ \mathrm{reaches}\ y\ \mathrm{in}\ n\ \mathrm{steps},\qquad
+ z\in\mathrm{supp}\,K_b(y,\cdot),\qquad f(z)>43/500.
+\]
+\end{theorem}
+The witnesses may depend on $b$. They need neither coincide nor be distinct. The exceptional set may contain a prescribed start. A family of starts of size at most $3^{2^{167}}/10000$ could lie entirely inside it.
+
+\textbf{Formal interface.} In \src{Statements}, the declarations \code{Audit99.projected}, \code{Audit99.joint} and \code{Audit99.height} give the two assertions and $D+2n=2^{167}$. All proportions refer to finite residue spaces. No conclusion about the natural density of integers reaching $1$ follows here.
+
+\newpage
+\topline{MODEL}
+\section*{2 \quad The mass and the sampling laws}
+Use least nonnegative representatives and reduce after each map to the indicated space. Draws are independent and uniform on the stated integer ranges.
+
+\textbf{Mass.} Put $g=m+2$, $H=3g+3$. A word $w$ of length $g$ begins with $(2,2+2i)$ or $(4,1+2i)$ for $0\le i<H$. Each remaining letter is in $[1,H]$. Write $E_j=\sum_{\ell=1}^j w_\ell$, $E_0=0$ and
+\[
+ \beta_j=\sum_{\ell=1}^j 3^{\ell-1}2^{-E_\ell},
+ \qquad g_0=g,\qquad g_{i+1}=\lfloor 9g_i/10\rfloor\quad(0\le i<24).
+\]
+Keep words with $\beta_{g_{24}}\le1$ and $(E_r-E_l-2(r-l))^2\le400(r-l)$ on each consecutive interval of $0,g_{24},g_{23},\ldots,g_0$. For $z\in X(m)$ define
+\[
+ f(z)=3^g\!\!\!\sum_{\substack{w\ \mathrm{kept}\\ \beta_g\equiv1+9z\pmod{3^g}}}2^{-E_g}.
+\]
+The congruence uses inverses of powers of two. The truncation leaves the weights unnormalized. The two prefix families contribute to the same function $f$.
+
+\textbf{Reachability.} At a step $X(d+2)\to X(d)$ put $L=32d$, $T=18L+2$ and write the input as $9v+r$, $0\le r<9$. Choose the unique even $a\in[2,18]$ making the quotient integral for $t=0$. Draw $0\le t<L$ and output
+\[
+ 2^T v+\frac{2^T(1+3r)-2^{a+18t}-12}{27}.
+\]
+A sequence of $n$ such choices defines reachability. Each step consumes two digits.
+
+\textbf{Route.} At $u\in X(D)$ choose the unique even $a\in[2,18]$ with $2^a(1+3u)\equiv4\bmod 27$. Let $i$ be the sum of two draws from $[0,5\cdot3^{212})$. Start at $v=(2^{a+18i}(1+3u)-4)/27$ in $X(D-2)$. Perform 19 turns. The first uses $(E,t)=(4,1)$ for branch 2 and $(5,3)$ for branch 4. All others use $(2,1)$.
+
+For turns 1 through 18 take $(q,W)=(3,17\cdot3^{213})$, and for turn 19 take $(9,3^{215})$. Put $y=2^E v+t$, draw $0\le A<W/q$, $0\le B<W$, and set $s=qA+B$. Choose the unique $j\in[s,s+q)$ making the following quotient integral, then update
+\[
+ v\gets\frac{4^j(1+3y)-4}{3q}.
+\]
+Each turn consumes $\log_3 q$ digits, giving $2+18+2=22$ in total. The two branches encode different initial exponent pairs in \code{firstPair}.
+
+\small\textbf{Definitions.} \src{Mass}, \src{Joint93}, \src{Operator}, \src{Target}, \src{Rotation}, \src{Route}.
+\normalsize
+\newpage
+\topline{PROJECTED ESTIMATE}
+\section*{3 \quad From the route law to a uniform bound}
+Fix $y$ and $b$. Write $\rho(i)=3^k\Pr[z\bmod 3^k=i]$ under $K_b(y,\cdot)$. We need an estimate uniform in the two fixed parameters.
+
+\textbf{Conditioning.} A complete block of $q$ offsets has one admissible offset. The block decomposition in \src{Block99} replaces the selected offset by a uniform offset with an indicator multiplied by $q$. The base-four logarithmic coordinate in \src{Rotate99} commutes with reduction. Iterating the identities through the middle turns and treating the terminal gate separately gives \code{routePoint} in \src{Route99}.
+
+Specifically, for $Q=3^{410}$ there is one unconditioned law $p$ on $\Z/Q\Z$ and an injection $c$ from $X(k)$ to this group such that, simultaneously for every $i$,
+\[
+ \Pr[z\bmod 3^k=i]=9p(c(i)),\qquad \rho(i)=Qp(c(i)).
+\]
+The simultaneous choice matters when summing over $i$. The entry parameters of $p$ depend only on the branch and the start.
+
+\textbf{Spectral estimate.} With $\widehat p(a)=\sum_x p(x)e^{2\pi iax/Q}$, the zero coefficient is one. At each modulus the frequencies divisible by three descend to the preceding modulus by compatibility of the laws. The remaining frequencies form one band. The centered Parseval identity and \code{allEnergy} give
+\[
+ Q^{-1}\sum_x |Qp(x)-1|^2
+ =\sum_{a\ne0}|\widehat p(a)|^2
+ =\sum_{s=0}^{409}\mathrm{fullBand}(s)\le 6\cdot10^{-8}.
+\]
+The first 215 bands vanish by exact averaging. The quantitative estimate for the remaining 195 bands is the input from \src{Finish98}. See \src{Law99}, \src{Parse99} and \src{Finish99} for the reduction and normalization. Injectivity and nonnegativity give
+\[
+ \av_i(\rho(i)-1)^2\le \frac9Q\sum_x|Qp(x)-1|^2\le5.4\cdot10^{-7}.
+\]
+Thus the restriction costs a single factor of nine.
+
+\textbf{Mass certificate.} The seven prefix pairs $(4,1),(2,2),(2,4),(4,3),(2,6), (4,5),(2,8)$ in \src{Cert97} give base mass at least $0.53771$. The charge is at most $0.00037$. The selected marginal $p_0$ of \src{Final96} satisfies $0\le p_0\le322$, $\av p_0\ge0.531$ and $K_b(\Pi f)(y)\ge\av_i\rho(i)p_0(i)$. Expanding $(p_0+17000(\rho-1))^2\ge0$ and using $p_0^2\le322p_0$ gives
+\[
+ K_b(\Pi f)(y)\ge
+ \frac{33678\cdot0.531-17000^2\cdot5.4\cdot10^{-7}}{34000}
+ >0.52138.
+\]
+This proves Theorem 1 using the cited formal estimates.
+\newpage
+\topline{ACTUAL MASS AND VERIFICATION}
+\section*{4 \quad Extracting paths for both branches}
+Write $p_b=K_b(\Pi f)$ and $r_b=K_b(f-\Pi f)$. Projection removes the mean of the residual. The route preserves uniform averages and Jensen's inequality bounds the squared norm. By \src{Transfer93}, \src{Route} and \code{secondMoment} in \src{Final95},
+\[
+ \av r_b=0,\qquad \av |r_b|^2\le\av f^2\le84000^2 .
+\]
+Let $A$ average over the $n$ reachability steps from Section 2. The decay estimate applied to the centered residual gives
+\[
+ \av_{x\in X(2^{167})}|A r_b(x)|^2\le 2^{-50}\,84000^2 .
+\]
+The depth certificate in \src{Certificate} checks the integer inequality
+$2^{4000}D^{53}<(D+2n)^{53}$ used in this estimate.
+
+\textbf{Failure forces a large residual.} If branch $b$ fails at $x$, every reachable $y$ has $K_bf(y)\le0.086$. The common-set proof uses the weaker baseline $p_b(y)\ge0.466$ from the four-prefix certificate. Thus $r_b(y)\le-0.380$ at every such $y$, so $A r_b(x)\le-0.380$. Squaring, averaging and taking the union over both branches bounds the fraction of failures by
+\[
+ \frac{2\cdot84000^2}{2^{50}\cdot0.380^2}<0.000087<\frac1{10000}.
+\]
+Outside that union each branch has a reachable average above the threshold, hence a supported endpoint above it. This proves Theorem 2. See \src{Exceptions}, \src{Joint93} and \code{done99} in \src{Finish99}.
+
+\textbf{What remains open.} A prescribed integer would need a sufficiently large or suitably distributed set of entry residues. The finite theorem supplies no such coverage. Integer lifting, exponent costs, time bounds and a counting argument would also need justification.
+
+\section*{Verification record}
+The \href{\source}{source snapshot at \texttt{07d8e01}} contains 64 local Lean modules and a manifest for shared sources. Its \href{\source/verification/full.log}{historical log} records Lean and Nanoda accepting the same 384130737-byte export for 42 declarations and dependencies. The reported axioms are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+In \code{research/FiniteMass}, run \code{bash quick.sh} to check hashes, the inventory and 918 reduced cases. This checks the archive only. The \href{\source/README.md}{build guide} separates elaboration from high-memory export replay. The reorganized snapshot has yet to undergo a cold build and a fresh dual-kernel run. This report summarizes the formal proofs and introduces no new kernel check.
+\end{document}

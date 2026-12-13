@@ -2,7 +2,7 @@
 
 **For more than 99.99% of the starting residues in one finite space, both branches reach mass strictly above 0.086.** The same set of starts works for both branches. The result allows exceptions, including a prescribed start. It gives no natural-density bound for integers reaching 1.
 
-[Lean statements](Statements.lean) · [Proof outline](PROOF.md) · [Axiom output](verification/statements.log) · [Dual-kernel record](verification/full.log) · [Source provenance](NOTICE.md)
+[English technical report](report/report.pdf) · [TeX source](report/report.tex) · [Lean statements](Statements.lean) · [Proof outline](PROOF.md) · [Axiom output](verification/statements.log) · [Dual-kernel record](verification/full.log) · [Source provenance](NOTICE.md)
 
 ## What the two bounds measure
 
@@ -39,3 +39,5 @@ The last command prints the public definitions and axiom dependencies. The [arch
 **High-memory operation.** A full rebuild and especially export replay can exhaust a 32 GiB workstation. The quick check does neither. For a new export check after building, use a suitable high-memory host with leanexport, leanchecker and nanoda_bin available in the Lake environment, then run `bash kernels.sh`. The export is temporary. The driver checks its digest before and after the two sequential runs. Build layout and tool changes may affect the digest.
 
 For this release, the source and reduced checks were rerun and Statements was re-elaborated against the original cached dependencies. The new single-directory layout has not been cold-built or independently replayed through both kernels. The historical record is preserved separately.
+
+Rebuild the four-page report with `cd report && tectonic report.tex`. The report links to the proof snapshot at `07d8e01`.
