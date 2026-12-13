@@ -1,0 +1,6 @@
+/.lake/
+/CollatzPosDens/
+/CollatzPosDens.lean
+__pycache__/
+*.olean*
+*.ilean

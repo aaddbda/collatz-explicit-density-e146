@@ -1,0 +1,200 @@
+name = "CollatzPosDens"
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "CollatzPosDens"
+
+[[lean_lib]]
+name = "Band98"
+
+[[lean_lib]]
+name = "Bands"
+
+[[lean_lib]]
+name = "Base97"
+
+[[lean_lib]]
+name = "Block93"
+
+[[lean_lib]]
+name = "Block99"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Cap95"
+
+[[lean_lib]]
+name = "Cert97"
+
+[[lean_lib]]
+name = "Certificate"
+
+[[lean_lib]]
+name = "Chain95"
+
+[[lean_lib]]
+name = "Chain98"
+
+[[lean_lib]]
+name = "Clock94"
+
+[[lean_lib]]
+name = "Decay"
+
+[[lean_lib]]
+name = "Diff98"
+
+[[lean_lib]]
+name = "Digits99"
+
+[[lean_lib]]
+name = "Draw95"
+
+[[lean_lib]]
+name = "Exact93"
+
+[[lean_lib]]
+name = "Exceptions"
+
+[[lean_lib]]
+name = "Final95"
+
+[[lean_lib]]
+name = "Final96"
+
+[[lean_lib]]
+name = "Final97"
+
+[[lean_lib]]
+name = "Finish98"
+
+[[lean_lib]]
+name = "Finish99"
+
+[[lean_lib]]
+name = "FiniteAvg"
+
+[[lean_lib]]
+name = "Fourier97"
+
+[[lean_lib]]
+name = "Grid95"
+
+[[lean_lib]]
+name = "Iteration"
+
+[[lean_lib]]
+name = "Join"
+
+[[lean_lib]]
+name = "Joint93"
+
+[[lean_lib]]
+name = "Lags"
+
+[[lean_lib]]
+name = "Law"
+
+[[lean_lib]]
+name = "Law99"
+
+[[lean_lib]]
+name = "Lift98"
+
+[[lean_lib]]
+name = "Local96"
+
+[[lean_lib]]
+name = "Log98"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "Mass"
+
+[[lean_lib]]
+name = "Mix96"
+
+[[lean_lib]]
+name = "Moment"
+
+[[lean_lib]]
+name = "Operator"
+
+[[lean_lib]]
+name = "Orbit"
+
+[[lean_lib]]
+name = "Packing"
+
+[[lean_lib]]
+name = "Pair96"
+
+[[lean_lib]]
+name = "Parse99"
+
+[[lean_lib]]
+name = "Path98"
+
+[[lean_lib]]
+name = "Peeling"
+
+[[lean_lib]]
+name = "Phase"
+
+[[lean_lib]]
+name = "Power98"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Rotate99"
+
+[[lean_lib]]
+name = "Rotation"
+
+[[lean_lib]]
+name = "Route"
+
+[[lean_lib]]
+name = "Route99"
+
+[[lean_lib]]
+name = "Slack97"
+
+[[lean_lib]]
+name = "Spectrum"
+
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "Target"
+
+[[lean_lib]]
+name = "Transfer93"
+
+[[lean_lib]]
+name = "Trunc96"
+
+[[lean_lib]]
+name = "Walk"
+
+[[lean_lib]]
+name = "Weighted"
+
+[[lean_lib]]
+name = "Weights"
+
+[[lean_lib]]
+name = "Window96"
+
+[[lean_lib]]
+name = "Words94"
