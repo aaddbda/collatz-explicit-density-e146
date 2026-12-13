@@ -1,6 +1,13 @@
 # Collatz research after E146
 
-This directory keeps the original [E146 manuscript](../paper/) intact. The later results address two distinct questions. E135 improves the density bound for each permitted target. The inverse path construction gives a stronger bound on a positive fraction of targets in specific finite progressions.
+For each prescribed positive target coprime to three, the review version is [E135, tag e135-v1](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) at `b85933d`. The R70 double exponential bound covers **more than a fraction 2⁻¹¹⁹** in each specified progression. **It does not guarantee i = 0.** Its density constant depends on the selected u through u^(25/11).
+
+| Review task | Start here |
+|---|---|
+| Check E135 against the earlier [E146 paper](../paper/) | [Parameters, margins and arithmetic script](E135/TABLE.md) |
+| Inspect the eleven R70 results | [Paper to Lean crosswalk](DECLARATIONS.md) |
+| Repeat the kernel checks | [Commands and working directories](REPLAY.md) |
+| Separate upstream sources from changes | [Four review commits and modified files](NOTICE.md) · [Path manifest](manifest.tsv) |
 
 ## Explicit bound for each target
 

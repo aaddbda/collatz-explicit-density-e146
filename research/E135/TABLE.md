@@ -6,7 +6,7 @@ For each positive target t with 3 ∤ t, the new joint count for odd starts belo
 
 $$\left\lfloor\frac{N}{t^{25/11}\,2^{2^{2^{135}}}}\right\rfloor.$$
 
-The clocks remain 10.46 and 3.4881 times the natural logarithm of the starting value divided by t. The accelerated orbit reaches the odd part of t. See the [five exact comparison statements](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/Challenge/E135.lean) for the time cutoffs, special targets and strict inequality against the original density constant.
+The time bounds use 10.46 log(n/t) and 3.4881 log(n/t) for a starting value n. The accelerated orbit reaches the odd part of t. See the [five exact comparison statements](https://github.com/aaddbda/CollatzPositiveDensity/blob/e135-v1/Challenge/E135.lean) for the time cutoffs, special targets and strict inequality against the original density constant.
 
 ## What changed
 
@@ -34,7 +34,7 @@ The conductor is $q_* = \lceil1668728(101/100)^{N_*}\rceil$.
 | Revision | Exact conductor |
 |---|---:|
 | [E146](https://github.com/aaddbda/CollatzPositiveDensity/tree/6c161770363aaa00e6829a12d4350d9b5b71ffd8) | 47394956314913260860987235056234671117946540 |
-| [E136](https://github.com/aaddbda/CollatzPositiveDensity/tree/6684b79) | 36309613830779544090673791744472046022761 |
+| [E136](https://github.com/aaddbda/CollatzPositiveDensity/tree/6684b7979c80dde01483689e8388a505a2b0aa1d) | 36309613830779544090673791744472046022761 |
 | [E135](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) | 27208323983426239382725137541978220932920 |
 
 ## Arithmetic margins at E135

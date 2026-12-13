@@ -1,4 +1,10 @@
-# Sharpening Explicit Positive Lower Density for Collatz Convergence (`E_tow: 163 → 146`)
+# Explicit Collatz predecessor bounds and inverse paths
+
+For a prescribed positive target coprime to three, review [E135 at e135-v1](research/E135/TABLE.md). The [R70 paper](research/CollatzSections/paper/main.pdf) gives a double exponential denominator for **more than a fraction 2⁻¹¹⁹** of the targets u in each specified finite progression. **The proof does not guarantee i = 0.** The density bound depends on the selected u through u^(25/11).
+
+[Review guide](research/) · [Parameter table](research/E135/TABLE.md) · [Eleven statements](research/DECLARATIONS.md) · [Run the checks](research/REPLAY.md) · [Source changes](research/NOTICE.md)
+
+## E146 paper and upstream submission
 
 [![Formalized in Lean 4](https://img.shields.io/badge/Lean%204-v4.35.0--rc2-blue)](https://github.com/aaddbda/CollatzPositiveDensity/tree/improve-tower-e146)
 [![Upstream PR](https://img.shields.io/badge/PR-AxiomMath%2FCollatzPositiveDensity%236-green)](https://github.com/AxiomMath/CollatzPositiveDensity/pull/6)
@@ -33,19 +39,24 @@ Companion paper, constant anatomy, spectral probes, and reproducible precomputat
 - [`verification/`](verification/) — saved build / axiom-audit / comparator logs.
 - [`Makefile`](Makefile) — `make paper`, `make scripts`.
 
-## Reproducing from scratch
+## Reproducing E146 from the paper repository root
 
 ```bash
 # 1. Lean formalization
-git clone -b improve-tower-e146 https://github.com/aaddbda/CollatzPositiveDensity.git
-cd CollatzPositiveDensity
+set -e
+DIR="$(mktemp -d)/proof"
+git clone https://github.com/aaddbda/CollatzPositiveDensity.git "$DIR"
+(
+cd "$DIR"
+git checkout --detach 6c161770363aaa00e6829a12d4350d9b5b71ffd8
 lake exe cache get                       # Mathlib cache
 # 2. Build
 lake build && lake build Solution Solution.E146
 # 3. Comparator for both challenges (needs `bwrap`; put the toolchain bin/ on PATH so `nanoda_bin` is found)
-export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin:$PATH"
+export PATH="$(dirname "$(lake env which nanoda_bin)"):$PATH"
 lake comparator --config=Comparator/comparator.json
 lake comparator --config=Comparator/comparator_e146.json
+)
 # 4. Exact constants (from this repository)
 python3 scripts/round36_e146_constants.py   # prints "Found minimal N_star = 8667"
 # 5. Other probes
