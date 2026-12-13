@@ -36,6 +36,8 @@ Write $X(s)=\Z/3^s\Z$, with the uniform measure. Set
  h=3518810501581751276887196528,\quad k=408,\quad m=h+k,
  \qquad D=m+22,\quad n=(2^{167}-D)/2.
 \]
+\textbf{Parameter selection.} Start at $831795663773338018729127293739771583$ and iterate $x\mapsto\lfloor9x/10\rfloor$ until first reaching $x\le2^{88}$. Reverse the 208 entries, including both endpoints. Entry 24 counting from zero is $g=h+410$. The first two digits encode the allowed class and the next 408 are retained for projection. For $D=g+20$, the ratio of the right side to the left side of the depth certificate in Section 4 is $2^{4851}/D^{53}\in(2.1753,2.1754)$, a margin of about $1.121$ bits.
+
 The operators act from left to right on samples. Expectations act in the reverse direction on functions. Section 2 defines the arrows and the mass $f$.
 \[
  X(2^{167})\ \xrightarrow{\ n\ \mathrm{steps}\ }\ X(D)

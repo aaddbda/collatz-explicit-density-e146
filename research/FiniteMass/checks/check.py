@@ -17,9 +17,10 @@ def visit(name):
     if name in seen or name == "Mathlib" or name.startswith("Mathlib."):
         return
     path = root / (name.replace(".", "/") + ".lean")
-    require(path.is_file(), name)
     if name.startswith("CollatzPosDens."):
+        require((root.parent / "CollatzSections" / path.relative_to(root)).is_file(), name)
         return
+    require(path.is_file(), name)
     seen.add(name)
     src = path.read_text()
     require(not re.search(r'\b(sorry|admit|native_decide|unsafe|axiom)\b', src), name)
@@ -48,4 +49,8 @@ for k in ("Lean", "Nanoda"):
     require(any(x.startswith(k+" exit 0 ") for x in lines), k)
 require(lines[-1] == "Both kernels accepted the same export", "completion")
 require(sum("848370788b337d61b21be1677e5a7d93983e27a794b2ff05f1567966c5f7ae56" in x for x in lines)==2, "digest records")
-print("64 local Lean modules checked. Archived log lists 42 declarations and two zero exit codes.")
+require(requested == json.loads((root/"verification/export_names.json").read_text()), "fresh export list")
+digest = (root/"verification/export.sha256").read_text().strip()
+require(digest == "848370788b337d61b21be1677e5a7d93983e27a794b2ff05f1567966c5f7ae56  solution.ndjson", "export digest")
+print("64 local modules scanned. quick.sh checks shared sources separately by hashes, excluded from token scan.")
+print("Archive lists 42 declarations, three permitted axioms and two zero exit codes.")

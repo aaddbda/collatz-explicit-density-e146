@@ -1,8 +1,10 @@
 # R99 · Two-branch mass bounds in a finite Collatz model
 
+**Finite model only. No Collatz density claim.**
+
 **For more than 99.99% of the starting residues in one finite space, both branches reach mass strictly above 0.086.** The same set of starts works for both branches. The result allows exceptions, including a prescribed start. It gives no natural-density bound for integers reaching 1.
 
-[English technical report](report/report.pdf) · [TeX source](report/report.tex) · [Lean statements](Statements.lean) · [Proof outline](PROOF.md) · [Axiom output](verification/statements.log) · [Dual-kernel record](verification/full.log) · [Source provenance](NOTICE.md)
+[English technical report](report/report.pdf) · [TeX source](report/report.tex) · [Namespace map](NAMESPACES.md) · [Lean statements](Statements.lean) · [Proof outline](PROOF.md) · [Axiom output](verification/statements.log) · [Dual-kernel record](verification/full.log) · [Source provenance](NOTICE.md)
 
 ## What the two bounds measure
 
@@ -25,6 +27,12 @@ Use a checkout of this repository, including the sibling CollatzSections directo
 
 The script checks file hashes, copies and verifies the shared sources locally, checks the declaration inventory and compares 432 + 486 reduced cases with the archived output. It uses rational arithmetic for counting and a floating-point DFT as a diagnostic. It does not check Lean proofs.
 
+## Inspect before building
+
+Run `bash kernels_fresh.sh --dry-run` for the [42 names](verification/export_names.json) and [historical SHA256](verification/export.sha256). The export file itself is absent. This preview checks source metadata and reads the archived evidence without starting Lean. The previous `kernels.sh` name forwards arguments for compatibility.
+
+The tracked copy of CollatzPosDens and its root import live in the sibling CollatzSections directory. The ignored copy here is prepared by `prepare.sh`, compared with `diff -qr` and checked against upstream.sha256.
+
 ## Building and checking the proofs
 
 With elan and network access for the locked dependencies, run from this directory
@@ -36,7 +44,7 @@ With elan and network access for the locked dependencies, run from this director
 
 The last command prints the public definitions and axiom dependencies. The [archived run](verification/full.log) records 42 selected declarations and their dependencies in a single 384130737-byte export checked by Lean and Nanoda. The axiom inventory is propext, Classical.choice and Quot.sound. This was a local export check, separate from the upstream challenge comparator.
 
-**High-memory operation.** A full rebuild and especially export replay can exhaust a 32 GiB workstation. The quick check does neither. For a new export check after building, use a suitable high-memory host with leanexport, leanchecker and nanoda_bin available in the Lake environment, then run `bash kernels.sh`. The export is temporary. The driver checks its digest before and after the two sequential runs. Build layout and tool changes may affect the digest.
+**High-memory operation.** A full rebuild and especially export replay can exhaust a 32 GiB workstation. The quick check does neither. For a new export check after building, use a suitable high-memory host with leanexport, leanchecker and nanoda_bin available in the Lake environment, then run `set -o pipefail` followed by `bash kernels_fresh.sh 2>&1 | tee "$(mktemp)"` on Linux with GNU time and Git. This produces a new record with host and revision metadata. The historical check ran concurrently with eight Nanoda workers. The new run uses Lean first and then Nanoda with two workers. Elapsed times in the driver start before export. The export is temporary. The driver checks its digest before and after the two sequential runs. Build layout and tool changes may affect the digest.
 
 For this release, the source and reduced checks were rerun and Statements was re-elaborated against the original cached dependencies. The new single-directory layout has not been cold-built or independently replayed through both kernels. The historical record is preserved separately.
 

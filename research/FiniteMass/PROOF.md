@@ -2,6 +2,12 @@
 
 The question is whether the finite route kernels defined in [Route](Route.lean) satisfy the quantitative bounds in [Statements](Statements.lean). The mathematical inputs below are proved inside the development. The finite model still has to be connected to integer paths for any application to a prescribed integer.
 
+## Where the depth comes from
+
+The earlier R86 grid starts at 831795663773338018729127293739771583. Replace each value by floor(9x/10) until the first value at most 2^88, inclusive. Reverse the 208 entries and select index 24 counting from zero. This yields g = 3518810501581751276887196938. Mass.grid uses this value at index 0 and walks back down 24 steps. Two digits encode the allowed class and 408 are retained in the projection. Consequently h = g − 410 and D = g + 20.
+
+[The independent arithmetic check](checks/margins.py) compares these integers to Mass, Joint93 and Certificate. It checks that n = (2^167 − D)/2 is integral and 2.1753 < 2^4851/D^53 < 2.1754 by exact comparison. The logarithm of that ratio is about 1.12124 bits. This reconstructs the chosen grid point without claiming optimality.
+
 ## From residues to a probability law
 
 [Block99](Block99.lean) splits a uniform draw of width qN into a block and an offset. For q equal to 3 or 9 exactly one offset in each block passes the congruence. Multiplying by q compensates for the conditioning. [Rotate99](Rotate99.lean) checks compatibility of the base-4 logarithmic coordinate with residue reduction.

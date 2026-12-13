@@ -26,3 +26,9 @@ NANODA_WORKERS=default bash "$PAPER/research/record.sh" lake comparator --config
 ```
 
 The wrapper records the revision, worktree changes, directory, command, tool fingerprints, requested workers, host, wall time, maximum reported RSS and exit status. Maximum RSS does not measure combined simultaneous memory. Keep logs local until paths and host details have been reviewed for publication.
+
+## R99 evidence files
+
+[Historical log](FiniteMass/verification/full.log) · [Declaration inventory](FiniteMass/verification/export_names.json) · [Export digest](FiniteMass/verification/export.sha256) · [Module hashes](FiniteMass/sources.tsv) · [Fresh check](FiniteMass/kernels_fresh.sh)
+
+The historical driver used eight Nanoda workers. The log identifies Lean revision `11acb17ec6b07a8f9e9173e6845197929540936b`. The 384130737-byte export is absent. The module hashes link the reorganized sources to the archived copies. A cold build and independent kernel run of this layout remain outstanding.

@@ -1,8 +1,7 @@
 """Check an export of the actual R99 declarations using two independent kernels."""
 import hashlib, json, os, subprocess as sp, time, tempfile
 from pathlib import Path
-names = ['R99.'+k for k in 'compatF childRed gateRed asSum startObs nextObs project blocked shiftGate mass codeEq mid endEq terminal rotate iterate lastRot peel launch endObs tailProof routePoint upSet splitEnergy projectFreq bottom partialEnergy parse centered distCenter distinct restricted lowDigit compare comparison path99 low99 boost99 done99'.split()]
-names += ['Audit99.joint','Audit99.height','Audit99.projected']
+names = json.loads((Path(__file__).resolve().parents[1]/"verification/export_names.json").read_text())
 axioms=['propext','Classical.choice','Quot.sound']
 prims='Quot Quot.mk Quot.lift Quot.ind Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam'.split()
 def sha(p):

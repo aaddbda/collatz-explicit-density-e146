@@ -10,3 +10,5 @@ python3 -B research/manifest.py "$fork" | diff -u research/manifest.tsv -
 (cd research/CollatzSections && sha256sum --quiet -c verification/source.sha256)
 sha256sum --quiet -c research/records.sha256
 echo 'Paper and historical transcripts match the recorded digests.'
+bash research/FiniteMass/kernels_fresh.sh --dry-run
+bash research/FiniteMass/quick.sh

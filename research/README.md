@@ -39,6 +39,20 @@ For the separate schedules in the paper, more than a fraction 2^(-119) of target
 
 [R99](FiniteMass/) gives a projected expectation of at least 0.521 for every route start. In the larger finite entry space, more than 99.99% of starts admit a reachable point of actual mass above 0.086 on each branch. These are separate assertions with different domains. The common set still allows exceptions. This result concerns residues in the finite model, with no new bound for the natural density of integers reaching 1.
 
+## Numerical margins
+
+The first four percentages measure distance from the required threshold divided by that threshold. For depth, the ratio compares the right and left sides of the integer certificate.
+
+| Check | Computed bound | Threshold | Margin |
+|---|---:|---:|---:|
+| E135 bootstrap | 0.996467571219… | < 1 | 0.353243% |
+| R99 projected | ≥ 0.5213811176 | ≥ 0.521 | 0.073151% |
+| R99 energy after restriction | ≤ 5.381108 × 10⁻⁷ | ≤ 5.4 × 10⁻⁷ | 0.349853% |
+| R99 failed fraction | ≤ 8.680038 × 10⁻⁵ | < 10⁻⁴ | 13.199627% |
+| R99 depth ratio | 2.175341058… | > 1 | 1.121242 bits |
+
+[Bootstrap fraction](E135/bootstrap.txt) · [Grid construction and checks](FiniteMass/checks/margins.py) · [Detailed proof outline](FiniteMass/PROOF.md). Decimal displays are rounded. The energy bound sums the 195 upper bounds in Slack97 and Finish98. The projected estimate uses the rounded energy ceiling.
+
 ## Work in progress
 
 These notes are in Chinese. The fixed-target double exponential bound remains open in this work.

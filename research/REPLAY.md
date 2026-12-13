@@ -66,3 +66,14 @@ set -e
 ```
 
 The shell script checks hashes, compiles the modules, audits axioms and compares sample outputs. The Python wrapper runs the actual comparator with a temporary configuration derived from comparator.json. For the default worker count, run `lake comparator --config=comparator.json` in research/CollatzSections with the toolchain bin directory on PATH. Check for acceptance by both kernels and exit code 0. Challenge placeholders are intentional. [Eleven statements and proof locations](DECLARATIONS.md) · [Recorded comparison](CollatzSections/verification/comparison.log)
+
+## R99 finite model
+
+From the paper checkout on review-r99-finite-mass, inspect the scope before allocating memory.
+
+```bash
+bash research/FiniteMass/kernels_fresh.sh --dry-run
+bash research/FiniteMass/quick.sh
+```
+
+Both are lightweight. The [build guide](FiniteMass/README.md) describes a fresh sequential export check. The [archived concurrent run](FiniteMass/verification/full.log) used a different layout.

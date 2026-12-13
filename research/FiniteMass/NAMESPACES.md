@@ -1,0 +1,70 @@
+# Local modules by namespace
+
+The first namespace in each module groups the files below. Original paths refer to the historical workspace. [sources.tsv](sources.tsv) records the byte digests.
+
+| Namespace | Module | Original path |
+|---|---|---|
+| Audit99 | [Statements](Statements.lean) | `R99/Statements.lean` |
+| R80 | [Weighted](Weighted.lean) | `R94/project/Weighted.lean` |
+| R91 | [Bridge](Bridge.lean) | `R94/project/Bridge.lean` |
+| R91 | [Certificate](Certificate.lean) | `R94/project/Certificate.lean` |
+| R91 | [Iteration](Iteration.lean) | `R94/project/Iteration.lean` |
+| R91 | [Join](Join.lean) | `R94/project/Join.lean` |
+| R91 | [Lags](Lags.lean) | `R94/project/Lags.lean` |
+| R91 | [Main](Main.lean) | `R94/project/Main.lean` |
+| R91 | [Operator](Operator.lean) | `R94/project/Operator.lean` |
+| R91 | [Orbit](Orbit.lean) | `R94/project/Orbit.lean` |
+| R91 | [Phase](Phase.lean) | `R94/project/Phase.lean` |
+| R91 | [Spectrum](Spectrum.lean) | `R94/project/Spectrum.lean` |
+| R91 | [Walk](Walk.lean) | `R94/project/Walk.lean` |
+| R91 | [Weights](Weights.lean) | `R94/project/Weights.lean` |
+| R92 | [Exceptions](Exceptions.lean) | `R94/project/Exceptions.lean` |
+| R92 | [Target](Target.lean) | `R94/project/Target.lean` |
+| R93 | [Bands](Bands.lean) | `R94/project/Bands.lean` |
+| R93 | [Block93](Block93.lean) | `R94/project/Block93.lean` |
+| R93 | [Exact93](Exact93.lean) | `R94/project/Exact93.lean` |
+| R93 | [FiniteAvg](FiniteAvg.lean) | `R94/project/FiniteAvg.lean` |
+| R93 | [Joint93](Joint93.lean) | `R94/project/Joint93.lean` |
+| R93 | [Mass](Mass.lean) | `R94/project/Mass.lean` |
+| R93 | [Moment](Moment.lean) | `R94/project/Moment.lean` |
+| R93 | [Peeling](Peeling.lean) | `R94/project/Peeling.lean` |
+| R93 | [Rotation](Rotation.lean) | `R94/project/Rotation.lean` |
+| R93 | [Route](Route.lean) | `R94/project/Route.lean` |
+| R93 | [Transfer93](Transfer93.lean) | `R94/project/Transfer93.lean` |
+| R94 | [Clock94](Clock94.lean) | `R94/project/Clock94.lean` |
+| R94 | [Decay](Decay.lean) | `R94/project/Decay.lean` |
+| R94 | [Packing](Packing.lean) | `R94/project/Packing.lean` |
+| R94 | [Words94](Words94.lean) | `R94/project/Words94.lean` |
+| R95 | [Cap95](Cap95.lean) | `R95/Cap95.lean` |
+| R95 | [Chain95](Chain95.lean) | `R95/Chain95.lean` |
+| R95 | [Draw95](Draw95.lean) | `R95/Draw95.lean` |
+| R95 | [Final95](Final95.lean) | `R95/Final95.lean` |
+| R95 | [Grid95](Grid95.lean) | `R95/Grid95.lean` |
+| R95 | [Law](Law.lean) | `R95/Law.lean` |
+| R95 | [Projection](Projection.lean) | `R95/Projection.lean` |
+| R96 | [Final96](Final96.lean) | `R96/Final96.lean` |
+| R96 | [Local96](Local96.lean) | `R96/Local96.lean` |
+| R96 | [Mix96](Mix96.lean) | `R96/Mix96.lean` |
+| R96 | [Pair96](Pair96.lean) | `R96/Pair96.lean` |
+| R96 | [Trunc96](Trunc96.lean) | `R96/Trunc96.lean` |
+| R96 | [Window96](Window96.lean) | `R96/Window96.lean` |
+| R97 | [Base97](Base97.lean) | `R97/Base97.lean` |
+| R97 | [Cert97](Cert97.lean) | `R97/Cert97.lean` |
+| R97 | [Final97](Final97.lean) | `R97/Final97.lean` |
+| R97 | [Fourier97](Fourier97.lean) | `R97/Fourier97.lean` |
+| R97 | [Slack97](Slack97.lean) | `R97/Slack97.lean` |
+| R98 | [Band98](Band98.lean) | `R98/Band98.lean` |
+| R98 | [Chain98](Chain98.lean) | `R98/Chain98.lean` |
+| R98 | [Diff98](Diff98.lean) | `R98/Diff98.lean` |
+| R98 | [Finish98](Finish98.lean) | `R98/Finish98.lean` |
+| R98 | [Lift98](Lift98.lean) | `R98/Lift98.lean` |
+| R98 | [Log98](Log98.lean) | `R98/Log98.lean` |
+| R98 | [Path98](Path98.lean) | `R98/Path98.lean` |
+| R98 | [Power98](Power98.lean) | `R98/Power98.lean` |
+| R99 | [Block99](Block99.lean) | `R99/Block99.lean` |
+| R99 | [Digits99](Digits99.lean) | `R99/Digits99.lean` |
+| R99 | [Finish99](Finish99.lean) | `R99/Finish99.lean` |
+| R99 | [Law99](Law99.lean) | `R99/Law99.lean` |
+| R99 | [Parse99](Parse99.lean) | `R99/Parse99.lean` |
+| R99 | [Rotate99](Rotate99.lean) | `R99/Rotate99.lean` |
+| R99 | [Route99](Route99.lean) | `R99/Route99.lean` |
