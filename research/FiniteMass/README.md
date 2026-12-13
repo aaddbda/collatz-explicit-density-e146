@@ -33,6 +33,12 @@ Run `bash kernels_fresh.sh --dry-run` for the [42 names](verification/export_nam
 
 The tracked copy of CollatzPosDens and its root import live in the sibling CollatzSections directory. The ignored copy here is prepared by `prepare.sh`, compared with `diff -qr` and checked against upstream.sha256.
 
+## Eight-module foundation check
+
+After fetching the locked Mathlib cache, run `lake env bash foundation.sh` on Linux for an isolated build, or `lake env bash foundation.sh --dual` for that build followed by two sequential export checks. Preview the selection with `bash foundation.sh --dry-run`. GNU time, util-linux, coreutils and the relevant Lean tools must be available. The script reserves a temporary directory, requires 16 GiB available before each stage and caps each process at 10 GiB of address space.
+
+[Measured run](verification/foundation.log) at `759b221` compiled eight local modules from source with an empty output directory. Only external packages from a matching toolchain and dependency lock were on the initial Lean path. The recorded invocation was `bash foundation.sh --dual` in this directory. Tool paths in the log are reduced to basenames. The two roots are `R91.joined` and `R97.firstBound`. Both kernels accepted the same 159972251-byte export. Maximum reported RSS across stages was 3480112 KiB. The driver reports cumulative elapsed seconds. This stage does not check the 42-declaration export or any of the three Audit99 results.
+
 ## Building and checking the proofs
 
 With elan and network access for the locked dependencies, run from this directory

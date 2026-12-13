@@ -32,3 +32,5 @@ The wrapper records the revision, worktree changes, directory, command, tool fin
 [Historical log](FiniteMass/verification/full.log) · [Declaration inventory](FiniteMass/verification/export_names.json) · [Export digest](FiniteMass/verification/export.sha256) · [Module hashes](FiniteMass/sources.tsv) · [Fresh check](FiniteMass/kernels_fresh.sh)
 
 The historical driver used eight Nanoda workers. The log identifies Lean revision `11acb17ec6b07a8f9e9173e6845197929540936b`. The 384130737-byte export is absent. The module hashes link the reorganized sources to the archived copies. A cold build and independent kernel run of this layout remain outstanding.
+
+The [foundation run](FiniteMass/verification/foundation.log) at `759b221` checks two supporting results from a fresh local build of eight modules. See [resource limits and scope](FiniteMass/README.md#eight-module-foundation-check). The full R99 layout and the R70 export still await independent rechecks.

@@ -1,0 +1,40 @@
+revision 759b2211b66a51ff78a5a6c2d2960f4344c09b71
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
+7a7828b609c993e15df3e2eaec6a7df55d96e265f69e807a086f3348b65e7910  lake-manifest.json
+f2fb50e4a4fa64304b2089fe221a493d255bbc0de6824b99d84f753337f04f0f  Iteration.lean
+cb6aa1884c25ddb3e8a2413ef9c02372eae6be3c8e5059e10536714da2ab6b91  Lags.lean
+70bc712ec6a2e3f0ccfafbd0a5569a36bf8bfcd6fa88d543cadd221e0f46f14b  Orbit.lean
+076010f04a4e3e3efc2e79cf8a58e0d6f0883d252d6d0341ab4c7d8973e00655  Spectrum.lean
+9856639db123dd576f120b6c3d4d4251c652981a8fd0c7bbf00f893aee3f98df  Weights.lean
+b5b7e71c06096bf82b7169eaeb3c92d42ef8e16acaae457e2badda9f72400780  Bridge.lean
+ba1d449e1c859018c9aee13b4819f0f6de526117d0e258f740d502bf36ef4f9f  Join.lean
+a9e2c258c2e2115ec5dfd5e2ad31081a477dda64b482b160db24aefed69244dc  Fourier97.lean
+Iteration wall_s=1.09 max_RSS_KiB=2448808 exit=0
+Lags wall_s=0.79 max_RSS_KiB=1774412 exit=0
+Orbit wall_s=3.85 max_RSS_KiB=2720752 exit=0
+Spectrum wall_s=1.67 max_RSS_KiB=3449068 exit=0
+Weights wall_s=1.42 max_RSS_KiB=1812500 exit=0
+Bridge wall_s=1.43 max_RSS_KiB=3452372 exit=0
+Join wall_s=1.36 max_RSS_KiB=3441260 exit=0
+'R97.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R97.boxEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R97.oneLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R97.firstBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fourier97 wall_s=2.08 max_RSS_KiB=3466528 exit=0
+'R91.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R97.firstBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Foundation wall_s=1.19 max_RSS_KiB=3424048 exit=0
+9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29  leanchecker
+c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954  leanexport
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  nanoda_bin
+['R91.joined', 'R97.firstBound']
+{'githash': '11acb17ec6b07a8f9e9173e6845197929540936b', 'version': '4.35.0-rc2'}
+SHA256 b8734eda0f8fc94f379127c5bf1e8a2dc5fb17fdcce05a5d71f6815219182af0
+checked names ['R91.joined', 'R97.firstBound']
+axioms ['Classical.choice', 'Quot.sound', 'propext']
+Bytes 159972251 SHA256 b8734eda0f8fc94f379127c5bf1e8a2dc5fb17fdcce05a5d71f6815219182af0
+Lean exit 0 elapsed 23.1
+Nanoda exit 0 elapsed 28.1
+Both kernels accepted the same export
+dual wall_s=28.31 max_RSS_KiB=3480112 exit=0
