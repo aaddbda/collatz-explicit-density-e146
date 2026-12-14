@@ -1,5 +1,15 @@
 # Collatz research after E146
 
+## R130 · Prescribed first entries
+
+[**Research prerelease**](FirstEntries/) · [Paper](FirstEntries/Paper.md) · [Verification status](FirstEntries/VERIFY.md) · [中文导读](FirstEntries/ZH.md)
+
+For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
+
+**Full independent verification is pending.** The 13 final modules passed Lean compilation and per-module replay with existing dependencies. The clean rebuild and full Lean comparator and Nanoda checks remain open.
+
+## Earlier work
+
 [Compare inverse sections, finite mass and uniform support](SynchronizedPaths/) · [中文导读](SynchronizedPaths/中文导读.md) · [R114 proof and replay asset](https://github.com/aaddbda/collatz-support-841/releases/tag/v1.0.0)
 
 For each prescribed positive target coprime to three, the review version is [E135, tag e135-v1](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) at `b85933d`. The R70 double exponential bound covers **more than a fraction 2⁻¹¹⁹** in each specified progression. **It does not guarantee i = 0.** Its density constant depends on the selected u through u^(25/11).

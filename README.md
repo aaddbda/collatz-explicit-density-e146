@@ -1,5 +1,15 @@
 # Explicit Collatz predecessor bounds and inverse paths
 
+## R130 · Prescribed first entries
+
+[**Research prerelease**](research/FirstEntries/) · [Paper](research/FirstEntries/Paper.md) · [Verification status](research/FirstEntries/VERIFY.md) · [中文导读](research/FirstEntries/ZH.md)
+
+For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
+
+**Full independent verification is pending.** The 13 final modules passed Lean compilation and per-module replay with existing dependencies. The clean rebuild and full Lean comparator and Nanoda checks remain open.
+
+## Inverse path results
+
 [**Inverse path results**](research/SynchronizedPaths/) · [中文导读](research/SynchronizedPaths/中文导读.md) · [R114 release](https://github.com/aaddbda/collatz-support-841/releases/tag/v1.0.0)
 
 Our [uniform support theorem](https://github.com/aaddbda/collatz-support-841/tree/v1.0.0) counts distinct normalized residues for every odd starting value coprime to three. The paths have a common length, a common exponent sum and a per-step cap of 24. Lean and Nanoda accepted the same export. The [comparison with community routing results](research/SynchronizedPaths/ROUTING.md) is a working note. Its proposed density bound remains unverified.

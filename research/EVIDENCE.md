@@ -1,5 +1,15 @@
 # Verification records
 
+## R130 · Prescribed first entries
+
+[**Research prerelease**](FirstEntries/) · [Paper](FirstEntries/Paper.md) · [Verification status](FirstEntries/VERIFY.md) · [中文导读](FirstEntries/ZH.md)
+
+For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
+
+**Full independent verification is pending.** The 13 final modules passed Lean compilation and per-module replay with existing dependencies. The clean rebuild and full Lean comparator and Nanoda checks remain open.
+
+## Earlier records
+
 This repository hosts papers, evidence and the R70 sources. The [Lean fork](https://github.com/aaddbda/CollatzPositiveDensity) hosts the Basic, E146 and E135 proofs. Use the complete blocks in [REPLAY](REPLAY.md). In the table, comparator filenames are relative to the indicated checkout.
 
 | Scope | Source and working directory | Declaration pair or interface | Check and archived output | Source binding |
