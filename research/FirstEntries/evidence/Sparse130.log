@@ -1,0 +1,5 @@
+'R130.low_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R130.twelve_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R130.sparse_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R130.sparse_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=2.27 peak=2778616 exit=0

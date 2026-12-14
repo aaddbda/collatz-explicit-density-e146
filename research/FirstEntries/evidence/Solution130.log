@@ -1,0 +1,3 @@
+'Release130.oddEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release130.ordinaryEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Release130.prescribedVisit' depends on axioms: [propext, Classical.choice, Quot.sound]
