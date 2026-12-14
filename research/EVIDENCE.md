@@ -9,6 +9,8 @@ This repository hosts papers, evidence and the R70 sources. The [Lean fork](http
 | E135 | Lean fork root at `2e44079` | Challenge.E135 → Solution.E135, 5 | [24-worker wrapper](E135/replay.py) · [log](E135/full-e135.log) · [exit](E135/full-e135.exit) | [Run note](README.md#explicit-bound-for-each-target), tag e135-v1 changes only formalization.yaml |
 | R70 | Paper repo, research/CollatzSections | Challenge.Comparison → Solution.Comparison, [11](DECLARATIONS.md) | `python3 scripts/verify.py --threads 24` · [log](CollatzSections/verification/comparison.log) | [Source hashes](CollatzSections/verification/source.sha256) and [Git manifest](manifest.tsv) |
 | R99 | Original multi-directory project | Audit99.joint, height, projected and 39 supporting declarations | [Review branch and record](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r99-finite-mass/research/FiniteMass) | Historical export digest and module hashes. No original Git commit in the log |
+| R114 | [Independent source](https://github.com/aaddbda/collatz-support-841/tree/v1.0.0) | Support113.checked, support841, project841 and launch841 | [Kernel replay](https://github.com/aaddbda/collatz-support-841/blob/v1.0.0/VERIFY.md) | [Export and release hashes](https://github.com/aaddbda/collatz-support-841/releases/tag/v1.0.0) |
+| Synchronized counting | [Transfer.lean](SynchronizedPaths/Transfer.lean) | Five abstract lemmas, including transfer | [Local Lean check](SynchronizedPaths/lean.log) | No second kernel. Excludes the proposed fixed-target application |
 
 ## What the records establish
 

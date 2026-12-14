@@ -1,5 +1,7 @@
 # Collatz research after E146
 
+[Compare inverse sections, finite mass and uniform support](SynchronizedPaths/) · [中文导读](SynchronizedPaths/中文导读.md) · [R114 proof and replay asset](https://github.com/aaddbda/collatz-support-841/releases/tag/v1.0.0)
+
 For each prescribed positive target coprime to three, the review version is [E135, tag e135-v1](https://github.com/aaddbda/CollatzPositiveDensity/tree/e135-v1) at `b85933d`. The R70 double exponential bound covers **more than a fraction 2⁻¹¹⁹** in each specified progression. **It does not guarantee i = 0.** Its density constant depends on the selected u through u^(25/11).
 
 [Evidence index](EVIDENCE.md) · [Reproduction costs](REPLAY.md) · [Lean fork](https://github.com/aaddbda/CollatzPositiveDensity)

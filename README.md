@@ -1,5 +1,11 @@
 # Explicit Collatz predecessor bounds and inverse paths
 
+[**Inverse path results**](research/SynchronizedPaths/) · [中文导读](research/SynchronizedPaths/中文导读.md) · [R114 release](https://github.com/aaddbda/collatz-support-841/releases/tag/v1.0.0)
+
+Our [uniform support theorem](https://github.com/aaddbda/collatz-support-841/tree/v1.0.0) counts distinct normalized residues for every odd starting value coprime to three. The paths have a common length, a common exponent sum and a per-step cap of 24. Lean and Nanoda accepted the same export. The [comparison with community routing results](research/SynchronizedPaths/ROUTING.md) is a working note. Its proposed density bound remains unverified.
+
+## Earlier density results
+
 For a prescribed positive target coprime to three, review [E135 at e135-v1](research/E135/TABLE.md). The [R70 paper](research/CollatzSections/paper/main.pdf) gives a double exponential denominator for **more than a fraction 2⁻¹¹⁹** of the targets u in each specified finite progression. **The proof does not guarantee i = 0.** The density bound depends on the selected u through u^(25/11).
 
 [Evidence index](research/EVIDENCE.md) · [Review guide](research/) · [Parameter table](research/E135/TABLE.md) · [Eleven statements](research/DECLARATIONS.md) · [Run the checks](research/REPLAY.md) · [Source changes](research/NOTICE.md)
