@@ -1,0 +1,6 @@
+'SynchronizedPaths.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynchronizedPaths.separated' depends on axioms: [propext, Quot.sound]
+'SynchronizedPaths.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynchronizedPaths.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynchronizedPaths.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+peak_KiB=1654956 exit=0
