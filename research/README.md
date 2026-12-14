@@ -2,7 +2,7 @@
 
 ## R130 · Prescribed first entries
 
-[**Research prerelease**](FirstEntries/) · [Paper](FirstEntries/Paper.md) · [Verification status](FirstEntries/VERIFY.md) · [中文导读](FirstEntries/ZH.md)
+[**Research prerelease**](FirstEntries/) · [PDF](FirstEntries/Paper.pdf) · [Paper](FirstEntries/Paper.md) · [Verification status](FirstEntries/VERIFY.md) · [中文导读](FirstEntries/ZH.md)
 
 For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
 

@@ -2,7 +2,7 @@
 
 **R130 · Research prerelease · 14 December 2026**
 
-[Read the paper](Paper.md) · [Three formal statements](sources/R130/Audit130.lean) · [Verification and reproduction](VERIFY.md) · [中文导读](ZH.md)
+[PDF](Paper.pdf) · [LaTeX](Paper.tex) · [Markdown](Paper.md) · [Three formal statements](sources/R130/Audit130.lean) · [Verification and reproduction](VERIFY.md) · [中文导读](ZH.md)
 
 > **Verification is incomplete.** All 13 final modules passed Lean compilation and per-module replay using existing dependencies. The clean upstream rebuild, full export, Lake comparator and independent Nanoda replay are pending.
 
@@ -23,6 +23,10 @@ In the first row the accelerated deadline is $3.47606\ln(n/B)$ and the ordinary 
 For the first two events, the [pinned Banthia development](https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89) has onset and denominator exponents 4,269,617,743 and 3,746,232,315. The R130 estimates keep the event hypotheses and time coefficients. The special all-sizes bound for reaching 1 is a separate result. This work does not resolve the Collatz conjecture.
 
 The [affine error bound](sources/R130/Affine130.lean) controls both collisions modulo a given integer and the number of low stops at each depth. The [weighted sum](sources/R130/Sparse130.lean) bounds the mass lost there. A [label modulo 1558](sources/R130/Tree130.lean) recovers an exact common clock. The [routing certificate](sources/R127/Sweep127.lean) is unchanged from R127.
+
+## Reading copy and host check
+
+The six-page [PDF](Paper.pdf) presents the same estimates as the Markdown manuscript, with a separate proof strategy section. Section numbering differs. Compile the standalone source with `tectonic Paper.tex`. The paper links to the frozen proof files by commit. See [verification instructions](VERIFY.md) for `bash rebuild.sh --preflight`. This checks the host without starting the long run.
 
 ## Attribution
 

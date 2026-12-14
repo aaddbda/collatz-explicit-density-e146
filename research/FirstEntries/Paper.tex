@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{17,65,94}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Explicit two-clock estimates for prescribed Collatz first entries}}
+\makeatletter
+\def\ps@draft{\let\@oddfoot\@empty\let\@evenfoot\@empty\def\@oddhead{\normalfont\rightmark\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{draft}
+\markright{\small\textsc{Collatz first entries}\hfill R130 \enspace / \enspace Research prerelease\hspace{12pt}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\src}[2]{\href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/d67024eac331222a9c48252a5ba1157ae65d790b/research/FirstEntries/sources/R#1/#2#1.lean}{\texttt{#2#1}}}
+\newcommand{\unit}{3\nmid}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small\textsc{R130\quad Research prerelease}\hfill 14 December 2026}
+\par\smallskip\hrule
+\begin{center}
+{\LARGE\bfseries Explicit two-clock estimates for prescribed\\[4pt] Collatz first entries}
+\end{center}
+\begin{abstract}
+We give explicit finite counts of odd starts in $(N/3,N)$ with a prescribed first entry under the accelerated Collatz map. The same starts satisfy a second deadline under the ordinary map. We also treat ordinary first entry and visits without a first-entry condition. An affine error estimate controls both collisions of residue classes and the cost of stopping early. Finite summation and short labels turn these bounds into a family of synchronized paths. The proof uses Banthia's analytic estimates and a finite routing certificate.
+\end{abstract}
+\noindent\textbf{Verification status.} The final modules passed local Lean replay with cached dependencies. A clean rebuild, full export and independent kernel replay are pending. See Section~\ref{sec:record}.
+
+\section{Three counting statements}
+Let $C(x)=x/2$ for even $x$ and $C(x)=3x+1$ for odd $x$. Write $o(x)$ for the odd part of $x>0$ and set $S(x)=o(3x+1)$ on odd inputs. We use natural logarithms unless the base is indicated. Put
+\[
+ K=764137,\qquad L=425280,\qquad Q=2^K,\qquad H=2^L.
+\]
+In all three statements $B,N,b,u$ are positive integers and we count only \emph{odd} starts $N/3<n<N$. A first entry at time $i$ requires every earlier iterate to exceed the threshold. An integer time bounded by a real deadline is bounded by its floor.
+
+\begin{thm}\label{t:odd}
+If $b$ is odd, $\unit b$, $b\le B$ and $N\ge QB$, at least $N/(HB)$ starts have first $S$-entry into $[1,B]$ at $b$ within $3.47606\log(n/B)$ steps. The same starts reach $b$ under $C$ within $10.42818\log(n/b)$ steps. This ordinary visit need not be the first.
+\end{thm}
+\begin{thm}\label{t:ordinary}
+If $\unit b$, $b\le B<2b$ and $N\ge22Qb$, at least $N/(22Hb)$ starts have first $C$-entry into $[1,B]$ at $b$ within $10.42818\log(n/b)$ steps. Here $b$ may be even.
+\end{thm}
+\begin{thm}\label{t:visit}
+If $\unit u$ and $N\ge Qu$, at least $N/(Hu)$ starts reach $u$ under $C$ and $o(u)$ under $S$ by times $10.42818\log(n/u)$ and $3.47606\log(n/u)$ respectively. No first-entry condition is imposed.
+\end{thm}
+
+\section{Comparison and proof strategy}
+For Theorems~\ref{t:odd} and~\ref{t:ordinary}, the direct comparison is with the
+\href{https://github.com/anotb/collatz-density-local/blob/11411b546e6fe269463730e0ff381ae435297b89/Level/Descent/Base/Entry.lean}{accelerated entry}
+and \href{https://github.com/anotb/collatz-density-local/blob/11411b546e6fe269463730e0ff381ae435297b89/Level/Descent/Landings/Landing.lean}{ordinary landing}
+results of Banthia~\cite{banthia}. Those statements have exponents $4\,269\,617\,743$ and $3\,746\,232\,315$, respectively for onset and denominator, with the same hypotheses and deadlines. Even our smaller constants are too large for empirical frequency estimates.
+
+A reciprocal-order first-landing bound on $(X/4,X]$ with existential constants appears in \cite[Theorem 14]{landing}. Other related manuscripts study common-length modular routing \cite[Theorem 8]{routing} and predecessor counts without first entry \cite{pred}. Lau's result \cite{lau} and Banthia's all-sizes bound with denominator $2^{414806}$ concern the special target 1. We claim no improvement of that specialized bound. The rStation manuscripts are comparison points only.
+
+Our proof is relative to the entropy split, weight tables, expansion estimates, forecasts and progression limits formalized in \cite{banthia}. We give the argument and its integer parameters below. Links to Lean modules identify the precise statements and the inherited inputs. Five steps connect the estimates.
+\begin{enumerate}
+\item Reset the inverse slope at its running minimum, then recover a common clock from a short label.
+\item Bound the affine error by half the odd depth times the relative height.
+\item Use parity and spacing to bound the number of low stops in each layer, then sum their weights by finite differences.
+\item Count failed routes only in the occupied residue class.
+\item Check the necessary input for the fixed integer sweeps by testing two adjacent integers at each step.
+\end{enumerate}
+
+\section{Relative height and stopping}
+Let the shortcut map halve even inputs and send an odd $x$ to $(3x+1)/2$. From an inverse root $v\equiv2\pmod3$, the main branch replaces $x$ by $4x$. If $z$ is odd and $3z+1=2x$, a side branch takes $z$ or $2z$ so that its endpoint is again $2\bmod3$. In the absence of an admissible side branch we retain only the main branch. See \src{119}{Path}.
+
+With $j$ odd updates and $E$ shortcut steps, put $s=2^E/3^j$. Include the initial slope 1 in the running minimum and let $r=s/\min s$. The multiplier $\lambda$ is $4$, $2/3$ or $4/3$, and $r'=\max(1,\lambda r)$. If a child of mass $m\le1$ and weight $W\ge1$ satisfies $m\le W(\lambda r)^{-\alpha}$ whenever $\lambda r\ge1$, then $m\le W(r')^{-\alpha}$ always. Indeed, in the remaining case $r'=1$.
+
+\begin{lem}[Affine error]\label{l:error}
+At every endpoint $x$ we have $0\le sv-x\le jr/2$.
+\end{lem}
+\begin{proof}
+The root has error zero. The main branch multiplies the error and $r$ by four. On the two side branches the new errors are $(2\delta+1)/3$ and $(4\delta+2)/3$, where $\delta=sv-x$. The term containing $\delta$ is at most $jr'/2$ in both cases. The added term on the first branch is $1/3\le r'/2$. On the second it is $2/3\le r'/2$ since $r'=4r/3\ge4/3$. Each side branch increases $j$ by one. See \src{130}{Affine}.
+\end{proof}
+
+\subsection{A finite cut}
+Assign a value to each node of a tree with decreasing natural rank. Each terminal node has a finite cut paying at least its value. A unary successor dominates its parent, and at a split the two child values sum to at least the parent value. Suppose child regions are contained in the parent region, sibling regions are disjoint, and payments add on disjoint cuts. Induction on rank, taking disjoint unions at splits, produces a root cut paying at least its value $V$. If the payment is bounded by $P+a|A|$ for a set of successes $A$, with $a\ge0$, and the labels lie in a finite set $\mathcal T$, then
+\[
+ P+ak|\mathcal T|<V
+\]
+forces some label to occur at least $k$ times. Otherwise $|A|\le k|\mathcal T|$. See \src{121}{Tree} and \src{122}{Tree}.
+
+Take $v>6\cdot2^{1571}$ and use
+\[
+ D=690000,\quad M=3^{11991},\quad X=2^{19067},\quad
+ \alpha=1127/1250,\quad q=219/220 .
+\]
+The value at remaining depth $d$ and mass $m$ is $0.0285dm-m\log(Xm)$. The main child retains the odd depth budget and the side child spends one unit. The remaining halving budget supplies the rank. The inherited table gives $1\le W<2^{27}$. The construction in \src{130}{Build} maintains $m\le q^j$ and $m\le Wr^{-\alpha}$.
+
+A live crossing has $M/4\le r\le M$ and $r\le 2^{1555}s$. Such a crossing costs at most $2^{-17106}$ in mass. The cut contains at most $X$ leaves, so the $1/X$ part of the per-leaf payment costs at most one in total. We next bound the contribution from low stops.
+
+\begin{lem}[Weighted layers]
+The sum of $q^j$ over the low stops is at most $291/1000$.
+\end{lem}
+\begin{proof}
+Write $c=2^{-1555}$. At a low stop, $r=1$ and $c/2\le s<c$. At fixed $j$ this half-open interval determines $E$ since successive slopes differ by a factor of two. The root is excluded and only the first side branch can end at $r=1$. Consequently $x$ is odd and $x\equiv2\pmod3$, so $x\equiv5\pmod6$. By Lemma~\ref{l:error} the endpoints lie in a common interval of length $j/2$. The endpoint and $E$ recover the path. The layer thus has at most $\lfloor j/12\rfloor+1$ elements. Since $E\ge j$ and $(3/2)^{2658}\le2^{1555}$ we have $j\ge2659$.
+
+For any finite collection with at most $(j+12)/12$ points at each depth, sum the differences
+\[
+ T(j)=\frac{220(j+231)q^j}{12},\qquad
+ T(j)-T(j+1)=\frac{(j+12)q^j}{12}.
+\]
+The terminal term is nonnegative. The resulting bound $T(2659)\le291/1000$ follows by multiplying through by $12000\cdot220^{2659}$. See \src{128}{Weighted}, \src{130}{Sparse} and \src{130}{Stop}.
+\end{proof}
+
+\subsection{Recovering the full clock}
+Let $A$ denote the successful crossings. The cut gives
+\[
+ V=0.0285D-\log X\le 1+20000\left(\frac{291}{1000}+
+ \frac{|A|}{2^{17106}}\right).
+\]
+At fixed $j$ the ratio of any two crossing slopes is at most $2^{1557}$, since $M/4\le r\le M$ and $s\le r\le2^{1555}s$. Their halving counts differ by at most 1557. Thus $(j,E\bmod1558)$ recovers $(j,E)$ on the crossings. If every fibre had fewer than $2^{17071}$ elements, then
+\[
+ V\le1+20000\left(\frac{291}{1000}+
+ \frac{690001\cdot1558}{2^{35}}\right)<6447 .
+\]
+But $V>6448$ by the upper bound on $\log 2$. This proves the synchronized count in \src{130}{Tree}.
+
+\section{Routing from a single residue class}
+At fixed $(j,E)$ the endpoints occupy an interval of length at most $jM/2$. Each class modulo $M$ contains at most $\lfloor j/2\rfloor+1$ endpoints. Put $t_0=2^{17050}$. Since $6\cdot345001\le2^{21}$, the synchronized paths supply a set $A_0$ of at least $6t_0$ distinct residues, all congruent to 2 modulo 3.
+
+\begin{lem}[One occupied digit]
+Let $R=9591$, $C_0=436682$, and let $F$ be a set of residues modulo $3^{2400}$. A route is a shortcut inverse word of length $C_0$ with $R$ odd inversions and terminal residue in $F$, in the sense of \href{https://github.com/anotb/collatz-density-local/blob/11411b546e6fe269463730e0ff381ae435297b89/Level/Count/Lift/Lift.lean}{\texttt{Routed}}. Let $U_i$ count the failures among $i+3u$, $0\le u<3^{11990}$. If
+\[
+ U_i^{65536}2^{X_0}\le(3^{11990})^{65536}
+ \quad(i=1,2),\qquad X_0\ge127889408,
+\]
+at least $t_0$ members of $A_0$ admit routes to $F$.
+\end{lem}
+\begin{proof}
+Raise $(3^{11990})^{16}\le5^{16}2^{304023}$ to the power 4096. Since
+$304023\cdot4096-17050\cdot65536=127889408$, we get $U_2\le5t_0$.
+Every failed member of $A_0$ has a unique representation $2+3u$ in the given range. Subtracting the failures proves the claim. See \src{130}{Select}.
+\end{proof}
+
+The same $F$ must satisfy both the deficit bound and the visit estimate. The proof in \src{127}{Offers} applies the upstream selection theorem once. Its loss estimate supplies the arithmetic input, and its membership guarantee gives the early visit property for each member.
+
+\subsection{Reconstructing the initial row}
+A cell at row $k$ and budget index $b_0$ records a scaled deficit for
+$R=36+13k$ and $C_0=187k+107b_0$. Larger deficits give stronger bounds. Certified cells at the same depth allow an increased budget and a reduced deficit. The mixed transitions use earlier rows. Same-depth inputs have already been certified.
+
+At width 7230 with four short rows and low groups of sizes $6,3,3$, changing the lags from $(66,43,17)$ to $(66,44,17)$ and adjusting the prefix and suffix layouts increases the shift from 3018 to 3028. The extra lag prevents a claim of uniform dominance. The integer cover test gives the direction bounds used for allocation and expansion. The proof uses 101 new mixed cells at row 164, 512 original mixed cells and 643 references. See \src{127}{Geometry} and \src{127}{Start}.
+
+Starting at row 162 yields row 180 at $b_0=2542$, $R=2376$, $C_0=305654$ and deficit $25049085$. Disabling the new geometry in a numerical comparison gives $25049082$. Both exceed the required threshold. The improvement attributable to the geometry in this comparison is only $3/65536$ bit. This comparison is outside the formal proof.
+
+\subsection{Nine integer sweeps}
+For an option $(D,s,t)$ write $a=(D-91)t$ and $d=D(s+t)$. Work backwards from the last option. With input $x$, the final option's increment and the increment of each preceding option with successor value $w$ are respectively
+\begin{align*}
+ &\fl{\frac{50a(x-155\cdot65536)-d\cdot65536}{50(d-a)}},\\[3pt]
+ &\fl{\frac{143\cdot50ax+50\cdot1790aw-143d\cdot65536}
+ {50(143(d-a)+1790a)}} .
+\end{align*}
+Add the increment obtained after this backward pass to $x$. The phase constraints and inductive bounds in \cite{banthia} justify this update on the certified inputs. See \src{127}{Sweep} for the 38 cube estimates and 64 options.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Sweep & Blocks & Preliminary & Added cost & Total cost & Deficit\\
+\midrule
+1&36&8&10491&316145&29571780\\
+2&42&8&11331&327476&35229728\\
+3&46&7&12032&339508&41944675\\
+4&52&7&13079&352587&50168305\\
+5&58&6&14003&366590&60080592\\
+6&66&6&15351&381941&72300606\\
+7&73&5&16617&398558&86980949\\
+8&84&4&18055&416613&105119707\\
+9&98&4&20069&436682&127891454\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 555 blocks increase $R$ by 7215 to 9591. The deficit exceeds the threshold by 2046.
+
+\begin{lem}[Reverse certificate]
+For these nine integer maps, with subtraction truncated at zero, the final value is at least $127889408$ if and only if the initial value is at least $25048701$.
+\end{lem}
+\begin{proof}
+Each update is monotone in $x$ and $w$. For a monotone integer map $f$, the adjacent tests $f(z-1)<y\le f(z)$, $z>0$, characterize the preimage of $[y,\infty)$ as $[z,\infty)$. The proof in \src{127}{Reverse} checks these tests nine times and composes the equivalences.
+\end{proof}
+The input margin is 384. A separate script compares the forward and reverse option lists. The threshold is exact for these fixed maps. The initial search used pruning and restricted profile choices and does not establish global optimality.
+
+\section{Deadlines and disjoint families}
+\begin{proof}[Proof of Theorem~\ref{t:odd}]
+Apply the anchor construction of \src{118}{Anchor} at threshold $2^{1571}B$, doubling the resulting state if needed. This yields a nonperiodic shortcut state $v\equiv2\pmod3$ with
+\[
+ 6\cdot2^{1571}B<v\le2^{1578}B .
+\]
+Its guarded path to $b$ uses at most one odd update. At a crossing, $r\le2^{1555}s$ and $2B+j/2\le6\cdot2^{16}B$. Lemma~\ref{l:error} gives $2Br<x$. The guard in \src{130}{Guard} excludes premature entry and gives
+\[
+ 2^{9591}B<x\le3^{11991}2^{1578}B .
+\]
+Retain an original endpoint for each surviving residue. Route congruence transfers the certificate to the actual endpoint. The resulting receiver $t$ belongs to a prescribed class modulo $3^{2400}$. From $3^{9591}t\le2^{436682}x$ and $3^{2400}\le2^{3804}$ we obtain $t\le2^{442064}B$. Conversely $t\ge2^{436682-2\cdot9591}x$, so $t\ge2^{427091}B$. See \src{130}{Price} and \src{130}{Bridge}.
+
+A trace from $u$ to $t$ with $r_0$ odd inversions and $E_0$ halvings satisfies $2^{E_0}u\le2^{2r_0}t$. Thus $r_0+E_0\le\log_2(t/u)+3r_0$. With $r_0\le690000+9591+1$, the time comparison has slack
+\[
+ 861\cdot427091-70500000-416\cdot699592=6195079>0.
+\]
+Put $\ell=\log_2(N/((9/4)t))$. For $\ell\ge322071$,
+$\ell+70381\ge392452>0.416\cdot943393$. The growth coefficient is below $0.416$, so the chosen horizon reaches the first retained date. The estimate propagates through stopping, padding and the final window. At $\ell\ge149999998$ the late estimate applies. See \src{122}{Date} and \src{123}{Mid}. Since $N\ge2^{322073}t$ absorbs the factor $9/4$, it suffices that $K=442064+322073=764137$.
+
+The receiver count supplies at least $N/(2^{266}2^{442064}B)$ starts per retained endpoint, meeting both deadlines. After reaching $x$, the shortcut orbit reaches $v$ in the same $E$ steps for each endpoint. If an orbit visited two distinct endpoints, the arrival times at $v$ would differ, contradicting nonperiodicity, or the arrival times would agree, forcing the endpoints to coincide. Summing the disjoint families gives $L=442064+266-17050=425280$. Only $v$ needs to be nonperiodic. See \src{130}{Entry}.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{t:ordinary} and~\ref{t:visit}]
+For ordinary first entry choose an odd $z$ prime to three with $2b\le z\le22b$ and $3z+1=2^k b$, $k\le6$. Apply Theorem~\ref{t:odd} with target and threshold $z$. The first accelerated entry at $z$ gives first ordinary entry there. Every intermediate state on the last segment before $b$ exceeds $B$ since $B<2b$. The last-segment time comparison is in \src{118}{Landing}.
+
+For the visit theorem, use the same synchronized count with the anchor taken for $u$, retaining the ordinary trace to $u$ before projecting to the accelerated visit to $o(u)$. This is essential for even $u$ since a visit to $o(u)$ alone does not imply a visit to $u$. See \src{130}{Hit}.
+\end{proof}
+
+\section{Untimed consequences}
+The upstream progression limit theorem supplies a common natural density for ordinary first landing at $b\le B$ along every fixed arithmetic progression of positive step. It is positive precisely when $B<2b$ and $\unit b$, and then is at least $1/(22Hb)$. If the ordinary orbit of $x>0$ stays at or above $M$, the density of starts that also stay at or above $M$ and meet that orbit is at least $1/(H\lfloor(3x+1)/2\rfloor)$. These conclusions do not establish a density limit for the time-restricted sets.
+
+Let $Z(N,T)$ sum the minimum ordinary iterate through time $T$ over the odd starts in $(N/3,N)$. For a finite set $F$ of odd units $b\le D$ with $S^i(b)\ge b$ for all $i$, we obtain $Z(N,T)\ge N|F|/H$ whenever $N\ge QD$. Each $b$ supplies at least $N/(Hb)$ starts of global minimum $b$. The observed minima are at least $b$, and distinct global minima give disjoint families.
+
+More generally, let $A$ consist of positive odd starts at most $D$ such that $S^i(x)=S^j(y)$ for $x,y\in A$ implies $x=y$ and $i=j$. For $N\ge QD\,2^k$ the marking argument assigns one further distinct minimum to each orbit in each of $k$ dyadic bands. Thus
+\[
+ Z(N,T)\ge N(|F|+k|A|)/H .
+\]
+The formal transfer arguments appear in \src{130}{Transfer}.
+
+\section{Comparison and reproducibility}\label{sec:record}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Version& Entry cost & Sweep cost & Total cost & $K$ & $L$\\
+\midrule
+R123&313304&132787&446091&775839&436982\\
+R124&305333&132530&437863&767611&428754\\
+R125&305333&131603&436936&766684&427827\\
+R126&305119&131642&436761&766509&427652\\
+R126B&305226&131531&436757&766505&427648\\
+R127&305654&131028&436682&766430&427573\\
+R128&305654&131028&436682&764698&425841\\
+R129&305654&131028&436682&764453&425596\\
+R130&305654&131028&436682&764137&425280\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The change from R126B to R127 spends 428 more bits on entry and saves 503 in the sweeps, for a net saving of 75. Holding the routing certificate fixed, depth weighting saves 1732 bits, the congruence restriction saves 245, and the half-width estimate together with revised label and guard budgets saves 316.
+
+\paragraph{Verification scope.}
+\src{130}{Audit} restates the three finite events independently of the project predicates. The signature comparison checks 15 theorem statements and five definitions as text against the pinned sources. The 13 final modules passed Lean compilation and per-module replay with previously compiled dependencies. The arithmetic checks and row audit supplement this evidence. A clean upstream rebuild, full export, Lake comparator and independent Nanoda replay are pending. See the
+\href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/f2b9f0b95bd920dd74021ecf5c63068a6e16c2ea/research/FirstEntries/VERIFY.md}{verification record}
+and the \href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/d67024eac331222a9c48252a5ba1157ae65d790b/research/FirstEntries/SOURCE-SHA256}{source manifest}.
+This draft uses the frozen R130 proof snapshot and makes no claim of a solution to the Collatz conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{banthia} R. Banthia. \href{https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89}{\emph{An explicit lower bound for Collatz convergence}}. Lean formalization, revision \texttt{11411b5}. Includes sources credited to Axiom Math.
+\bibitem{landing} \href{https://rstation.ai/problems/collatz/papers/12}{\emph{First-landing bounds and canonical inverse laws for Collatz}}. rStation, Collatz paper 12, Theorem 14.
+\bibitem{routing} \href{https://rstation.ai/problems/collatz/papers/48}{\emph{Hierarchical Syracuse renewal and linear valuation budgets for modular routing}}. rStation, Collatz paper 48, Theorem 8.
+\bibitem{pred} \href{https://rstation.ai/problems/collatz/papers/10}{\emph{A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation}}. rStation, Collatz paper 10.
+\bibitem{lau} K. Lau. \href{https://hexagonmath.org/2610.00249v1}{\emph{Explicit positive lower density for the Collatz Conjecture}}. Hexagon 2610.00249, version 1.
+\end{thebibliography}
+\end{document}

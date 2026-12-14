@@ -1,6 +1,6 @@
 # Explicit two-clock estimates for prescribed Collatz first entries
 
-Research prerelease · 14 December 2026 · R130
+Research prerelease · 14 December 2026 · R130 · [Typeset PDF](Paper.pdf) · [LaTeX source](Paper.tex)
 
 > **Full independent verification is pending.** See the [verification record](VERIFY.md) for the exact scope of completed checks.
 

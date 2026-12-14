@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE
 sha256sum --quiet -c SOURCE-SHA256
+python3 -B checks/manuscript.py
 python3 -B checks/low_budget.py | diff -u evidence/low_budget.log -
 python3 -B checks/numeric.py | diff -u sources/R130/numeric.log -
 if [[ $# -gt 0 ]]; then
