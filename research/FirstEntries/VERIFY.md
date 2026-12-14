@@ -7,7 +7,7 @@
 - [Frozen manifest](SOURCE-SHA256) covers 55 Lean sources and six data or log files. Each matches the internal review snapshot. The SHA-256 of the full historical archive is `725d4a32a2d18bc924b2c388841b3e391ed13dc0fd8fce1fb32e5d5fb3701290`. The smaller public supplement has its own manifest.
 - All [13 final modules](sources/R130/replay.log) compiled and passed per-module Lean replay using existing dependencies. [Audit log](evidence/Audit130.log) reports 16 statements using only propext, Classical.choice and Quot.sound. See also the [affine](evidence/Affine130.log) and [sparse](evidence/Sparse130.log) lemmas.
 - [Three expanded statements](checks/Solution130.lean) compiled and passed [module replay](evidence/Solution130.check). [Statement axioms](evidence/Solution130.log) and [auxiliary axioms](evidence/roots.log) were checked separately. The [challenge](checks/Challenge130.lean) contains three intentional proof holes. It is compiled separately and never imported by the solution. Both statements come from [Audit130](sources/R130/Audit130.lean), so their intended mathematical meaning still requires human review.
-- [Integer checks](sources/R130/numeric.log) and [exact rational bounds](evidence/low_budget.log) can be reproduced without Lean. The [text comparison](sources/R130/compare.log) checks 15 theorem signatures and five definitions against the pinned source. Text equality alone does not verify elaborated terms.
+- [Integer checks](sources/R130/numeric.log) and [exact rational bounds](evidence/low_budget.log) can be reproduced without Lean. The manuscript check compares both numerical tables with the Markdown and the sweep totals with the archived arithmetic log. The [text comparison](sources/R130/compare.log) checks 15 theorem signatures and five definitions against the pinned source. Text equality alone does not verify elaborated terms.
 
 ## Fast checks
 
@@ -26,9 +26,19 @@ git -C "$up" checkout --detach 11411b546e6fe269463730e0ff381ae435297b89
 bash check.sh "$up"
 ```
 
+## Check the host before a long run
+
+Run this from the supplement directory on the machine that will do the rebuild.
+
+```bash
+NANODA_THREADS=12 bash rebuild.sh --preflight
+```
+
+This checks tool availability, Python 3.11+, a worker count of 1–24, at least 10 GiB of available memory, the comparator command and an actual bubblewrap namespace launch. It stops before creating an output directory or building any module. The full command runs the same checks automatically. If the namespace test fails, use a host that permits bubblewrap. The preflight cannot predict peak memory, network availability or proof acceptance.
+
 ## Full verification procedure, pending end-to-end testing
 
-Use the version in [lean-toolchain](lean-toolchain) with matching leanexport, leanchecker, Lake and nanoda_bin. The script also uses Elan, Git, bubblewrap, util-linux, GNU time and Python. The host must allow bubblewrap to create namespaces. It downloads dependencies and Mathlib cache data. This is a long, memory-intensive run.
+Use the version in [lean-toolchain](lean-toolchain) with matching leanexport, leanchecker, Lake and nanoda_bin. The script also uses Elan, Git, bubblewrap, util-linux, GNU time and Python. The upstream checkout and output directory are distinct. The output directory must not exist yet. The host must allow bubblewrap to create namespaces. It downloads dependencies and Mathlib cache data. This is a long, memory-intensive run.
 
 ```bash
 out=$(mktemp -d)/r130
