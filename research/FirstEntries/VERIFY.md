@@ -1,0 +1,40 @@
+# R130 verification record
+
+**Prerelease, 14 December 2026.** The full clean build and dual-kernel replay are pending. Green repository CI checks the archived evidence and arithmetic only.
+
+## Completed checks
+
+- [Frozen manifest](SOURCE-SHA256) covers 55 Lean sources and six data or log files. Each matches the internal review snapshot. The SHA-256 of the full historical archive is `725d4a32a2d18bc924b2c388841b3e391ed13dc0fd8fce1fb32e5d5fb3701290`. The smaller public supplement has its own manifest.
+- All [13 final modules](sources/R130/replay.log) compiled and passed per-module Lean replay using existing dependencies. [Audit log](evidence/Audit130.log) reports 16 statements using only propext, Classical.choice and Quot.sound. See also the [affine](evidence/Affine130.log) and [sparse](evidence/Sparse130.log) lemmas.
+- [Three expanded statements](checks/Solution130.lean) compiled and passed [module replay](evidence/Solution130.check). [Statement axioms](evidence/Solution130.log) and [auxiliary axioms](evidence/roots.log) were checked separately. The [challenge](checks/Challenge130.lean) contains three intentional proof holes. It is compiled separately and never imported by the solution. Both statements come from [Audit130](sources/R130/Audit130.lean), so their intended mathematical meaning still requires human review.
+- [Integer checks](sources/R130/numeric.log) and [exact rational bounds](evidence/low_budget.log) can be reproduced without Lean. The [text comparison](sources/R130/compare.log) checks 15 theorem signatures and five definitions against the pinned source. Text equality alone does not verify elaborated terms.
+
+## Fast checks
+
+From this directory on Linux with Bash, GNU coreutils and Python 3.11 or later, run
+
+```bash
+bash check.sh
+```
+
+To include the upstream comparison, use a fresh checkout outside this repository.
+
+```bash
+up=$(mktemp -d)
+git clone https://github.com/anotb/collatz-density-local.git "$up"
+git -C "$up" checkout --detach 11411b546e6fe269463730e0ff381ae435297b89
+bash check.sh "$up"
+```
+
+## Full verification procedure, pending end-to-end testing
+
+Use the version in [lean-toolchain](lean-toolchain) with matching leanexport, leanchecker, Lake and nanoda_bin. The script also uses Elan, Git, bubblewrap, util-linux, GNU time and Python. The host must allow bubblewrap to create namespaces. It downloads dependencies and Mathlib cache data. This is a long, memory-intensive run.
+
+```bash
+out=$(mktemp -d)/r130
+NANODA_THREADS=12 bash rebuild.sh "$up" "$out"
+```
+
+The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. Names and availability in the full export remain to be confirmed. No complete export is distributed with this prerelease.
+
+The two engines run sequentially. The guard checks available memory and stops a monitored stage below 3 GiB. This is a polling safeguard, not a hard system-wide limit. Use a new output directory for each attempt. Please report failures with the repository commit, toolchain, stage and first error.
