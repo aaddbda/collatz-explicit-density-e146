@@ -1,5 +1,7 @@
 # Explicit Collatz predecessor bounds and inverse paths
 
+[简体中文](README.zh-CN.md)
+
 ## R130 · Prescribed first entries
 
 [**Research prerelease**](research/FirstEntries/) · [PDF](research/FirstEntries/Paper.pdf) · [Paper](research/FirstEntries/Paper.md) · [Verification status](research/FirstEntries/VERIFY.md) · [中文导读](research/FirstEntries/ZH.md)
