@@ -1,0 +1,2 @@
+'Direction2.Full.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=16.10 rss=2773688 exit=0

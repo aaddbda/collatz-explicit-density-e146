@@ -1,0 +1,48 @@
+# Direction2 · An explicit two-clock count at exponent 410694
+
+**Research prerelease, 17 December 2026. Full independent verification pending.**
+
+[Statement](src/Solution410694.lean) · [Audit](src/Audit410694.lean) · [Generated Lean sources](https://github.com/aaddbda/collatz-explicit-density-e146/releases/download/d2-410694-rc1/D2-410694-generated.tar.gz)
+
+For each natural number N the proposed bound counts at least ⌊N / 2^410694⌋ odd starts n strictly between N/3 and N reaching 1 within **both** ⌊10.42818 ln n⌋ ordinary steps and ⌊3.47606 ln n⌋ accelerated steps. The same starts meet both deadlines. The conclusion is a counting bound and leaves the full Collatz conjecture open.
+
+The exponent decreases by 4112 relative to [Banthia's pinned 414806 source](https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89). The [upstream overview](https://github.com/anotb/collatz-density) also reports a calculation at 180300 pending Lean verification. We make no priority or record claim. [R130](../FirstEntries/) concerns prescribed targets and first entries.
+
+## Review path
+
+1. [SIMD checker](src/Direction2/SimdK2Core.lean) and [soundness](src/Direction2/SimdK2Sound.lean) use K = 2, T = 3, g = 113/125 and H ratio 58. The certificate is supplied as Lean data. Reviewers can skip GPU search.
+2. Nine generated data modules feed 81 check modules of 243 strips each. [FullProof](src/Direction2/FullProof.lean) combines them into Direction2.Full.principal. The [bridge](src/Level/Count/Tree/Direction2Bridge.lean) supplies the upstream capacity bound.
+3. Inspect [profile](src/Level/Count/Transform/RelaxProfile410694.lean), [finish](src/Level/Count/Main/FinishGain410694.lean), [all sizes](src/Level/Count/AllSizes410694.lean) and the final statement. This overlay adapts Rahil Banthia's proof using work by Kenny Lau and Axiom Math. See [upstream notices](NOTICE). AI tools assisted development and packaging.
+
+## Evidence and limits
+
+The [81 shard logs](evidence/shards.log) record successful compilation with cached dependencies. [FullProof](evidence/FullProof.log) and [four axiom queries](evidence/Audit410694.log) report only subsets of propext, Classical.choice and Quot.sound. The [export audit](evidence/audit.log) compares two theorem types and three selected definitions. The [separate specification](spec/Challenge410694.lean) uses placeholder proofs. It is excluded from the solution build. A digest comparison alone cannot verify the full dependency closure.
+
+Full Lean and Nanoda attempts ended without acceptance. No full Leck acceptance is claimed in this snapshot. A clean third-party reconstruction and independent replay remain open. Repository evidence checks do not establish this theorem.
+
+## Reconstruct on a separate verification host
+
+From this directory, download the linked release asset and run the following in a clean environment with Git, GNU tar, sha256sum and Elan. The prepared tree uses Lean 4.35.0-rc2. The assembled build recipe has not yet been tested end to end.
+
+~~~bash
+bash prepare.sh "$HOME/d2-410694-review"
+cd "$HOME/d2-410694-review"
+lake exe cache get
+lake build Solution410694 Audit410694
+~~~
+
+Run leanexport inside the Lake environment (use the command below for a stock installation). Verify the theorem statement separately against the specification. Record tool versions, actual export hashes, axiom dependencies and complete exit logs. Replays can be expensive.
+
+~~~bash
+lake env leanexport Solution410694 -- CollatzLocal.localized_positive_density_410694 CollatzLocal.Narrow.FinishGain410694.denominator_410694 > Solution410694.ndjson
+leanchecker --from-export Solution410694.ndjson
+leck-kernel --jobs 12 --stats Solution410694.ndjson
+~~~
+
+Reference SHA256 fingerprints for the archived run (exports excluded from the release):
+
+~~~text
+1386499163a7a64d7096d5e3bdfebbda2bdf8b91a690c008333f8a75b6ba525c  Solution410694.ndjson
+3aa57a02a1ce5f3123186f2cab8053abfc3f5493ffe96db0001e9ebae3178898  Challenge410694.ndjson
+45976b121761fe029ceb93c952dc0bc0982f47ee9ff840109b24a4a1391aa2ba  m16_k2_t3_09040_codes.bin
+~~~

@@ -1,0 +1,5 @@
+exit=0 wall=1.73s
+'Direction2.Full.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLocal.Narrow.FinishGain410694.denominator_410694' depends on axioms: [propext]
+'CollatzLocal.Narrow.all_sizes_410694' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLocal.localized_positive_density_410694' depends on axioms: [propext, Classical.choice, Quot.sound]

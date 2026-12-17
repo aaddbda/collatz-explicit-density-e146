@@ -2,6 +2,12 @@
 
 [简体中文](README.zh-CN.md)
 
+## Direction2 · Verification pending
+
+[Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc1)
+
+The proposed two-clock count at exponent **410694** is available for independent review. Full replay remains pending.
+
 ## R130 · Prescribed first entries
 
 [**Research prerelease**](research/FirstEntries/) · [PDF](research/FirstEntries/Paper.pdf) · [Paper](research/FirstEntries/Paper.md) · [Verification status](research/FirstEntries/VERIFY.md) · [中文导读](research/FirstEntries/ZH.md)
