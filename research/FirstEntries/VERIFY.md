@@ -1,6 +1,12 @@
 # R130 verification record
 
-**Prerelease, 14 December 2026.** The full clean build and dual-kernel replay are pending. Green repository CI checks the archived evidence and arithmetic only.
+**RC3 research prerelease, 18 December 2026.** Nanoda accepted the full solution export. Confirmation of the Lean comparator run is outstanding. Repository CI checks archived evidence and arithmetic only.
+
+## Full solution replay
+
+The [Nanoda record](evidence/nanoda/) links the log, exit code, configuration and hashes. The 15 December export audit recorded 149,068 theorems and no missing requested declarations. The replay used the same Solution130 SHA-256 digest, `76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd`. The checker rejected any axiom outside the permitted set of `propext`, `Classical.choice` and `Quot.sound`.
+
+The local Lean comparator attempt stopped under memory pressure. A successful comparison of `Release130.oddEntry`, `Release130.ordinaryEntry` and `Release130.prescribedVisit` with Challenge130 has not been confirmed. The separate replay does not establish that the full clean procedure below has succeeded end to end.
 
 ## Completed checks
 
@@ -45,6 +51,6 @@ out=$(mktemp -d)/r130
 NANODA_THREADS=12 bash rebuild.sh "$up" "$out"
 ```
 
-The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. Names and availability in the full export remain to be confirmed. No complete export is distributed with this prerelease.
+The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. The archived export audit reports no missing requested names. No complete export is distributed with this prerelease.
 
 The two engines run sequentially. The guard checks available memory and stops a monitored stage below 3 GiB. This is a polling safeguard, not a hard system-wide limit. Use a new output directory for each attempt. Please report failures with the repository commit, toolchain, stage and first error.

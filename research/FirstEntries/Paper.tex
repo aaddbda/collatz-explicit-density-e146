@@ -19,7 +19,7 @@
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{ink}\small\textsc{R130\quad Research prerelease}\hfill 14 December 2026}
+\noindent{\color{ink}\small\textsc{R130 RC3\quad Research prerelease}\hfill 18 December 2026}
 \par\smallskip\hrule
 \begin{center}
 {\LARGE\bfseries Explicit two-clock estimates for prescribed\\[4pt] Collatz first entries}
@@ -27,7 +27,7 @@
 \begin{abstract}
 We give explicit finite counts of odd starts in $(N/3,N)$ with a prescribed first entry under the accelerated Collatz map. The same starts satisfy a second deadline under the ordinary map. We also treat ordinary first entry and visits without a first-entry condition. An affine error estimate controls both collisions of residue classes and the cost of stopping early. Finite summation and short labels turn these bounds into a family of synchronized paths. The proof uses Banthia's analytic estimates and a finite routing certificate.
 \end{abstract}
-\noindent\textbf{Verification status.} The final modules passed local Lean replay with cached dependencies. A clean rebuild, full export and independent kernel replay are pending. See Section~\ref{sec:record}.
+\noindent\textbf{Verification status.} Nanoda accepted the full solution export. The Lean comparator check of the three statements remains unconfirmed. See Section~\ref{sec:record}.
 
 \section{Three counting statements}
 Let $C(x)=x/2$ for even $x$ and $C(x)=3x+1$ for odd $x$. Write $o(x)$ for the odd part of $x>0$ and set $S(x)=o(3x+1)$ on odd inputs. We use natural logarithms unless the base is indicated. Put
@@ -244,8 +244,8 @@ R130&305654&131028&436682&764137&425280\\
 The change from R126B to R127 spends 428 more bits on entry and saves 503 in the sweeps, for a net saving of 75. Holding the routing certificate fixed, depth weighting saves 1732 bits, the congruence restriction saves 245, and the half-width estimate together with revised label and guard budgets saves 316.
 
 \paragraph{Verification scope.}
-\src{130}{Audit} restates the three finite events independently of the project predicates. The signature comparison checks 15 theorem statements and five definitions as text against the pinned sources. The 13 final modules passed Lean compilation and per-module replay with previously compiled dependencies. The arithmetic checks and row audit supplement this evidence. A clean upstream rebuild, full export, Lake comparator and independent Nanoda replay are pending. See the
-\href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/f2b9f0b95bd920dd74021ecf5c63068a6e16c2ea/research/FirstEntries/VERIFY.md}{verification record}
+\src{130}{Audit} restates the three finite events independently of the project predicates. The signature comparison checks 15 theorem statements and five definitions as text against the pinned sources. The 13 final modules passed Lean compilation and per-module replay with previously compiled dependencies. The arithmetic checks and row audit supplement this evidence. On 18 December 2026 Nanoda accepted the full solution export. The separate comparison with the challenge remains unconfirmed. See the
+\href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/r130-rc3/research/FirstEntries/VERIFY.md}{verification record}
 and the \href{https://github.com/aaddbda/collatz-explicit-density-e146/blob/d67024eac331222a9c48252a5ba1157ae65d790b/research/FirstEntries/SOURCE-SHA256}{source manifest}.
 This draft uses the frozen R130 proof snapshot and makes no claim of a solution to the Collatz conjecture.
 

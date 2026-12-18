@@ -3,6 +3,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE
 sha256sum --quiet -c SOURCE-SHA256
+(cd evidence/nanoda
+ sha256sum --quiet -c SHA256SUMS
+ grep -qx 0 R130.exit
+ grep -qx VERIFIED R130.log
+ grep -Fxq "$(cat R130.sha)" proof.sha256
+ grep -Fq "$(cut -d' ' -f1 R130.sha)" export-summary.txt
+)
 python3 -B checks/manuscript.py
 python3 -B checks/low_budget.py | diff -u evidence/low_budget.log -
 python3 -B checks/numeric.py | diff -u sources/R130/numeric.log -

@@ -1,6 +1,6 @@
 # Collatz 问题的显式前驱计数与逆路径
 
-[English](README.md) · [R130 预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc2) · [英文论文 PDF](research/FirstEntries/Paper.pdf) · [验证进度](research/FirstEntries/VERIFY.md)
+[English](README.md) · [R130 预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3) · [英文论文 PDF](research/FirstEntries/Paper.pdf) · [验证进度](research/FirstEntries/VERIFY.md)
 
 给定一个目标整数，有多少起点能在规定步数内到达它？如果还要求轨道第一次进入某个区间时就落在指定目标上，能保证多少个起点？本仓库收录这些问题的显式下界、逆路径构造、Lean 4 证明和复现记录。
 
@@ -10,7 +10,7 @@
 
 指数 **410694** 对应到达 1 的双时钟计数下界。81 个分片已有编译记录，完整独立重放仍待确认。R130 另行研究指定目标的首次进入。
 
-**R130 目前为研究预发布版。** 13 个最终模块已使用现有依赖完成 Lean 编译和逐模块重放。干净重建、完整导出、Lean comparator 与 Nanoda 全量独立复验仍待完成。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
+**R130 RC3 研究预发布版。** 2026 年 12 月 18 日，Nanoda 通过了完整 Solution130 导出的独立重放。三条声明与 Challenge 的 Lean comparator 比较仍待确认。[重放日志](research/FirstEntries/evidence/nanoda/R130.log)。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
 
 ## R130 的三条计数下界
 

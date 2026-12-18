@@ -1,6 +1,6 @@
 # R130 指定首次落点的双时钟估计
 
-**研究预发布版。** 13 个最终模块已在已有依赖上完成 Lean 编译和逐模块重放。干净构建、全量导出、comparator 与 Nanoda 独立重放尚未完成。[验证记录](VERIFY.md) · [英文 PDF](Paper.pdf) · [LaTeX 源码](Paper.tex) · [Markdown](Paper.md)
+**R130 RC3 研究预发布版。** 2026 年 12 月 18 日，Nanoda 通过了完整 Solution130 导出的独立重放。三条声明与 Challenge 的 Lean comparator 比较仍待确认。[重放日志](evidence/nanoda/R130.log) · [验证记录](VERIFY.md) · [英文 PDF](Paper.pdf) · [LaTeX 源码](Paper.tex) · [Markdown](Paper.md)
 
 令 $Q=2^{764137}$，$H=2^{425280}$。目标是正整数且不被 3 整除，起点均为开区间 $(N/3,N)$ 内的奇数。三条结论对首次进入的要求不同。
 
