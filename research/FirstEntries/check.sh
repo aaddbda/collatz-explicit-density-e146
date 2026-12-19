@@ -10,6 +10,16 @@ sha256sum --quiet -c SOURCE-SHA256
  grep -Fxq "$(cat R130.sha)" proof.sha256
  grep -Fq "$(cut -d' ' -f1 R130.sha)" export-summary.txt
 )
+(cd evidence/split
+ sha256sum --quiet -c SHA256SUMS
+ cmp proof.sha256 ../nanoda/proof.sha256
+ grep -Fxf proof.sha256 windows.sha256 | cmp - proof.sha256
+ grep '  comparator.json$' windows.sha256 | sha256sum --quiet -c -
+ for file in run.exit kernel.exit; do test "$(tr -d '\r' < "$file")" = 0; done
+ grep -Fq 'Lean default kernel accepts the solution' kernel.log
+ grep -Fq 'PASS kernel only' run.log
+ grep -Fq 'Running Lean default kernel on solution' comparator.log
+)
 python3 -B checks/manuscript.py
 python3 -B checks/low_budget.py | diff -u evidence/low_budget.log -
 python3 -B checks/numeric.py | diff -u sources/R130/numeric.log -

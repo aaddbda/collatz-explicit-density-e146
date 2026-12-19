@@ -1,6 +1,6 @@
 # Direction2 · An explicit two-clock count at exponent 410694
 
-**Research prerelease, 17 December 2026. Full independent verification pending.**
+**Research prerelease, 19 December 2026. Nanoda accepted the full export. Full Lean replay remains unconfirmed.**
 
 [Statement](src/Solution410694.lean) · [Audit](src/Audit410694.lean) · [Generated Lean sources](https://github.com/aaddbda/collatz-explicit-density-e146/releases/download/d2-410694-rc1/D2-410694-generated.tar.gz)
 
@@ -18,7 +18,7 @@ The exponent decreases by 4112 relative to [Banthia's pinned 414806 source](http
 
 The [81 shard logs](evidence/shards.log) record successful compilation with cached dependencies. [FullProof](evidence/FullProof.log) and [four axiom queries](evidence/Audit410694.log) report only subsets of propext, Classical.choice and Quot.sound. The [export audit](evidence/audit.log) compares two theorem types and three selected definitions. The [separate specification](spec/Challenge410694.lean) uses placeholder proofs. It is excluded from the solution build. A digest comparison alone cannot verify the full dependency closure.
 
-Full Lean and Nanoda attempts ended without acceptance. No full Leck acceptance is claimed in this snapshot. A clean third-party reconstruction and independent replay remain open. Repository evidence checks do not establish this theorem.
+On 19 December 2026 Nanoda accepted the full solution export in 17 h 17 min 59 s with 38 workers. The [log](evidence/nanoda/D2.log) records successful input and executable checks before and after replay. The [exit code](evidence/nanoda/D2.exit) is zero. The [configuration](evidence/nanoda/D2.json) uses a relative input path here for portability. Check the records with `(cd evidence/nanoda && sha256sum -c SHA256SUMS)`. This run did not compare the challenge or establish Lean kernel acceptance. No full Leck acceptance is claimed in this snapshot. A clean third-party reconstruction and independent replay remain open. Repository evidence checks do not establish this theorem.
 
 ## Reconstruct on a separate verification host
 

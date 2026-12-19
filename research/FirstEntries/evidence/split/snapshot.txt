@@ -1,0 +1,48 @@
+2026-12-18T16:22:09+08:00
+MainPID=68572
+ExecMainStartTimestamp=Fri 2026-12-18 15:25:36 CST
+ControlGroup=/USER/app.slice/collatz-lean130-1218.service
+ActiveState=active
+    PID    PPID     ELAPSED     TIME   RSS STAT COMMAND
+  68672   68671       56:18 00:11:42 1254052 SNl lake comparator --config=comparator.json --challenge-from-export Challenge130.ndjson --solution-from-export Solution130.ndjson
+  71551   68672       44:35 00:00:00  1988 SN   /usr/bin/bwrap --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp --dir /tmp/home --dev /dev --proc /proc --clearenv --tmpfs /run --tmpfs /var --ro-bind /tmp/tmp.XXHzAFd5 /tmp/tmp.XXHzAFd5 -
+  71552   71551       44:35 00:00:00  1404 SNs  /usr/bin/bwrap --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp --dir /tmp/home --dev /dev --proc /proc --clearenv --tmpfs /run --tmpfs /var --ro-bind /tmp/tmp.XXHzAFd5 /tmp/tmp.XXHzAFd5 -
+  71554   71552       44:35 00:44:34 2348484 SNl /home/USER/collatz-1217/lean1218/tool/bin/leanchecker --silent --from-export /home/USER/collatz-1217/Solution130.ndjson
+0::/USER/app.slice/collatz-lean130-1218.service
+/home/USER/collatz-1217/lean1218/tool/bin/lake
+0::/USER/app.slice/collatz-lean130-1218.service
+/home/USER/collatz-1217/lean1218/tool/bin/leanchecker
+tool/lib/lean/libInit_shared.so: 成功
+tool/lib/lean/libLake_shared.so: 成功
+tool/lib/lean/libleanshared.so: 成功
+tool/lib/lean/libleanshared_1.so: 成功
+tool/lib/lean/libleanshared_2.so: 成功
+proof.sha256: 成功
+comparator.json: 成功
+smoke/test.ndjson: 成功
+smoke/config.json: 成功
+Challenge130.ndjson: 成功
+Solution130.ndjson: 成功
+Lake version 5.0.0-src+11acb17 (Lean version 4.35.0-rc2)
+Running Lean default kernel on solution
+{
+  "challenge_module": "Challenge130",
+  "solution_module": "Solution130",
+  "theorem_names": [
+    "Release130.oddEntry",
+    "Release130.ordinaryEntry",
+    "Release130.prescribedVisit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
+96ad2d9342c20d4fc8391634edb6e98e8552974bb05ff1aac5eeefbf073af098  replay.sh
+c116e96e860926154e41eb610dba786bdfa70c6eb9016a9586adef870b1c81e6  comparator.json
+b4a5be23096b572e5f2a1a2be985dbd0706ee7d594771a5a4ca97eaf68aef55c  tools.sha256
+23f238a59550fa75bfb8cb9c1b1d2337425f7ac2f2322815268a914b5114d4ea  Challenge130.ndjson
+76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd  Solution130.ndjson
+tools_OK
+2026-12-18T16:22:18+08:00

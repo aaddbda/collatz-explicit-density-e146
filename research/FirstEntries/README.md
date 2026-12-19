@@ -1,10 +1,10 @@
 # Explicit two-clock estimates for prescribed Collatz first entries
 
-**R130 · Research prerelease · 18 December 2026 · RC3**
+**R130 · Research prerelease · 19 December 2026 · RC3 update**
 
 [PDF](Paper.pdf) · [LaTeX](Paper.tex) · [Markdown](Paper.md) · [Three formal statements](sources/R130/Audit130.lean) · [Verification and reproduction](VERIFY.md) · [中文导读](ZH.md)
 
-> **Nanoda accepted the full R130 solution export on 18 December 2026.** The three statements still await confirmation by Lean comparator. [Replay evidence](evidence/nanoda/)
+> **Lean and Nanoda accepted the same R130 export on separate machines.** Linux Comparator reached kernel replay after checking all three statements and the axiom allowlist. [Replay evidence](evidence/nanoda/)
 
 ## What the bounds count
 

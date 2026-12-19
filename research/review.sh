@@ -11,3 +11,9 @@ python3 -B research/manifest.py "$fork" | diff -u research/manifest.tsv -
 sha256sum --quiet -c research/records.sha256
 echo 'Paper and historical transcripts match the recorded digests.'
 bash research/FirstEntries/check.sh
+(cd research/Direction2-410694/evidence/nanoda
+ sha256sum --quiet -c SHA256SUMS
+ grep -qx 0 D2.exit
+ grep -qx VERIFIED D2.log
+ grep -Fqx "$(cat D2.sha)" ../../README.md
+)

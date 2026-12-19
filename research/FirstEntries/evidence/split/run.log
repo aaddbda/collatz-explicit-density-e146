@@ -1,0 +1,26 @@
+R130 Lean 4.35.0-rc2 Windows kernel only 2026/12/18 周五 16:12:17.90
+OK bin/leanchecker.exe
+OK bin/libInit_shared.dll
+OK bin/libLake_shared.dll
+OK bin/libc++.dll
+OK bin/libleanshared.dll
+OK bin/libleanshared_1.dll
+OK bin/libleanshared_2.dll
+OK Challenge130.ndjson
+OK Solution130.ndjson
+OK test.ndjson
+OK comparator.json
+START 周五 2026/12/18 16:12:19.91
+END 周六 2026/12/19  4:53:43.64 code=0
+OK bin/leanchecker.exe
+OK bin/libInit_shared.dll
+OK bin/libLake_shared.dll
+OK bin/libc++.dll
+OK bin/libleanshared.dll
+OK bin/libleanshared_1.dll
+OK bin/libleanshared_2.dll
+OK Challenge130.ndjson
+OK Solution130.ndjson
+OK test.ndjson
+OK comparator.json
+PASS kernel only

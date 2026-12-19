@@ -1,12 +1,14 @@
 # R130 verification record
 
-**RC3 research prerelease, 18 December 2026.** Nanoda accepted the full solution export. Confirmation of the Lean comparator run is outstanding. Repository CI checks archived evidence and arithmetic only.
+**19 December 2026 update to RC3.** Windows Lean and Linux Nanoda accepted the same solution export. Repository CI checks archived evidence and arithmetic only.
 
 ## Full solution replay
 
 The [Nanoda record](evidence/nanoda/) links the log, exit code, configuration and hashes. The 15 December export audit recorded 149,068 theorems and no missing requested declarations. The replay used the same Solution130 SHA-256 digest, `76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd`. The checker rejected any axiom outside the permitted set of `propext`, `Classical.choice` and `Quot.sound`.
 
-The local Lean comparator attempt stopped under memory pressure. A successful comparison of `Release130.oddEntry`, `Release130.ordinaryEntry` and `Release130.prescribedVisit` with Challenge130 has not been confirmed. The separate replay does not establish that the full clean procedure below has succeeded end to end.
+The Linux [snapshot](evidence/split/snapshot.txt) shows the Comparator command, the running Lean checker and the export hashes. Machine-specific home and service paths are abbreviated. Under [Lake 4.35.0-rc2](https://github.com/leanprover/lean4/blob/v4.35.0-rc2/src/lake/Lake/CLI/Check.lean#L515-L527), reaching [kernel replay](evidence/split/comparator.log) implies that statement comparison and axiom checks returned successfully for the [three configured targets](evidence/split/comparator.json). This is an inference from control flow. Those stages produced no individual receipts.
+
+Windows text records use UTF-8 and LF here. The [Windows manifest](evidence/split/windows.sha256) matches both exports and the configuration. The [wrapper log](evidence/split/run.log) records both manifest checks and the [Lean acceptance](evidence/split/kernel.log) is accompanied by zero exit codes. The Windows replay ran outside Linux bubblewrap. We stopped the redundant Linux replay on 19 December after archiving the evidence. We claim split verification only. No successful end-to-end Comparator exit is recorded.
 
 ## Completed checks
 

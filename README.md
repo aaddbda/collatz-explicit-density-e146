@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md)
 
-## Direction2 · Verification pending
+## Direction2 · Nanoda replay accepted
 
 [Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc1)
 
-The proposed two-clock count at exponent **410694** is available for independent review. Full replay remains pending.
+The proposed two-clock count at exponent **410694** is available for independent review. [Nanoda accepted the export](research/Direction2-410694/evidence/nanoda/D2.log). Full Lean replay remains unconfirmed.
 
 ## R130 · Prescribed first entries
 
@@ -14,7 +14,7 @@ The proposed two-clock count at exponent **410694** is available for independent
 
 For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
 
-**Nanoda accepted the full R130 solution export on 18 December 2026.** The three statements still await confirmation by Lean comparator. [RC3 and replay evidence](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3)
+**Lean and Nanoda accepted the same R130 export on separate machines.** Linux Comparator reached kernel replay after checking all three statements and the axiom allowlist. [Original RC3 release](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3)
 
 ## Inverse path results
 

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge130",
+  "solution_module": "Solution130",
+  "theorem_names": [
+    "Release130.oddEntry",
+    "Release130.ordinaryEntry",
+    "Release130.prescribedVisit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
