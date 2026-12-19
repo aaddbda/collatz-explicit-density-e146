@@ -1,0 +1,26 @@
+evidence/Audit410694.log: OK
+evidence/FullProof.log: OK
+evidence/audit.log: OK
+evidence/shards.log: OK
+spec/Challenge410694.lean: OK
+src/Audit410694.lean: OK
+src/Direction2/FinishNew.lean: OK
+src/Direction2/FullProof.lean: OK
+src/Direction2/MultiLift.lean: OK
+src/Direction2/SimdK2Core.lean: OK
+src/Direction2/SimdK2Data.lean: OK
+src/Direction2/SimdK2Sound.lean: OK
+src/Direction2/SweepNew.lean: OK
+src/Level/Count/AllSizes410694.lean: OK
+src/Level/Count/Main/FinishGain410694.lean: OK
+src/Level/Count/Transform/RelaxProfile410694.lean: OK
+src/Level/Count/Tree/Direction2Bridge.lean: OK
+src/Solution410694.lean: OK
+generated.sha256: OK
+archive.sha256: OK
+D2-410694-generated.tar.gz: OK
+From https://github.com/anotb/collatz-density-local
+ * branch            11411b546e6fe269463730e0ff381ae435297b89 -> FETCH_HEAD
+HEAD is now at 11411b5 Lower the two-clock Collatz denominator to 2^414806
+Prepared [output directory]. No compilation started.
+wall=14.42 RSS=167192 exit=0

@@ -1,8 +1,8 @@
 # Direction2 · An explicit two-clock count at exponent 410694
 
-**Research prerelease, 19 December 2026. Nanoda accepted the full export. Full Lean replay remains unconfirmed.**
+**RC2 research prerelease, 19 December 2026. Nanoda accepted the full export. Full Lean replay remains unconfirmed.**
 
-[Statement](src/Solution410694.lean) · [Audit](src/Audit410694.lean) · [Generated Lean sources](https://github.com/aaddbda/collatz-explicit-density-e146/releases/download/d2-410694-rc1/D2-410694-generated.tar.gz)
+[Statement](src/Solution410694.lean) · [Audit](src/Audit410694.lean) · [Generated Lean sources](https://github.com/aaddbda/collatz-explicit-density-e146/releases/download/d2-410694-rc2/D2-410694-generated.tar.gz)
 
 For each natural number N the proposed bound counts at least ⌊N / 2^410694⌋ odd starts n strictly between N/3 and N reaching 1 within **both** ⌊10.42818 ln n⌋ ordinary steps and ⌊3.47606 ln n⌋ accelerated steps. The same starts meet both deadlines. The conclusion is a counting bound and leaves the full Collatz conjecture open.
 
@@ -20,9 +20,22 @@ The [81 shard logs](evidence/shards.log) record successful compilation with cach
 
 On 19 December 2026 Nanoda accepted the full solution export in 17 h 17 min 59 s with 38 workers. The [log](evidence/nanoda/D2.log) records successful input and executable checks before and after replay. The [exit code](evidence/nanoda/D2.exit) is zero. The [configuration](evidence/nanoda/D2.json) uses a relative input path here for portability. Check the records with `(cd evidence/nanoda && sha256sum -c SHA256SUMS)`. This run did not compare the challenge or establish Lean kernel acceptance. No full Leck acceptance is claimed in this snapshot. A clean third-party reconstruction and independent replay remain open. Repository evidence checks do not establish this theorem.
 
+## Check the RC2 downloads
+
+Download all [release assets](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) into a new directory. Run these integrity checks in Bash with Zstandard installed.
+
+```bash
+set -e
+sha256sum -c SHA256SUMS
+zstd -d *.ndjson.zst
+sha256sum -c proof.sha256
+```
+
+For a separate expensive replay, compare the SHA-256 of the Linux executable with tool.sha, then run `nanoda_bin D2.json` from that directory. D2.json selects 38 workers. The recorded peak RSS was about 68 GiB. The [source reference](evidence/nanoda/commit) identifies the RC1 overlay preserved in RC2. The Banthia tree is `1abfd410e8e794e02c829166249d39a7a6fca525`. Both projects use the same [Lean toolchain and Nanoda 0.4.17 build pin](../FirstEntries/EXPORTS.md#provenance). See the [export summary](evidence/nanoda/export-summary.txt).
+
 ## Reconstruct on a separate verification host
 
-From this directory, download the linked release asset and run the following in a clean environment with Git, GNU tar, sha256sum and Elan. The prepared tree uses Lean 4.35.0-rc2. The assembled build recipe has not yet been tested end to end.
+From this directory, download the linked release asset and run the following in a clean environment with Git, GNU tar, sha256sum and Elan. The prepared tree uses Lean 4.35.0-rc2. The [assembly test](evidence/prepare.log) fetched the pinned tree and checked 90 generated modules in 14.42 seconds. Full compilation from this checkout remains untested.
 
 ~~~bash
 bash prepare.sh "$HOME/d2-410694-review"
@@ -39,7 +52,7 @@ leanchecker --from-export Solution410694.ndjson
 leck-kernel --jobs 12 --stats Solution410694.ndjson
 ~~~
 
-Reference SHA256 fingerprints for the archived run (exports excluded from the release):
+Reference SHA256 fingerprints for the archived run (RC2 includes both exports):
 
 ~~~text
 1386499163a7a64d7096d5e3bdfebbda2bdf8b91a690c008333f8a75b6ba525c  Solution410694.ndjson

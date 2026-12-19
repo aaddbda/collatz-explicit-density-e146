@@ -1,0 +1,8 @@
+Direction2 RC2 uses the RC1 source overlay identified by commit.
+Lean 4.35.0-rc2, lean4export 3.1.0. See ../audit.log for the two target type digests, three definition digests and solution axioms.
+Nanoda 0.4.17 accepted Solution410694.ndjson on 19 December 2026.
+38 workers, elapsed 17:17:59, peak RSS 71148040 KiB, exit 0.
+The separate challenge contains placeholders. Nanoda read only the solution.
+No successful full Lean kernel replay or end-to-end Comparator run is recorded here.
+1386499163a7a64d7096d5e3bdfebbda2bdf8b91a690c008333f8a75b6ba525c  Solution410694.ndjson
+3aa57a02a1ce5f3123186f2cab8053abfc3f5493ffe96db0001e9ebae3178898  Challenge410694.ndjson

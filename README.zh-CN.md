@@ -1,16 +1,24 @@
 # Collatz 问题的显式前驱计数与逆路径
 
-[English](README.md) · [R130 预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3) · [英文论文 PDF](research/FirstEntries/Paper.pdf) · [验证进度](research/FirstEntries/VERIFY.md)
+[English](README.md) · [R130 预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) · [英文论文 PDF](research/FirstEntries/Paper.pdf) · [验证进度](research/FirstEntries/VERIFY.md)
 
 给定一个目标整数，有多少起点能在规定步数内到达它？如果还要求轨道第一次进入某个区间时就落在指定目标上，能保证多少个起点？本仓库收录这些问题的显式下界、逆路径构造、Lean 4 证明和复现记录。
 
+| 成果 | 已归档 | 尚未确认 |
+|---|---|---|
+| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Lean 与 Nanoda 分机通过 | 完整 Comparator、干净环境重建 |
+| [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Nanoda 通过 | Lean 完整重放 |
+| R70 / R99 | 历史研究快照 | 本轮未做冷构建 |
+
+CI 核对算术、来源和归档记录，不运行内核重放。
+
 ## Direction2 · Nanoda 已通过
 
-[源码与审计记录](research/Direction2-410694/) · [生成分片与预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc1)
+[源码与审计记录](research/Direction2-410694/) · [生成分片与预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2)
 
 指数 **410694** 对应到达 1 的双时钟计数下界。81 个分片已有编译记录，[Nanoda 已接受完整导出](research/Direction2-410694/evidence/nanoda/D2.log)，Lean 完整重放仍待确认。R130 另行研究指定目标的首次进入。
 
-**R130 分机验证更新（2026 年 12 月 19 日）。** Windows Lean 与 Linux Nanoda 分别接受了同一份导出。Linux Comparator 在核对三条声明和公理白名单后进入了内核阶段。随后人工停止了重复重放，未取得该次完整运行的成功回执。[重放日志](research/FirstEntries/evidence/nanoda/R130.log)。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
+**R130 RC4 分机验证（2026 年 12 月 19 日）。** Windows Lean 与 Linux Nanoda 分别接受了同一份导出。根据 Linux Comparator 进入内核阶段这一记录及其控制流，可推断三条声明比较和公理检查已通过。各阶段没有单独回执。随后人工停止了重复重放，未取得该次完整运行的成功回执。[重放日志](research/FirstEntries/evidence/nanoda/R130.log)。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
 
 ## R130 的三条计数下界
 

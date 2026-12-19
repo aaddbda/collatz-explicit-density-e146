@@ -18,6 +18,9 @@ sha256sum --quiet -c SOURCE-SHA256
  for file in run.exit kernel.exit; do test "$(tr -d '\r' < "$file")" = 0; done
  grep -Fq 'Lean default kernel accepts the solution' kernel.log
  grep -Fq 'PASS kernel only' run.log
+ while read -r digest path; do
+   test "$(grep -Fxc "OK $path" run.log)" = 2
+ done < windows.sha256
  grep -Fq 'Running Lean default kernel on solution' comparator.log
 )
 python3 -B checks/manuscript.py
@@ -28,4 +31,4 @@ if [[ $# -gt 0 ]]; then
   git -C "$1" diff --quiet HEAD --
   python3 -B checks/compare.py "$1" | diff -u sources/R130/compare.log -
 fi
-echo 'R130 source hashes and arithmetic agree. No Lean kernel was run.'
+echo 'R130 source hashes and arithmetic agree. This quick check runs no kernels. See evidence/ and VERIFY.md.'

@@ -1,6 +1,8 @@
 # R130 verification record
 
-**19 December 2026 update to RC3.** Windows Lean and Linux Nanoda accepted the same solution export. Repository CI checks archived evidence and arithmetic only.
+**19 December 2026 RC4.** Windows Lean and Linux Nanoda accepted the same solution export. Repository CI checks archived evidence and arithmetic only.
+
+[Download and check the archived exports](EXPORTS.md). The [original file hashes](evidence/split/original.sha256) cover the raw Windows archive and its five logs.
 
 ## Full solution replay
 
@@ -29,7 +31,8 @@ To include the upstream comparison, use a fresh checkout outside this repository
 
 ```bash
 up=$(mktemp -d)
-git clone https://github.com/anotb/collatz-density-local.git "$up"
+git init "$up"
+git -C "$up" fetch --depth=1 https://github.com/anotb/collatz-density-local.git 11411b546e6fe269463730e0ff381ae435297b89
 git -C "$up" checkout --detach 11411b546e6fe269463730e0ff381ae435297b89
 bash check.sh "$up"
 ```
@@ -42,17 +45,19 @@ Run this from the supplement directory on the machine that will do the rebuild.
 NANODA_THREADS=12 bash rebuild.sh --preflight
 ```
 
-This checks tool availability, Python 3.11+, a worker count of 1–24, at least 10 GiB of available memory, the comparator command and an actual bubblewrap namespace launch. It stops before creating an output directory or building any module. The full command runs the same checks automatically. If the namespace test fails, use a host that permits bubblewrap. The preflight cannot predict peak memory, network availability or proof acceptance.
+This checks tool availability, Python 3.11+, a worker count of 1–38, at least 10 GiB of available memory, the comparator command and an actual bubblewrap namespace launch. It stops before creating an output directory or building any module. The full command runs the same checks automatically. If the namespace test fails, use a host that permits bubblewrap. The preflight cannot predict peak memory, network availability or proof acceptance.
 
 ## Full verification procedure, pending end-to-end testing
 
 Use the version in [lean-toolchain](lean-toolchain) with matching leanexport, leanchecker, Lake and nanoda_bin. The script also uses Elan, Git, bubblewrap, util-linux, GNU time and Python. The upstream checkout and output directory are distinct. The output directory must not exist yet. The host must allow bubblewrap to create namespaces. It downloads dependencies and Mathlib cache data. This is a long, memory-intensive run.
 
 ```bash
-out=$(mktemp -d)/r130
+out="$HOME/r130-rebuild-$(date +%s)"
 NANODA_THREADS=12 bash rebuild.sh "$up" "$out"
 ```
 
-The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. The archived export audit reports no missing requested names. No complete export is distributed with this prerelease.
+The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. The archived export audit reports no missing requested names. RC4 distributes both archived exports.
 
-The two engines run sequentially. The guard checks available memory and stops a monitored stage below 3 GiB. This is a polling safeguard, not a hard system-wide limit. Use a new output directory for each attempt. Please report failures with the repository commit, toolchain, stage and first error.
+The two engines run sequentially. RC4 stops before replay if the regenerated digest list differs from the archive. A mismatch calls for investigation and does not by itself invalidate a proof. The output directory records guarded command exits in stages.tsv and separate logs and status files for Comparator and Nanoda when reached.
+
+The default NANODA_AS_GIB=19 is a conservative virtual address limit that may prevent completion. Set it explicitly for a larger host, for example NANODA_AS_GIB=96 on a suitably provisioned server. This example has not been tested end to end. The independent 38-worker Nanoda run reached about 58 GiB RSS. Virtual address usage can exceed RSS. Retain headroom and a host or cgroup memory limit. The guard checks available memory and stops a monitored stage below 3 GiB. This is a polling safeguard, not a hard system-wide limit. Use a new output directory for each attempt. Please report failures with the repository commit, toolchain, stage and first error.

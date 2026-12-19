@@ -2,9 +2,17 @@
 
 [简体中文](README.zh-CN.md)
 
+| Result | Archived evidence | Open check |
+|---|---|---|
+| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Lean and Nanoda on separate hosts | End-to-end Comparator and clean rebuild |
+| [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Nanoda accepted the solution | Full Lean replay |
+| R70 / R99 | Earlier research snapshots | Cold builds outside this update |
+
+CI checks arithmetic, provenance and archived records. It runs no kernel replay.
+
 ## Direction2 · Nanoda replay accepted
 
-[Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc1)
+[Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2)
 
 The proposed two-clock count at exponent **410694** is available for independent review. [Nanoda accepted the export](research/Direction2-410694/evidence/nanoda/D2.log). Full Lean replay remains unconfirmed.
 
@@ -14,7 +22,7 @@ The proposed two-clock count at exponent **410694** is available for independent
 
 For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
 
-**Lean and Nanoda accepted the same R130 export on separate machines.** Linux Comparator reached kernel replay after checking all three statements and the axiom allowlist. [Original RC3 release](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3)
+**Windows Lean (`leanchecker`) and Linux Nanoda accepted the same R130 export.** We infer the three statement comparisons and axiom checks from Linux Comparator reaching kernel replay. No individual stage receipts or successful end-to-end exit are available. [RC4 downloads](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4)
 
 ## Inverse path results
 

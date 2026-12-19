@@ -13,6 +13,9 @@ echo 'Paper and historical transcripts match the recorded digests.'
 bash research/FirstEntries/check.sh
 (cd research/Direction2-410694/evidence/nanoda
  sha256sum --quiet -c SHA256SUMS
+ cmp tool.sha ../../../FirstEntries/evidence/nanoda/tool.sha
+ grep -Fxq "$(cat D2.sha)" proof.sha256
+ grep -Fxf proof.sha256 ../../README.md | cmp - proof.sha256
  grep -qx 0 D2.exit
  grep -qx VERIFIED D2.log
  grep -Fqx "$(cat D2.sha)" ../../README.md

@@ -1,6 +1,6 @@
 # R130 指定首次落点的双时钟估计
 
-**R130 分机验证更新（2026 年 12 月 19 日）。** Windows Lean 与 Linux Nanoda 分别接受了同一份导出。Linux Comparator 在核对三条声明和公理白名单后进入了内核阶段。随后人工停止了重复重放，未取得该次完整运行的成功回执。[重放日志](evidence/nanoda/R130.log) · [验证记录](VERIFY.md) · [英文 PDF](Paper.pdf) · [LaTeX 源码](Paper.tex) · [Markdown](Paper.md)
+**R130 RC4 分机验证（2026 年 12 月 19 日）。** Windows Lean 与 Linux Nanoda 分别接受了同一份导出。根据 Linux Comparator 进入内核阶段这一记录及其控制流，可推断三条声明比较和公理检查已通过。各阶段没有单独回执。随后人工停止了重复重放，未取得该次完整运行的成功回执。[重放日志](evidence/nanoda/R130.log) · [验证记录](VERIFY.md) · [英文 PDF](Paper.pdf) · [LaTeX 源码](Paper.tex) · [Markdown](Paper.md)
 
 令 $Q=2^{764137}$，$H=2^{425280}$。目标是正整数且不被 3 整除，起点均为开区间 $(N/3,N)$ 内的奇数。三条结论对首次进入的要求不同。
 

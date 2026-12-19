@@ -6,7 +6,7 @@
 
 For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
 
-**Lean and Nanoda accepted the same R130 export on separate machines.** Linux Comparator reached kernel replay after checking all three statements and the axiom allowlist. [Original RC3 release](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc3)
+**Windows Lean (`leanchecker`) and Linux Nanoda accepted the same R130 export.** We infer the three statement comparisons and axiom checks from Linux Comparator reaching kernel replay. No individual stage receipts or successful end-to-end exit are available. [RC4 downloads](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4)
 
 ## Earlier work
 

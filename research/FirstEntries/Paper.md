@@ -1,8 +1,8 @@
 # Explicit two-clock estimates for prescribed Collatz first entries
 
-Research prerelease · 19 December 2026 · RC3 update · R130 · [Typeset PDF](Paper.pdf) · [LaTeX source](Paper.tex)
+Research prerelease · 19 December 2026 · RC4 · R130 · [Typeset PDF](Paper.pdf) · [LaTeX source](Paper.tex)
 
-> **Lean and Nanoda accepted the same R130 export on separate machines.** Linux Comparator reached kernel replay after checking all three statements and the axiom allowlist. See the [verification record](VERIFY.md) for the exact scope of completed checks.
+> **Windows Lean (`leanchecker`) and Linux Nanoda accepted the same R130 export.** We infer the three statement comparisons and axiom checks from Linux Comparator reaching kernel replay. No individual stage receipts or successful end-to-end exit are available. See the [verification record](VERIFY.md) for the exact scope of completed checks.
 
 ## Abstract
 
