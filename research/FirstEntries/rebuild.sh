@@ -20,33 +20,11 @@ for cmd in lean lake leanexport leanchecker nanoda_bin "${COMPARATOR_BWRAP:-bwra
   require "$cmd"
 done
 export LEAN_NUM_THREADS=2 MALLOC_ARENA_MAX=2
-export NANODA_AS_GIB=${NANODA_AS_GIB:-19}
+export NANODA_AS_GIB=${NANODA_AS_GIB:-96}
 export NANODA_THREADS=${NANODA_THREADS:-12}
 ulimit -c 0
-python3 - <<'PYTHON'
-import os, sys
-from pathlib import Path
-def fail(reason):
-    print(reason, file=sys.stderr)
-    sys.exit(2)
-if sys.version_info < (3,11):
-    fail("Python 3.11 or newer is required")
-try:
-    threads = int(os.environ["NANODA_THREADS"])
-except ValueError:
-    threads = 0
-if not 1 <= threads <= 38:
-    fail("NANODA_THREADS must be an integer in [1, 38]")
-cap = os.environ["NANODA_AS_GIB"]
-if not cap.isascii() or not cap.isdecimal() or cap.startswith("0") or not 1 <= int(cap) <= 4096:
-    fail("NANODA_AS_GIB must be an integer from 1 to 4096 without leading zeros")
-print(f"Nanoda virtual address limit {cap} GiB")
-free = next((int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
-             if line.startswith("MemAvailable:")), 0)
-if free < 10 * 1024**2:
-    fail("need at least 10 GiB available before starting")
-print(f"Available memory {free / 1024**2:.1f} GiB, Nanoda workers {threads}")
-PYTHON
+export ALLOW_EXPORT_DIFF=${ALLOW_EXPORT_DIFF-0}
+python3 -B checks/resources.py
 lake comparator --help >/dev/null || fail "lake comparator is unavailable"
 "${COMPARATOR_BWRAP:-bwrap}" --unshare-all --ro-bind / / -- /bin/true ||
   fail "bubblewrap cannot create the namespaces required by comparator"
@@ -69,7 +47,7 @@ cp checks/{Challenge130.lean,Solution130.lean,comparator.json} "$out/"
 python3 checks/order.py >"$out/order"
 guard(){
   local code=0
-  python3 "$root/checks/guard.py" "$@" || code=$?
+  python3 -B "$root/checks/guard.py" "$@" || code=$?
   printf '%s\t%d\t' "$(date -Is)" "$code" >>"$out/stages.tsv"
   printf '%q ' "$@" >>"$out/stages.tsv"
   printf '\n' >>"$out/stages.tsv"
@@ -93,8 +71,7 @@ done <"$out/order"
 guard bash checks/wrappers.sh "$out"
 guard bash checks/export.sh "$out"
 cd "$out"
-sha256sum -c proof.sha256
-cmp proof.sha256 "$root/evidence/nanoda/proof.sha256" || fail "Exports differ from RC4. Inspect the digests before replay."
+python3 -B "$root/checks/compare_exports.py" "$root/evidence/nanoda/proof.sha256"
 guard python3 "$root/checks/audit.py"
 rc=0
 guard lake comparator --config=comparator.json --challenge-from-export Challenge130.ndjson \
@@ -111,10 +88,11 @@ with open('nanoda.json','w') as f:
       permitted_axioms=['propext','Classical.choice','Quot.sound'],unpermitted_axiom_hard_error=True,
       num_threads=n,nat_extension=True,string_extension=True),f)
 PY
+python3 -B "$root/checks/resources.py"
 rc=0
 guard prlimit --as=$((NANODA_AS_GIB * 1073741824)) -- nanoda_bin nanoda.json > nanoda.log 2>&1 || rc=$?
 echo "$rc" > nanoda.exit
 cat nanoda.log
 if ((rc)); then exit "$rc"; fi
 sha256sum -c proof.sha256
-echo 'Both kernels accepted the exported solution.'
+echo "Both kernels accepted this solution. RC4 export match: $(cat export-match.txt)"

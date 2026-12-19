@@ -23,7 +23,14 @@ For each prescribed positive target coprime to three, the review version is [E13
 | R70 | Double exponential bound for a positive fraction in specified progressions |
 | [R99](https://github.com/aaddbda/collatz-explicit-density-e146/tree/review-r99-finite-mass/research/FiniteMass) | Finite residues only. No new integer density result |
 
-Run `bash research/review.sh /path/to/Lean-fork` from this repository on Linux with Python 3.11+ for the lightweight CI checks. The fork must contain the e135-v1 tag, its history and the separate improve-tower-e146 history. This does not invoke Lean.
+Run these lightweight CI checks from the paper repository root on Linux with Python 3.11+. Supply the CollatzPositiveDensity history fork. The collatz-density-local checkout belongs to the separate R130 rebuild.
+
+```bash
+git clone --no-checkout https://github.com/aaddbda/CollatzPositiveDensity.git ../CollatzPositiveDensity
+bash research/review.sh ../CollatzPositiveDensity
+```
+
+The fork must contain the e135-v1 tag, its history and the separate improve-tower-e146 history. This does not invoke Lean.
 
 | Review task | Start here |
 |---|---|

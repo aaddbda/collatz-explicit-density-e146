@@ -42,10 +42,19 @@ bash check.sh "$up"
 Run this from the supplement directory on the machine that will do the rebuild.
 
 ```bash
-NANODA_THREADS=12 bash rebuild.sh --preflight
+NANODA_THREADS=12 NANODA_AS_GIB=96 bash rebuild.sh --preflight
 ```
 
-This checks tool availability, Python 3.11+, a worker count of 1–38, at least 10 GiB of available memory, the comparator command and an actual bubblewrap namespace launch. It stops before creating an output directory or building any module. The full command runs the same checks automatically. If the namespace test fails, use a host that permits bubblewrap. The preflight cannot predict peak memory, network availability or proof acceptance.
+The main branch checks tool availability, Python 3.11+, worker count, memory, the comparator command and a bubblewrap namespace launch. These changes postdate the frozen RC4 archive.
+
+| Nanoda workers | Minimum effective available RAM | Minimum virtual address limit |
+|---|---:|---:|
+| 1–16 | 24 GiB | 24 GiB |
+| 17–38 | 64 GiB | 64 GiB |
+
+These are conservative screening thresholds for this script. Only the 38-worker run has the cited 58 GiB peak RSS measurement. The lower tier is a policy choice without a measured 12-worker peak. Effective availability takes the minimum of host total RAM, MemAvailable and remaining capacity under every visible finite cgroup v2 memory.max. The script requires a visible unified hierarchy at /sys/fs/cgroup and excludes swap. It repeats the check before Nanoda. The default address limit is 96 GiB and reserves no RAM. The old 19 GiB setting now fails preflight. Use the same settings for preflight and the run.
+
+The preflight checks host readiness. It stops before creating an output directory or building any module. The full command runs the same checks automatically. If the namespace test fails, use a host that permits bubblewrap. The preflight cannot predict peak memory, network availability or proof acceptance.
 
 ## Full verification procedure, pending end-to-end testing
 
@@ -58,6 +67,16 @@ NANODA_THREADS=12 bash rebuild.sh "$up" "$out"
 
 The script builds upstream dependencies and the 55 local modules, exports the challenge and solution separately, checks the solution declaration list and permitted axioms, and invokes Lake comparator and Nanoda on the same hashed solution export. The comparator checks the three main targets. Additional declarations are included in the solution export for replay. The closure checks cover 19 private ledger entries and four passage lemmas. The archived export audit reports no missing requested names. RC4 distributes both archived exports.
 
-The two engines run sequentially. RC4 stops before replay if the regenerated digest list differs from the archive. A mismatch calls for investigation and does not by itself invalidate a proof. The output directory records guarded command exits in stages.tsv and separate logs and status files for Comparator and Nanoda when reached.
+## Historical export comparison
 
-The default NANODA_AS_GIB=19 is a conservative virtual address limit that may prevent completion. Set it explicitly for a larger host, for example NANODA_AS_GIB=96 on a suitably provisioned server. This example has not been tested end to end. The independent 38-worker Nanoda run reached about 58 GiB RSS. Virtual address usage can exceed RSS. Retain headroom and a host or cgroup memory limit. The guard checks available memory and stops a monitored stage below 3 GiB. This is a polling safeguard, not a hard system-wide limit. Use a new output directory for each attempt. Please report failures with the repository commit, toolchain, stage and first error.
+The main branch checks both generated files against their new manifest, then compares the two digest values with the RC4 reference before starting either kernel. It writes export.diff and export-match.txt. On mismatch it prints the diff and stops by default. Investigate the source revision and toolchain first.
+
+For an intentional replay of different bytes, use a fresh output directory and explicitly opt in.
+
+```bash
+ALLOW_EXPORT_DIFF=1 bash rebuild.sh "$up" "$HOME/r130-alternate-$(date +%s)"
+```
+
+The override only permits a difference from the historical digests. Missing or malformed manifests, corrupt files, audit errors and failed kernels still stop the run. An export-match.txt value of `no` identifies a separate replay and precludes claiming byte-for-byte RC4 reproduction.
+
+The kernels run sequentially. stages.tsv records guarded commands. Comparator and Nanoda have separate logs and exit files when reached. The polling guard stops a monitored stage below 3 GiB of effective headroom. Use host or cgroup limits as well because polling can miss sudden peaks. No end-to-end rebuild with these settings has been recorded.

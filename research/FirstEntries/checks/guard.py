@@ -1,7 +1,7 @@
 import os,signal,subprocess,sys,time
-from pathlib import Path
+from resources import available
 def free():
-    return int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))//1024
+    return available() // (1 << 20)
 if free()<10240:raise SystemExit('need 10 GiB available to start')
 def abort(*args):raise SystemExit('interrupted')
 signal.signal(signal.SIGTERM,abort)
