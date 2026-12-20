@@ -1,5 +1,9 @@
 # Collatz research after E146
 
+## Finite inverse-tree estimate
+
+[Uniform tolerance 0.001 from depth 6000](InverseTreeFinite/) for all integer targets coprime to three. Run `bash research/InverseTreeFinite/check.sh` from the repository root to regenerate both positive vectors and check all unit residues.
+
 ## R130 · Prescribed first entries
 
 [**Research prerelease**](FirstEntries/) · [PDF](FirstEntries/Paper.pdf) · [Paper](FirstEntries/Paper.md) · [Verification status](FirstEntries/VERIFY.md) · [中文导读](FirstEntries/ZH.md)

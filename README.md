@@ -10,6 +10,12 @@
 
 CI checks arithmetic, provenance and archived records. It runs no kernel replay.
 
+## Finite inverse-tree estimate
+
+[Integer certificate and derivation](research/InverseTreeFinite/) for a uniform error below 0.001 in the k-th roots of both full and pruned preimage counts for all k ≥ 6000 and integer targets coprime to three. The certificate uses an integer checker and a written induction.
+
+[Finite Fourier experiments](https://github.com/aaddbda/collatz-fourier-certificates) are maintained separately.
+
 ## Direction2 · Nanoda replay accepted
 
 [Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2)

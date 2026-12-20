@@ -12,6 +12,10 @@
 
 CI 核对算术、来源和归档记录，不运行内核重放。
 
+## 逆向树的有限尺度界
+
+[整数证书与推导](research/InverseTreeFinite/) 覆盖所有不被 3 整除的整数目标和所有 k ≥ 6000。全部与剪枝前像数的 k 次根均距 4/3 小于 0.001。新增结果采用整数检验与书面归纳，尚未在 Lean 中形式化。另见[有限傅里叶实验](https://github.com/aaddbda/collatz-fourier-certificates)。
+
 ## Direction2 · Nanoda 已通过
 
 [源码与审计记录](research/Direction2-410694/) · [生成分片与预发布版](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2)
