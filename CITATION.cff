@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these Lean 4 proofs, verification scripts, or explicit Collatz bounds, please cite this repository."
+title: "Explicit Collatz predecessor bounds and inverse paths"
+type: software
+authors:
+  - name: "canary-kwch"
+version: "r130-rc4"
+date-released: "2026-12-19"
+license: Apache-2.0
+repository-code: "https://github.com/aaddbda/collatz-explicit-density-e146"
+url: "https://github.com/aaddbda/collatz-explicit-density-e146"
+keywords:
+  - collatz
+  - lean4
+  - number-theory
+  - formal-verification
+  - explicit-density
