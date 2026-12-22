@@ -3,7 +3,10 @@ message: "If you use these Lean 4 proofs, verification scripts, or explicit Coll
 title: "Explicit Collatz predecessor bounds and inverse paths"
 type: software
 authors:
-  - name: "canary-kwch"
+  - family-names: "Ke"
+    given-names: "Wangchaohong"
+    email: "kewangchaohong@gmail.com"
+    alias: "canary-kwch"
 version: "r130-rc4"
 date-released: "2026-12-19"
 license: Apache-2.0
