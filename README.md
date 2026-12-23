@@ -5,16 +5,16 @@
 | Result | Archived evidence | Open check |
 |---|---|---|
 | [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Lean and Nanoda on separate hosts | End-to-end Comparator and clean rebuild |
-| [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Nanoda accepted the solution | Full Lean replay |
+| [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Lean and Nanoda on separate hosts | Clean third-party rebuild |
 | R70 / R99 | Earlier research snapshots | Cold builds outside this update |
 
 CI checks arithmetic, provenance and archived records. It runs no kernel replay.
 
-## Direction2 · Nanoda replay accepted
+## Direction2 · Lean and Nanoda accepted on separate hosts
 
 [Source and evidence](research/Direction2-410694/) · [Prerelease](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2)
 
-The proposed two-clock count at exponent **410694** is available for independent review. [Nanoda accepted the export](research/Direction2-410694/evidence/nanoda/D2.log). Full Lean replay remains unconfirmed.
+The proposed two-clock count at exponent **410694** has now been accepted by both [Linux Nanoda](research/Direction2-410694/evidence/nanoda/D2.log) and [Windows Lean (`leanchecker`)](research/Direction2-410694/evidence/leanchecker/kernel.log) on separate hosts for the same `Solution410694.ndjson` export ([summary](research/Direction2-410694/evidence/leanchecker/SUMMARY.txt)). A clean third-party rebuild remains untested.
 
 ## R130 · Prescribed first entries
 

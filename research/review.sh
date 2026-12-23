@@ -31,3 +31,13 @@ bash research/FirstEntries/check.sh
  grep -qx VERIFIED D2.log
  grep -Fqx "$(cat D2.sha)" ../../README.md
 )
+(cd research/Direction2-410694/evidence/leanchecker
+ sha256sum --quiet -c SHA256SUMS
+ grep -Fq 'Lean default kernel accepts the solution' kernel.log
+ grep -Fq 'VERDICT:     PASS' SUMMARY.txt
+ grep -Fq '1386499163a7a64d7096d5e3bdfebbda2bdf8b91a690c008333f8a75b6ba525c' post_sha256.log
+ grep -Fq '3aa57a02a1ce5f3123186f2cab8053abfc3f5493ffe96db0001e9ebae3178898' post_sha256.log
+ grep -Fq '344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85' post_sha256.log
+ grep -Fq '344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85' ../../../FirstEntries/evidence/split/windows.sha256
+ grep -Fq 'VERDICT: PASS' statement_audit.log
+)

@@ -1,0 +1,9 @@
+﻿TimestampLocal: 2026-12-22T22:33:34.7196262+08:00
+TimestampUtc:   2026-12-22T14:33:34.7196262Z
+ComputerName:   DESKTOP-S6NI57L
+CPU:            Intel(R) Core(TM) i9-14900K
+LogicalCores:   32
+OS:             Microsoft Windows 10 专业工作站版 10.0.19045 (Build 19045)
+TotalRAM_GB:    127.77
+AvailRAM_GB:    115.68
+MemLoadPct:     9%

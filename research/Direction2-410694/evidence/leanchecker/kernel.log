@@ -1,0 +1,5 @@
+﻿[STDERR] error: could not detect a Lean installation
+
+--- FALLBACK TO OFFICIAL leanchecker.exe ---
+
+Lean default kernel accepts the solution

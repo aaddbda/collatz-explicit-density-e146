@@ -1,0 +1,21 @@
+﻿=== Collatz Tier-2 Structural Statement & Axiom Audit ===
+TimestampUtc: 2026-12-22T14:34:08.8624465Z
+Challenge: C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\receipts\Direction2-410694_20261222_223333\_tmp_ndjson\Challenge410694.ndjson (SHA256=3aa57a02a1ce5f3123186f2cab8053abfc3f5493ffe96db0001e9ebae3178898)
+Solution:  C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\receipts\Direction2-410694_20261222_223333\_tmp_ndjson\Solution410694.ndjson (SHA256=1386499163a7a64d7096d5e3bdfebbda2bdf8b91a690c008333f8a75b6ba525c)
+PermittedAxioms: [propext, Classical.choice, Quot.sound]
+
+ChallengeMeta: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"11acb17ec6b07a8f9e9173e6845197929540936b","version":"4.35.0-rc2"}}}
+SolutionMeta:  {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"11acb17ec6b07a8f9e9173e6845197929540936b","version":"4.35.0-rc2"}}}
+SolutionCounts: lines=14670583 thms=175176 defs=30169 inductives=1105 opaques=45 quots=4 axioms=3
+
+--- Axiom Check ---
+OK   axiom propext
+OK   axiom Quot.sound
+OK   axiom Classical.choice
+
+--- Target Theorem Type Comparison ---
+OK   CollatzLocal.localized_positive_density_410694 | levelParams=0 | challengeTypeHash=11499eb5e9d40b6545a2c691bcc2673595805c879a58859b30085b6726e35e7f | solutionTypeHash=11499eb5e9d40b6545a2c691bcc2673595805c879a58859b30085b6726e35e7f
+OK   CollatzLocal.Narrow.FinishGain410694.denominator_410694 | levelParams=0 | challengeTypeHash=e26594e51e94366e971e5d98130314dc57a217bc31031c278d56a0f021317f93 | solutionTypeHash=e26594e51e94366e971e5d98130314dc57a217bc31031c278d56a0f021317f93
+
+VERDICT: PASS (all axioms permitted; all target theorem types match identically)
+NOTE: This checks NDJSON axioms and alpha-equivalent theorem type DAGs; Lean kernel proof soundness is checked by bin\leanchecker.exe.

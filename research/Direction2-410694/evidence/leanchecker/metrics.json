@@ -1,0 +1,20 @@
+﻿{
+    "target":  "Direction2-410694",
+    "tag":  "d2-410694-rc2",
+    "mode":  "statement_audit+leanchecker",
+    "passed":  true,
+    "timestamp_utc":  "2026-12-23T12:03:49.1752858Z",
+    "leanchecker_sha256":  "344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85",
+    "threads_configured":  24,
+    "max_mem_gb_limit":  106,
+    "min_free_gb_guard":  10,
+    "kernel":  {
+                   "exit_code":  0,
+                   "wall_seconds":  77350.734,
+                   "cpu_seconds":  77342.828,
+                   "peak_ram_bytes":  6398803968,
+                   "peak_ram_gb":  5.959,
+                   "aborted_reason":  ""
+               },
+    "nanoda":  null
+}

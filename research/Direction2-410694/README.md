@@ -1,6 +1,6 @@
 # Direction2 · An explicit two-clock count at exponent 410694
 
-**RC2 research prerelease, 19 December 2026. Nanoda accepted the full export. Full Lean replay remains unconfirmed.**
+**RC2 research prerelease, updated 23 December 2026. Linux Nanoda and Windows Lean (`leanchecker`) accepted the full export on separate hosts. Clean third-party rebuild remains untested.**
 
 [Statement](src/Solution410694.lean) · [Audit](src/Audit410694.lean) · [Generated Lean sources](https://github.com/aaddbda/collatz-explicit-density-e146/releases/download/d2-410694-rc2/D2-410694-generated.tar.gz)
 
@@ -18,7 +18,9 @@ The exponent decreases by 4112 relative to [Banthia's pinned 414806 source](http
 
 The [81 shard logs](evidence/shards.log) record successful compilation with cached dependencies. [FullProof](evidence/FullProof.log) and [four axiom queries](evidence/Audit410694.log) report only subsets of propext, Classical.choice and Quot.sound. The [export audit](evidence/audit.log) compares two theorem types and three selected definitions. The [separate specification](spec/Challenge410694.lean) uses placeholder proofs. It is excluded from the solution build. A digest comparison alone cannot verify the full dependency closure.
 
-On 19 December 2026 Nanoda accepted the full solution export in 17 h 17 min 59 s with 38 workers. The [log](evidence/nanoda/D2.log) records successful input and executable checks before and after replay. The [exit code](evidence/nanoda/D2.exit) is zero. The [configuration](evidence/nanoda/D2.json) uses a relative input path here for portability. Check the records with `(cd evidence/nanoda && sha256sum -c SHA256SUMS)`. This run did not compare the challenge or establish Lean kernel acceptance. No full Leck acceptance is claimed in this snapshot. A clean third-party reconstruction and independent replay remain open. Repository evidence checks do not establish this theorem.
+On 19 December 2026 Nanoda accepted the full solution export in 17 h 17 min 59 s with 38 workers. The [log](evidence/nanoda/D2.log) records successful input and executable checks before and after replay. The [exit code](evidence/nanoda/D2.exit) is zero. The [configuration](evidence/nanoda/D2.json) uses a relative input path here for portability. Check the records with `(cd evidence/nanoda && sha256sum -c SHA256SUMS)`. This run did not compare the challenge or establish Lean kernel acceptance. No full Leck acceptance is claimed in this snapshot.
+
+On 22–23 December 2026 Windows Lean `4.35.0-rc2` (`leanchecker.exe`, SHA-256 `344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85`, matching [windows.sha256](../FirstEntries/evidence/split/windows.sha256)) accepted the same `Solution410694.ndjson` export in `77,350.734 s` (`21 h 29 min 11 s`; peak RAM `5.959 GiB`, `kernel.exit = 0`) on an Intel Core i9-14900K host (`127.77 GiB` RAM). See the [receipt summary](evidence/leanchecker/SUMMARY.txt), [kernel log](evidence/leanchecker/kernel.log), [metrics](evidence/leanchecker/metrics.json), [statement and axiom audit](evidence/leanchecker/statement_audit.log), and [checksums](evidence/leanchecker/SHA256SUMS). The structural audit verified only `[propext, Quot.sound, Classical.choice]` and identical alpha-equivalent type DAG hashes against `Challenge410694.ndjson` for both `CollatzLocal.localized_positive_density_410694` and `CollatzLocal.Narrow.FinishGain410694.denominator_410694`. Tool and NDJSON SHA-256 digests passed before and after replay. No full Leck acceptance is claimed in this snapshot, and a clean third-party rebuild remains untested. Repository evidence checks do not establish this theorem.
 
 ## Check the RC2 downloads
 
