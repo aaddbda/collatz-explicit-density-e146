@@ -1,0 +1,22 @@
+﻿=== Collatz Tier-2 Structural Statement & Axiom Audit ===
+TimestampUtc: 2026-12-23T12:31:04.5052739Z
+Challenge: C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\receipts\R130_20261223_203033\_tmp_ndjson\Challenge130.ndjson (SHA256=23f238a59550fa75bfb8cb9c1b1d2337425f7ac2f2322815268a914b5114d4ea)
+Solution:  C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\receipts\R130_20261223_203033\_tmp_ndjson\Solution130.ndjson (SHA256=76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd)
+PermittedAxioms: [propext, Classical.choice, Quot.sound]
+
+ChallengeMeta: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"11acb17ec6b07a8f9e9173e6845197929540936b","version":"4.35.0-rc2"}}}
+SolutionMeta:  {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"11acb17ec6b07a8f9e9173e6845197929540936b","version":"4.35.0-rc2"}}}
+SolutionCounts: lines=14597030 thms=149068 defs=30560 inductives=1107 opaques=45 quots=4 axioms=3
+
+--- Axiom Check ---
+OK   axiom propext
+OK   axiom Quot.sound
+OK   axiom Classical.choice
+
+--- Target Theorem Type Comparison ---
+OK   Release130.oddEntry | levelParams=0 | challengeTypeHash=6e81056b4e6d2f286beea84269573e7eeef2329fd33e67ed7a28ab9946a8c19c | solutionTypeHash=6e81056b4e6d2f286beea84269573e7eeef2329fd33e67ed7a28ab9946a8c19c
+OK   Release130.ordinaryEntry | levelParams=0 | challengeTypeHash=700ecb8fb22071116165e6b591f072e0c6ac940bc75acdefc216e1f0a8096693 | solutionTypeHash=700ecb8fb22071116165e6b591f072e0c6ac940bc75acdefc216e1f0a8096693
+OK   Release130.prescribedVisit | levelParams=0 | challengeTypeHash=9224ee6d849e831635d10f7d71fd558b824934f8bafb3127d666a4bd24f2a907 | solutionTypeHash=9224ee6d849e831635d10f7d71fd558b824934f8bafb3127d666a4bd24f2a907
+
+VERDICT: PASS (all axioms permitted; all target theorem types match identically)
+NOTE: This checks NDJSON axioms and alpha-equivalent theorem type DAGs; Lean kernel proof soundness is checked by bin\leanchecker.exe.

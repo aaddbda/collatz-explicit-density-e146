@@ -1,0 +1,4 @@
+﻿[STDERR] C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\data\R130\Challenge130.ndjson.zst: 67319459 bytes 
+[STDERR] C:\Users\Admin01\Downloads\Collatz_Tier2_Windows_Verifier_v1 (1)\data\R130\Solution130.ndjson.zst: 1108912830 bytes 
+OK      Challenge130.ndjson (23f238a59550fa75bfb8cb9c1b1d2337425f7ac2f2322815268a914b5114d4ea)
+OK      Solution130.ndjson (76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd)

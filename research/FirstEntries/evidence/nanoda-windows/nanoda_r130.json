@@ -1,0 +1,13 @@
+{
+    "permitted_axioms":  [
+                             "propext",
+                             "Classical.choice",
+                             "Quot.sound"
+                         ],
+    "num_threads":  16,
+    "use_stdin":  false,
+    "nat_extension":  true,
+    "unpermitted_axiom_hard_error":  true,
+    "string_extension":  true,
+    "export_file_path":  "C:\\Users\\Admin01\\Downloads\\Collatz_Tier2_Windows_Verifier_v1 (1)\\receipts\\R130_nanoda_parallel\\Solution130.ndjson"
+}

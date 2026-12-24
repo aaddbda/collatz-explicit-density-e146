@@ -4,7 +4,7 @@
 
 | Result | Archived evidence | Open check |
 |---|---|---|
-| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Lean and Nanoda on separate hosts | End-to-end Comparator and clean rebuild |
+| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Same-host Windows Lean + statement/axiom audit + 16-thread Nanoda, plus Linux Nanoda | Clean third-party rebuild & Linux bwrap Comparator |
 | [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Lean and Nanoda on separate hosts | Clean third-party rebuild |
 | R70 / R99 | Earlier research snapshots | Cold builds outside this update |
 
@@ -22,7 +22,7 @@ The proposed two-clock count at exponent **410694** has now been accepted by bot
 
 For general prescribed targets, R130 gives explicit bounds with onset exponent **764137** and denominator exponent **425280**. The three statements distinguish first accelerated entry, first ordinary entry and visits without a first-entry condition.
 
-**Windows Lean (`leanchecker`) and Linux Nanoda accepted the same R130 export.** We infer the three statement comparisons and axiom checks from Linux Comparator reaching kernel replay. No individual stage receipts or successful end-to-end exit are available. [RC4 downloads](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4)
+**Same-host Windows Lean (`leanchecker`) + statement/axiom audit + 16-thread Nanoda, plus Linux Nanoda, all accepted the same R130 export.** On Intel i9-14900K (127.77 GB RAM), the archived Windows receipt records full [statement and axiom audit](research/FirstEntries/evidence/leanchecker/statement_audit.log) (all three target theorem type DAGs matched identically; only `[propext, Quot.sound, Classical.choice]`), [official `leanchecker` acceptance](research/FirstEntries/evidence/leanchecker/kernel.log) ([summary](research/FirstEntries/evidence/leanchecker/SUMMARY.txt), wall `54,836.353 s` / `15h 13m 56s`, peak `5.922 GiB`), and [16-thread Windows Nanoda acceptance](research/FirstEntries/evidence/nanoda-windows/SUMMARY.txt) (`EXIT=0`, wall `18,230.561 s` / `5h 03m 51s`), alongside the earlier [Linux Nanoda replay](research/FirstEntries/evidence/nanoda/R130.log). A clean third-party source rebuild and Linux `bwrap` Comparator end-to-end exit remain open. [RC4 downloads](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4)
 
 ## Inverse path results
 

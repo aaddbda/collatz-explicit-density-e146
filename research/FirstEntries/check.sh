@@ -23,6 +23,25 @@ sha256sum --quiet -c SOURCE-SHA256
  done < windows.sha256
  grep -Fq 'Running Lean default kernel on solution' comparator.log
 )
+(cd evidence/leanchecker
+ sha256sum --quiet -c SHA256SUMS
+ python3 -B -c 'import pathlib; assert pathlib.Path("kernel.exit").read_text(encoding="utf-8-sig").strip() == "0"'
+ grep -Fq 'Lean default kernel accepts the solution' kernel.log
+ grep -Fq 'VERDICT:     PASS' SUMMARY.txt
+ grep -Fq 'VERDICT: PASS' statement_audit.log
+ grep -Fq 'Release130.oddEntry' statement_audit.log
+ grep -Fq 'Release130.ordinaryEntry' statement_audit.log
+ grep -Fq 'Release130.prescribedVisit' statement_audit.log
+ grep -Fq '23f238a59550fa75bfb8cb9c1b1d2337425f7ac2f2322815268a914b5114d4ea' post_sha256.log
+ grep -Fq '76f4363b762ddbbddf308ef49d9ed7cde630968f4fdf0094fa013e4cc72260cd' post_sha256.log
+ grep -Fq '344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85' post_sha256.log
+ grep -Fq '344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85' ../split/windows.sha256
+)
+(cd evidence/nanoda-windows
+ sha256sum --quiet -c SHA256SUMS
+ test "$(tr -d '\r' < nanoda.exit)" = 0
+ python3 -B -c 'import json, pathlib; cfg=json.loads(pathlib.Path("nanoda_r130.json").read_text(encoding="utf-8")); assert cfg["num_threads"]==16 and cfg["unpermitted_axiom_hard_error"] is True and set(cfg["permitted_axioms"])=={"propext","Classical.choice","Quot.sound"}; s=pathlib.Path("SUMMARY.txt").read_text(encoding="utf-16"); assert "EXIT=0" in s and "WALL_SEC=18230.561" in s'
+)
 python3 -B checks/manuscript.py
 python3 -B checks/low_budget.py | diff -u evidence/low_budget.log -
 python3 -B checks/numeric.py | diff -u sources/R130/numeric.log -

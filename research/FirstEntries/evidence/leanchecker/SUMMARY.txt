@@ -1,0 +1,9 @@
+﻿TARGET:      R130 (r130-rc4)
+VERDICT:     PASS
+MODE:        statement_audit+leanchecker
+WALL_SEC:    54836.353
+CPU_SEC:     54826.281
+PEAK_RAM_GB: 5.922
+EXIT_CODE:   0
+POST_SHA:    tools=True proof=True
+NANODA:      SKIPPED

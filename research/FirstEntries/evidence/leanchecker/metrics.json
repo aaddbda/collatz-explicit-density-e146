@@ -1,0 +1,20 @@
+﻿{
+    "target":  "R130",
+    "tag":  "r130-rc4",
+    "mode":  "statement_audit+leanchecker",
+    "passed":  true,
+    "timestamp_utc":  "2026-12-24T03:45:42.4782555Z",
+    "leanchecker_sha256":  "344dbe9cc1c826e2a5a58e1337bb51079cdc6317931cffcc8579e8560815de85",
+    "threads_configured":  8,
+    "max_mem_gb_limit":  96,
+    "min_free_gb_guard":  10,
+    "kernel":  {
+                   "exit_code":  0,
+                   "wall_seconds":  54836.353,
+                   "cpu_seconds":  54826.281,
+                   "peak_ram_bytes":  6359232512,
+                   "peak_ram_gb":  5.922,
+                   "aborted_reason":  ""
+               },
+    "nanoda":  null
+}

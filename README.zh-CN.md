@@ -6,7 +6,7 @@
 
 | 成果 | 已归档 | 尚未确认 |
 |---|---|---|
-| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | Lean 与 Nanoda 分机通过 | 完整 Comparator、干净环境重建 |
+| [R130 RC4](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/r130-rc4) | 同机 Windows Lean + 声明/公理审计 + 16 线程 Nanoda，及 Linux Nanoda | 第三方干净源码重建与 Linux `bwrap` Comparator |
 | [Direction2 RC2](https://github.com/aaddbda/collatz-explicit-density-e146/releases/tag/d2-410694-rc2) | Lean 与 Nanoda 分机通过 | 干净环境重建 |
 | R70 / R99 | 历史研究快照 | 本轮未做冷构建 |
 
@@ -18,7 +18,7 @@ CI 核对算术、来源和归档记录，不运行内核重放。
 
 指数 **410694** 对应到达 1 的双时钟计数下界。81 个分片已有编译记录，同一份 `Solution410694.ndjson` 导出已分别通过 [Linux Nanoda](research/Direction2-410694/evidence/nanoda/D2.log) 与 [Windows Lean `leanchecker`](research/Direction2-410694/evidence/leanchecker/kernel.log)（[回执摘要](research/Direction2-410694/evidence/leanchecker/SUMMARY.txt)，耗时 21 小时 29 分 11 秒、峰值内存 5.959 GiB）。干净第三方环境端到端重建仍待验证。R130 另行研究指定目标的首次进入。
 
-**R130 RC4 分机验证（2026 年 12 月 19 日）。** Windows Lean 与 Linux Nanoda 分别接受了同一份导出。根据 Linux Comparator 进入内核阶段这一记录及其控制流，可推断三条声明比较和公理检查已通过。各阶段没有单独回执。随后人工停止了重复重放，未取得该次完整运行的成功回执。[重放日志](research/FirstEntries/evidence/nanoda/R130.log)。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
+**R130 RC4 双内核与声明审计验收（2026 年 12 月 24 日）。** 同一份 `Solution130.ndjson` 导出已通过同机 Windows 官方 [声明与公理审计](research/FirstEntries/evidence/leanchecker/statement_audit.log)（全部 3 条目标定理类型 DAG 逐字一致，仅依赖 `[propext, Quot.sound, Classical.choice]`）、[Windows Lean `leanchecker`](research/FirstEntries/evidence/leanchecker/kernel.log)（[回执摘要](research/FirstEntries/evidence/leanchecker/SUMMARY.txt)，墙钟 `54,836.353 s` / `15 小时 13 分 56 秒`，峰值内存 `5.922 GiB`）、[16 线程 Windows Nanoda](research/FirstEntries/evidence/nanoda-windows/SUMMARY.txt)（`EXIT=0`，墙钟 `18,230.561 s` / `5 小时 03 分 51 秒`），以及此前 [Linux Nanoda 重放](research/FirstEntries/evidence/nanoda/R130.log)。第三方干净源码重建与 Linux `bwrap` Comparator 端到端退出仍待完成。这些结果没有证明 Collatz 猜想，也不主张改进专门针对目标 1 的最佳界。
 
 ## R130 的三条计数下界
 
