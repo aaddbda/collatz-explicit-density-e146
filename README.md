@@ -1,5 +1,7 @@
 # Explicit Collatz predecessor bounds and inverse paths
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25600854.svg)](https://doi.org/10.5281/zenodo.25600854)
+
 [简体中文](README.zh-CN.md)
 
 | Result | Archived evidence | Open check |

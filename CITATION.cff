@@ -10,6 +10,7 @@ authors:
     affiliation: "East China University of Science and Technology"
 version: "r130-v1.0.0"
 date-released: "2026-12-24"
+doi: "10.5281/zenodo.25600854"
 license: Apache-2.0
 repository-code: "https://github.com/aaddbda/collatz-explicit-density-e146"
 url: "https://github.com/aaddbda/collatz-explicit-density-e146"
