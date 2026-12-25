@@ -1,6 +1,5 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
@@ -9,6 +8,7 @@
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{microtype}
+\usepackage{placeins}
 \usepackage{xcolor}
 
 \geometry{margin=1in}
@@ -41,23 +41,26 @@
 From \texttt{E163} ($2^{-2^{2^{163}}}$) to \texttt{E146} ($2^{-2^{2^{146}}}$), Constant Anatomy,\\
 and the Level-3 Spectral Gap Heuristic}
 
-\author{canary-kwch (\textsc{CollatzLab})\\
-\small Contact / Profile: \url{https://github.com/aaddbda}\\
-\small Paper \& Scripts: \url{https://github.com/aaddbda/collatz-explicit-density-e146}\\
-\small Lean~4 PR (open): \url{https://github.com/AxiomMath/CollatzPositiveDensity/pull/6}}
+\author{Wangchaohong Ke\\
+\small East China University of Science and Technology\\
+\small \texttt{kewangchaohong@gmail.com}}
 
-\date{December 11, 2026}
+\date{Preprint --- December 11, 2026 (formatting revised December 24, 2026)}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-Building on Lech Mazur's proof of explicit positive lower natural density for Collatz convergence in logarithmic time and Kenny Lau and Axiom Math's Lean~4 formalization \texttt{CollatzPositiveDensity} (baseline tower exponent $\Etow = 163$), we sharpen the triple-exponential density constant strictly from $1/2^{2^{2^{163}}}$ to $1/2^{2^{2^{146}}}$ while preserving every external headline constant verbatim: physical growth ratio $g = 101/100$, ordinary time bound $\lfloor 10.46\log n\rfloor$, accelerated Syracuse time bound $\lfloor 3.4881\log n\rfloor$, and endpoint power $t^{25/11}$. Since $146 < 163$, the new density constant dominates the baseline by a multiplicative factor of $2^{\,2^{2^{163}} - 2^{2^{146}}}$. The improvement is achieved without enlarging any time constant by re-tuning the internal bootstrap finite-stage transfer and propagation-tail accounting: raising the gap threshold from $G = 4096$ to $G = 6144$ ($b_* = 65491/200000$), extending the bootstrap stage count from $r_*(\mathrm b) = 3$ to $r_*(\mathrm b) = 4$, lifting the Fourier decay exponent $A_*(\mathrm b)$ from $17/10$ to $56/25$ (keeping $a_{\mathrm{mx}}(\mathrm b) = 199/100 < 2$), tightening the bootstrap gap split to $3m/2$, adjusting the first-crossing cap denominator $82 \to 79$ with $\Hhist = 360$, and splitting the propagation tail geometric bounds. This lowers the generation threshold to $N_* = 8667$ (first candidate to pass the tail certificate in the search starting at $8400$) and compresses the conductor $q_*$ from $49$ digits to $44$ digits. Keeping the upstream human-written trust anchor \codepath{Challenge/Basic.lean} ($\Etow = 163$) untouched, we add a companion standalone challenge \codepath{Challenge/E146.lean} ($\Etow = 146$ plus strict dominance \codepath{collatzDensity_lt_e146}) and verify both challenges in Lean~4 (\texttt{v4.35.0-rc2}, zero errors, zero warnings, zero \texttt{sorry} in proofs, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), submitted upstream in \codepath{AxiomMath/CollatzPositiveDensity#6}. Finally, we expose the exact three-layer DAG behind the triple-exponential constant and observe numerically ($q \le 6$ spectra and 24-thread cylinder searches up to $3^{11}$) an empirical $\Theta(3^{-2q})$ spectral-gap collapse heuristic explaining why single-step Fourier mixing encounters a barrier toward collapsing the tower from three exponentials to two.
+\begin{abstract}\raggedright
+Building on Lech Mazur's proof of explicit positive lower natural density for Collatz convergence in logarithmic time and Kenny Lau and Axiom Math's Lean~4 formalization \texttt{CollatzPositiveDensity} (baseline tower exponent $\Etow = 163$), we sharpen the triple-exponential density constant strictly from $1/2^{2^{2^{163}}}$ to $1/2^{2^{2^{146}}}$ while preserving every external headline constant verbatim: growth ratio $g = 101/100$, ordinary time bound $\lfloor 10.46\log n\rfloor$, accelerated Syracuse time bound $\lfloor 3.4881\log n\rfloor$, and endpoint power $t^{25/11}$. The improvement is achieved without enlarging any time constant by re-tuning the internal bootstrap finite-stage transfer and propagation-tail accounting ($G = 6144$, $b_* = 65491/200000$, $r_*(\mathrm b) = 4$, $A_*(\mathrm b) = 56/25$, $a_{\mathrm{mx}}(\mathrm b) = 199/100$, gap split $3m/2$, cap denominator $79$, $\Hhist = 360$), lowering the generation threshold to $N_* = 8667$ and compressing the conductor $q_*$ from $49$ to $44$ digits. Keeping \codepath{Challenge/Basic.lean} untouched, we formalize \codepath{Challenge/E146.lean} and strict dominance \codepath{collatzDensity_lt_e146} in Lean~4 (\texttt{v4.35.0-rc2}, zero \texttt{sorry}, standard axioms only), verified by both Lean's kernel and Nanoda. Finally, we expose the three-layer DAG behind $\tow_3(\Etow)$ and report a numerical $\Theta(3^{-2q})$ spectral-gap heuristic explaining a mixing barrier toward $\tow_2$.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Collatz conjecture; positive lower natural density; explicit bounds; Lean~4; formal verification; spectral gap.
+
+\noindent\textbf{MSC 2020:} 11B83, 68V20.
 
 \section{Introduction and Main Theorem}
 
-Let $T : \N \to \N$ denote the classical Collatz map ($T(n) = n/2$ if $n$ is even, $3n+1$ if $n$ is odd) and $T_{\mathrm{acc}}$ the accelerated Syracuse map ($T_{\mathrm{acc}}(n) = (3n+1)/2^{v_2(3n+1)}$). Early analytic lower bounds by Krasikov and Lagarias~\cite{krasikov2003bounds} established that at least $N^{0.84}$ integers below $N$ reach $1$ (a lower bound that tends to zero after division by $N$), while Tao~\cite{tao2022almost} proved that almost all Collatz orbits attain almost bounded values under logarithmic density; classical non-existence bounds on nontrivial cycles include Eliahou~\cite{eliahou1993} and Simons--de Weger~\cite{simons2005theoretical}. More recently, Mazur~\cite{mazur2026a,mazur2026b} proved---and Lau and Axiom Math~\cite{lau2026hexagon,lau_axiom2026} formalized in Lean~4---a \emph{positive lower natural density} theorem: every integer $t$ with $3 \nmid t$ admits at least $\lfloor c(t) N\rfloor_+$ starting integers $n < N$ reaching $t$ in $O(\log(n/t))$ steps. In the baseline formalization \texttt{CollatzPositiveDensity} (commit \texttt{c2e1f71}), the explicit density constant is $1 / (t^{25/11} \cdot 2^{2^{2^{163}}})$.
+Let $T : \N \to \N$ denote the classical Collatz map ($T(n) = n/2$ if $n$ is even, $3n+1$ if $n$ is odd) and $T_{\mathrm{acc}}$ the accelerated Syracuse map ($T_{\mathrm{acc}}(n) = (3n+1)/2^{v_2(3n+1)}$). We write $\lfloor x \rfloor_+ := \max(0, \lfloor x \rfloor)$ for the nonnegative integer part. For background on the $3x+1$ problem see Lagarias~\cite{lagarias1985}, Terras~\cite{terras1976}, and Applegate--Lagarias~\cite{applegate1995}. Early analytic lower bounds by Krasikov and Lagarias~\cite{krasikov2003bounds} established that at least $N^{0.84}$ integers below $N$ reach $1$ (a lower bound tending to zero after division by $N$), while Tao~\cite{tao2022almost} proved that almost all Collatz orbits attain almost bounded values under logarithmic density; classical non-existence bounds on nontrivial cycles include Eliahou~\cite{eliahou1993} and Simons--de Weger~\cite{simons2005theoretical}. More recently, Mazur~\cite{mazur2026a,mazur2026b} proved---and Lau and Axiom Math~\cite{lau2026hexagon,lau_axiom2026} formalized in Lean~4---a \emph{positive lower natural density} theorem: every integer $t$ with $3 \nmid t$ admits at least $\lfloor c(t) N\rfloor_+$ starting integers $n < N$ reaching $t$ in $O(\log(n/t))$ steps. In the baseline formalization \texttt{CollatzPositiveDensity} (commit \texttt{c2e1f71}), the explicit density constant is $1 / (t^{25/11} \cdot 2^{2^{2^{163}}})$. This work was submitted upstream as \codepath{AxiomMath/CollatzPositiveDensity#6} (commit \texttt{6c16177}).
 
 In this work we establish and formalize in Lean~4 (\texttt{v4.35.0-rc2}) a strictly stronger explicit density constant with tower exponent $\Etow = 146$ while leaving every external headline constant untouched and keeping the upstream trust anchor \codepath{Challenge/Basic.lean} completely unmodified.
 
@@ -234,7 +237,17 @@ We verified commit \texttt{6c16177} of \codepath{aaddbda:improve-tower-e146} (up
 
 Two concrete open directions emerge: (1) exploring $r_*(\mathrm b) = 5$ or multi-cylinder $q \in \{10,11\}$ tables in \codepath{Seed/} to raise \texttt{tailMargin} $> 1.037$ while keeping $g = 101/100$; and (2) formalizing a non-spectral $3$-adic surjectivity lemma for bounded-valuation inverse trees to collapse $\tow_3(146) \to \tow_2$.
 
+\FloatBarrier
+\section*{Data, Code, and Archive Provenance}
+{\raggedright
+The Lean~4 formalization, scripts, and verification logs for this manuscript are hosted at \url{https://github.com/aaddbda/collatz-explicit-density-e146} and submitted upstream in \url{https://github.com/AxiomMath/CollatzPositiveDensity/pull/6} (commit \texttt{6c16177}). Note on Zenodo archival: this E146 manuscript does not carry a separate standalone E146-only DOI; it is archived as part of the multi-track repository snapshot at Zenodo Concept DOI \url{https://doi.org/10.5281/zenodo.25600854} (version DOI \url{https://doi.org/10.5281/zenodo.25600855}, release \texttt{r130-v1.0.0}, December~24, 2026, titled \emph{Explicit Collatz predecessor bounds and inverse paths}).
+
+Code is licensed under Apache~2.0 and this manuscript under CC~BY~4.0. The author received no external funding and declares no competing interests. AI tools assisted with parameter search scripting, Lean~4 formalization, and manuscript drafting; all formal theorems are backed by Lean~4 (\texttt{v4.35.0-rc2}) and Nanoda kernel replay.\par}
+
+\FloatBarrier
+{\raggedright
 \bibliographystyle{plain}
 \bibliography{refs}
+\par}
 
 \end{document}
